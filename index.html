@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>천복동자 — 무료 만세력 · 사주 · 대운 · 세운 · 월운 풀이</title>
+<meta name="description" content="천복동자가 풀어주는 정통 만세력과 사주팔자, 10년 대운·매년 세운·매월 월운 무료 풀이." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" />
+<style>
+  :root {
+    --paper: #f4ecdd;
+    --paper-2: #efe4d1;
+    --ink: #241f1a;
+    --ink-soft: #5c5347;
+    --line: #d9cbb3;
+    --seal: #a63a2b;
+    --seal-soft: rgba(166, 58, 43, 0.10);
+    --wood: #3f7a4f;
+    --fire: #b4422f;
+    --earth: #99743a;
+    --metal: #6d6a63;
+    --water: #2f5d86;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #17130f;
+      --paper-2: #1f1a14;
+      --ink: #efe6d8;
+      --ink-soft: #b3a691;
+      --line: #3a3126;
+      --seal: #e0755f;
+      --seal-soft: rgba(224, 117, 95, 0.14);
+      --wood: #7fbd8c;
+      --fire: #e88972;
+      --earth: #d1aa66;
+      --metal: #b9b3a8;
+      --water: #83b3dd;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(166,58,43,0.045), transparent 45%),
+      radial-gradient(circle at 82% 78%, rgba(36,31,26,0.05), transparent 50%);
+  }
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 720px; margin: 0 auto;
+    padding: 24px 16px 48px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  header { text-align: center; padding: 4px 0 2px; }
+  .mascot {
+    width: 112px; height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--line);
+    box-shadow: 0 6px 18px rgba(36, 31, 26, 0.08);
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-family: Hahmlet, serif;
+    font-size: 30px; font-weight: 700; letter-spacing: 0.14em;
+  }
+  .sub {
+    margin-top: 6px; font-size: 13px; color: var(--ink-soft); letter-spacing: 0.04em;
+  }
+  .rule {
+    height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent);
+    margin: 14px 0 0;
+  }
+
+  form {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .row { display: flex; flex-direction: column; gap: 6px; }
+  .row > label { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.04em; }
+  .line { display: flex; gap: 8px; }
+  input[type="date"], select {
+    width: 100%; min-width: 0;
+    height: 42px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--ink);
+    font-family: inherit; font-size: 15px;
+    padding: 0 10px;
+  }
+  button.go {
+    height: 46px; border: 0; border-radius: 4px;
+    background: var(--seal); color: #fff;
+    font-family: Hahmlet, serif; font-size: 16px; letter-spacing: 0.18em;
+    cursor: pointer;
+  }
+  .msg { font-size: 12px; color: var(--seal); min-height: 14px; }
+
+  .pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .pillar {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 4px 8px;
+    text-align: center;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .pillar .lbl { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.2em; }
+  .pillar .hz { font-family: Hahmlet, serif; font-size: 26px; font-weight: 700; line-height: 1.15; }
+  .pillar .el { font-size: 10px; color: var(--ink-soft); }
+  .pillar.unknown .hz { color: var(--ink-soft); font-size: 20px; }
+  .e-목 { color: var(--wood); }
+  .e-화 { color: var(--fire); }
+  .e-토 { color: var(--earth); }
+  .e-금 { color: var(--metal); }
+  .e-수 { color: var(--water); }
+
+  .elements {
+    display: flex; gap: 6px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 12px;
+  }
+  .el-cell { flex: 1; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+  .el-cell .n { font-family: Hahmlet, serif; font-size: 18px; font-weight: 700; }
+  .el-cell .t { font-size: 10px; color: var(--ink-soft); }
+  .bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; }
+
+  .yun-box {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 12px 13px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .yun-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: Hahmlet, serif; font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+  }
+  .yun-head span { font-family: Pretendard, sans-serif; font-size: 11px; font-weight: 400; color: var(--ink-soft); }
+  .yun-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+    gap: 6px;
+  }
+  .yun-cell {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 7px 4px;
+    text-align: center;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .yun-cell.now { border-color: var(--seal); background: var(--seal-soft); }
+  .yun-cell .top { font-size: 10px; color: var(--ink-soft); }
+  .yun-cell .hz { font-family: Hahmlet, serif; font-size: 17px; font-weight: 700; line-height: 1.15; }
+  .yun-cell .tg { font-size: 10px; color: var(--ink-soft); }
+
+  .card {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 14px 15px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .card h2 {
+    margin: 0;
+    font-family: Hahmlet, serif;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.1em;
+    display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  }
+  .card h2 span { font-family: Pretendard, sans-serif; font-size: 12px; font-weight: 500; color: var(--seal); letter-spacing: 0; }
+  .card p { margin: 0; font-size: 14px; line-height: 1.72; color: var(--ink); }
+  .seal {
+    align-self: flex-end;
+    font-family: Hahmlet, serif;
+    font-size: 11px; letter-spacing: 0.24em;
+    color: var(--seal);
+    border: 1px solid var(--seal);
+    border-radius: 3px;
+    padding: 3px 7px;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="mascot" src="dongja.png" alt="천복동자" />
+    <h1>천복동자</h1>
+    <div class="sub">생년월일을 넣으면 사주·대운·세운·월운을 풀어 드려요</div>
+    <div class="rule"></div>
+  </header>
+
+  <form id="form">
+    <div class="row">
+      <label>생년월일 (양력) · 성별</label>
+      <div class="line">
+        <input type="date" id="birth" value="1984-10-09" min="1900-01-01" max="2100-12-31" style="flex:2;" />
+        <select id="gender" style="flex:1;">
+          <option value="male">남성</option>
+          <option value="female">여성</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <label>태어난 시간</label>
+      <div class="line">
+        <select id="hour"></select>
+        <select id="minute"></select>
+      </div>
+    </div>
+    <button class="go" type="submit" id="go">풀이 보기</button>
+    <div class="msg" id="msg"></div>
+  </form>
+
+  <div id="result" style="display:none;flex-direction:column;gap:16px;">
+    <div class="pillars" id="pillars"></div>
+    <div class="elements" id="elements"></div>
+    <div class="yun-box" id="daeun-box"></div>
+    <div class="yun-box" id="seun-box"></div>
+    <div class="yun-box" id="wolun-box"></div>
+    <div id="reading" style="display:flex;flex-direction:column;gap:10px;"></div>
+    <div class="seal">천복동자</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STEMS = "甲乙丙丁戊己庚辛壬癸";
+  const BRANCHES = "子丑寅卯辰巳午未申酉戌亥";
+  const STEM_KOR = "갑을병정무기경신임계";
+  const BRANCH_KOR = "자축인묘진사오미신유술해";
+  const STEM_ELEM = ["목","목","화","화","토","토","금","금","수","수"];
+  const STEM_YANG = [true,false,true,false,true,false,true,false,true,false];
+  const BRANCH_ELEM = ["수","토","목","목","토","화","화","토","금","금","토","수"];
+  const ELEM_CYCLE = ["목","화","토","금","수"];
+  const TERM_TABLE = [
+    [315,2,2],[345,3,3],[15,4,4],[45,5,5],[75,6,6],[105,7,7],
+    [135,8,8],[165,9,9],[195,10,10],[225,11,11],[255,0,12],[285,1,1]
+  ];
+
+  const mod = (n, m) => ((n % m) + m) % m;
+  const rad = (d) => d * Math.PI / 180;
+
+  function julianDayUTC(ms) {
+    return ms / 86400000 + 2440587.5;
+  }
+
+  function sunLon(jd) {
+    const t = (jd - 2451545.0) / 36525.0;
+    const l0 = 280.46646 + 36000.76983 * t + 0.0003032 * t * t;
+    const m = rad(357.52911 + 35999.05029 * t - 0.0001537 * t * t);
+    const c = (1.914602 - 0.004817 * t - 0.000014 * t * t) * Math.sin(m)
+      + (0.019993 - 0.000101 * t) * Math.sin(2 * m)
+      + 0.000289 * Math.sin(3 * m);
+    const omega = rad(125.04 - 1934.136 * t);
+    return mod(l0 + c - 0.00569 - 0.00478 * Math.sin(omega), 360.0);
+  }
+
+  function solveTermMs(deg, guessMs) {
+    const diff = (jd) => {
+      const d = mod(sunLon(jd) - deg, 360.0);
+      return d > 180.0 ? d - 360.0 : d;
+    };
+    let lo = julianDayUTC(guessMs - 4 * 86400000);
+    let hi = julianDayUTC(guessMs + 4 * 86400000);
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2;
+      if (diff(mid) < 0) lo = mid; else hi = mid;
+    }
+    return ((lo + hi) / 2 - 2440587.5) * 86400000;
+  }
+
+  const termCache = {};
+  function getTerms(y) {
+    if (termCache[y]) return termCache[y];
+    const out = {};
+    for (const [deg, branch, gm] of TERM_TABLE) {
+      const guessMs = Date.UTC(y, gm - 1, 6, 0, 0, 0);
+      out[deg] = { ms: solveTermMs(deg, guessMs), branch };
+    }
+    termCache[y] = out;
+    return out;
+  }
+
+  function elemRelation(me, other) {
+    const i = ELEM_CYCLE.indexOf(me), j = ELEM_CYCLE.indexOf(other);
+    if (i === j) return ["비견","겁재"];
+    if ((i + 1) % 5 === j) return ["식신","상관"];
+    if ((i + 2) % 5 === j) return ["편재","정재"];
+    if ((i + 3) % 5 === j) return ["편관","정관"];
+    return ["편인","정인"];
+  }
+
+  function tenGod(dayElem, dayYang, otherElem, otherYang) {
+    const [a, b] = elemRelation(dayElem, otherElem);
+    return dayYang === otherYang ? a : b;
+  }
+
+  function branchYang(b) {
+    return "子寅辰午申戌".includes(BRANCHES[b]);
+  }
+
+  function analyze(y, m, d, hour, minute, gender) {
+    const hVal = hour === null ? 12 : hour;
+    const minVal = hour === null ? 0 : minute;
+    const kstMs = Date.UTC(y, m - 1, d, hVal - 9, minVal, 0);
+
+    // 월지
+    let mBranch = 2, bestMs = -Infinity;
+    for (const yy of [y - 1, y, y + 1]) {
+      const terms = getTerms(yy);
+      for (const deg of Object.keys(terms)) {
+        const { ms, branch } = terms[deg];
+        if (ms <= kstMs && ms > bestMs) { bestMs = ms; mBranch = branch; }
+      }
+    }
+
+    // 년주 (입춘 기준)
+    const ipchun = getTerms(y)[315].ms;
+    const jy = kstMs >= ipchun ? y : y - 1;
+    const yStem = mod(jy - 4, 10), yBranch = mod(jy - 4, 12);
+    const mStem = mod((yStem * 2 + 2) + mod(mBranch - 2, 12), 10);
+
+    // 일주 (1984-10-09 = 丙子 = 12)
+    const anchorDays = Math.floor(Date.UTC(1984, 9, 9) / 86400000);
+    const curDays = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+    const dIdx = mod((curDays - anchorDays) + 12, 60);
+    const dStem = dIdx % 10, dBranch = dIdx % 12;
+
+    let hStem = null, hBranch = null;
+    if (hour !== null) {
+      const hf = hour + minute / 60;
+      hBranch = (hf >= 23 || hf < 1) ? 0 : Math.floor((hf + 1) / 2) % 12;
+      const base = hf >= 23 ? (dStem + 1) % 10 : dStem;
+      hStem = (base * 2 + hBranch) % 10;
+    }
+
+    const mkPillar = (label, s, b) => ({
+      label, hanja: STEMS[s] + BRANCHES[b], kor: STEM_KOR[s] + BRANCH_KOR[b],
+      stem: STEMS[s], branch: BRANCHES[b],
+      stem_elem: STEM_ELEM[s], branch_elem: BRANCH_ELEM[b],
+      s, b
+    });
+
+    const pillars = [mkPillar("년", yStem, yBranch), mkPillar("월", mStem, mBranch), mkPillar("일", dStem, dBranch)];
+    if (hStem !== null) pillars.push(mkPillar("시", hStem, hBranch));
+
+    const elements = { 목: 0, 화: 0, 토: 0, 금: 0, 수: 0 };
+    for (const p of pillars) { elements[p.stem_elem]++; elements[p.branch_elem]++; }
+
+    const dayElem = STEM_ELEM[dStem], dayYang = STEM_YANG[dStem];
+    const tenGods = [];
+    for (const p of pillars) {
+      tenGods.push(tenGod(dayElem, dayYang, p.stem_elem, STEM_YANG[p.s]));
+      tenGods.push(tenGod(dayElem, dayYang, p.branch_elem, branchYang(p.b)));
+    }
+
+    const support = tenGods.filter((g) => ["비견","겁재","편인","정인"].includes(g)).length;
+    const mElem = BRANCH_ELEM[mBranch];
+    const helps = mElem === dayElem || (ELEM_CYCLE.indexOf(dayElem) + 4) % 5 === ELEM_CYCLE.indexOf(mElem);
+    const ratio = (support + (helps ? 1 : 0)) / (tenGods.length + 1);
+    const strength = ratio >= 0.55 ? "신강" : (ratio <= 0.40 ? "신약" : "중화");
+
+    // 대운
+    const yearYang = STEM_YANG[yStem];
+    const forward = (yearYang && gender === "male") || (!yearYang && gender === "female");
+    const allTerms = [];
+    for (const yy of [y - 1, y, y + 1]) {
+      for (const v of Object.values(getTerms(yy))) allTerms.push(v.ms);
+    }
+    allTerms.sort((a, b) => a - b);
+    const daysDiff = forward
+      ? (allTerms.find((t) => t > kstMs) - kstMs) / 86400000
+      : (kstMs - allTerms.filter((t) => t <= kstMs).pop()) / 86400000;
+    const daeunNum = Math.max(1, Math.min(10, Math.round(daysDiff / 3)));
+    const step = forward ? 1 : -1;
+    const daeunItems = [];
+    for (let i = 0; i < 8; i++) {
+      const s = mod(mStem + step * (i + 1), 10);
+      const b = mod(mBranch + step * (i + 1), 12);
+      const age = daeunNum + i * 10;
+      const startYear = y + age - 1;
+      daeunItems.push({
+        age, start_year: startYear, end_year: startYear + 9,
+        hanja: STEMS[s] + BRANCHES[b], kor: STEM_KOR[s] + BRANCH_KOR[b],
+        stem: STEMS[s], branch: BRANCHES[b],
+        stem_elem: STEM_ELEM[s], branch_elem: BRANCH_ELEM[b],
+        stem_tg: tenGod(dayElem, dayYang, STEM_ELEM[s], STEM_YANG[s]),
+        branch_tg: tenGod(dayElem, dayYang, BRANCH_ELEM[b], branchYang(b)),
+      });
+    }
+
+    // 세운 (2025~2030)
+    const nowYear = new Date().getFullYear();
+    const centerYear = nowYear >= 2026 ? nowYear : 2026;
+    const seun = [];
+    for (let yy = centerYear - 1; yy <= centerYear + 4; yy++) {
+      const s = mod(yy - 4, 10), b = mod(yy - 4, 12);
+      seun.push({
+        year: yy, hanja: STEMS[s] + BRANCHES[b], kor: STEM_KOR[s] + BRANCH_KOR[b],
+        stem: STEMS[s], branch: BRANCHES[b],
+        stem_elem: STEM_ELEM[s], branch_elem: BRANCH_ELEM[b],
+        stem_tg: tenGod(dayElem, dayYang, STEM_ELEM[s], STEM_YANG[s]),
+        branch_tg: tenGod(dayElem, dayYang, BRANCH_ELEM[b], branchYang(b)),
+      });
+    }
+
+    // 월운
+    const wolun = [];
+    const cyStem = mod(centerYear - 4, 10);
+    for (let mi = 0; mi < 12; mi++) {
+      const b = mod(2 + mi, 12);
+      const s = mod((cyStem * 2 + 2) + mi, 10);
+      const solarMonth = ((2 + mi - 1) % 12) + 1;
+      wolun.push({
+        month: solarMonth, hanja: STEMS[s] + BRANCHES[b], kor: STEM_KOR[s] + BRANCH_KOR[b],
+        stem: STEMS[s], branch: BRANCHES[b],
+        stem_elem: STEM_ELEM[s], branch_elem: BRANCH_ELEM[b],
+        stem_tg: tenGod(dayElem, dayYang, STEM_ELEM[s], STEM_YANG[s]),
+        branch_tg: tenGod(dayElem, dayYang, BRANCH_ELEM[b], branchYang(b)),
+      });
+    }
+
+    return {
+      pillars, day_master: { stem: STEMS[dStem], kor: STEM_KOR[dStem], element: dayElem, yang: dayYang },
+      elements, ten_gods: tenGods, strength,
+      daeun: { forward, daeun_num: daeunNum, items: daeunItems },
+      seun, wolun, centerYear
+    };
+  }
+
+  const STEM_INFO = {
+    "甲": ["큰 나무", "곧게 뻗는 큰 나무. 한번 방향을 정하면 밀어붙이는 힘이 있고, 남에게 휘둘리기보다 앞에 서려는 사람입니다. 다만 꺾이기를 싫어해 고집이 세 보일 때가 있습니다."],
+    "乙": ["풀·덩굴", "부드럽게 휘어 자라며 결국 위로 오르는 덩굴. 유연하게 상황을 타고 넘는 감각이 좋고, 사람 사이를 잇는 재주가 있습니다."],
+    "丙": ["태양", "세상을 밝히는 태양. 감정이 얼굴에 그대로 드러나고, 좋으면 확실히 좋다고 말합니다. 사람을 끌어당기는 힘이 큰 대신 자존심이 상하면 오래 앓습니다."],
+    "丁": ["촛불", "어둠을 밝히는 촛불. 겉은 조용한데 속은 뜨겁고, 한 사람에게 오래 마음을 씁니다. 섬세하고 직관이 좋아 남이 놓친 것을 봅니다."],
+    "戊": ["산", "움직이지 않는 큰 산. 쉽게 흔들리지 않고 맡은 일을 끝까지 지킵니다. 무게가 있어 주변 사람들이 기댑니다."],
+    "己": ["밭", "무엇이든 심으면 거두는 밭. 실속을 챙기는 감각이 좋고 사람을 두루 챙깁니다."],
+    "庚": ["칼·바위", "단번에 베는 칼. 결단이 빠르고 옳고 그름이 분명합니다. 뒤끝이 없어 깔끔하지만, 말이 직선이라 상처를 줄 수 있습니다."],
+    "辛": ["보석", "다듬을수록 빛나는 보석. 안목이 높고 자기 기준이 분명합니다. 예민한 감각으로 품질을 가려내는 일에 강합니다."],
+    "壬": ["큰 물", "막힘없이 흐르는 큰 물. 정보와 사람을 넓게 받아들이고, 큰 그림을 그립니다."],
+    "癸": ["이슬·실개천", "조용히 스며드는 물. 관찰이 세고, 말보다 눈치로 먼저 압니다. 속생각이 깊습니다."],
+  };
+  const ELEM_MISSING = {
+    "목": "목이 없습니다. 시작하는 힘과 기획이 약해질 수 있으니, 새 일은 작게라도 매일 시작해 보세요.",
+    "화": "화가 없습니다. 표현과 열정이 아껴져 마음이 식기 쉽습니다. 좋아하는 것을 사람 앞에서 말하는 연습이 약이 됩니다.",
+    "토": "토가 없습니다. 중간에서 붙잡아 주는 힘이 약해 계획이 흩어지기 쉽습니다. 마감과 루틴을 정해 두세요.",
+    "금": "금이 없습니다. 마무리와 결단, 돈을 지키는 힘이 약합니다. 벌이는 재주에 비해 남는 게 적기 쉬워, 통장을 나누고 자동이체를 거세요.",
+    "수": "수가 없습니다. 유연함과 정보 수집이 아쉽습니다. 사람 이야기를 듣고 기록하는 습관이 큰 자산이 됩니다.",
+  };
+  const ELEM_MAX = {
+    "목": "목이 많습니다. 생각과 계획이 앞서 몸이 따라가지 못할 수 있습니다. 하나를 끝내고 다음을 시작하세요.",
+    "화": "화가 많습니다. 열정이 앞서 지치기 쉽고 말이 세집니다. 쉬는 시간을 일정처럼 잡아 두세요.",
+    "토": "토가 많습니다. 안정을 좋아해 변화가 늦습니다. 한 달에 한 번은 낯선 시도를 정해 두세요.",
+    "금": "금이 많습니다. 기준이 높아 자기에게도 엄격합니다. 80%면 넘기는 연습이 필요합니다.",
+    "수": "수가 많습니다. 생각이 많아 결정이 늦습니다. 기한을 정해 두면 훨씬 빨라집니다.",
+  };
+  const TEN_GOD_INFO = {
+    "비견": ["자립심", "내 힘으로 서려는 기운. 동료·경쟁자와 함께 움직일 때 힘이 붙습니다."],
+    "겁재": ["승부욕", "판을 뒤집으려는 기운. 사람과 돈이 오가며 배우는 쪽입니다."],
+    "식신": ["표현·기술", "내 것을 편하게 꺼내 보이는 기운. 콘텐츠·요리·기술처럼 손으로 만드는 일에 강합니다."],
+    "상관": ["재주·비판", "재주가 많고 눈에 잘 띄는 기운. 다만 말이 앞서면 손해를 봅니다."],
+    "편재": ["활동 재물", "크게 벌고 크게 쓰는 돈. 여러 곳에서 들어오는 구조에 강합니다."],
+    "정재": ["꼼꼼한 재물", "한 곳에서 꾸준히 쌓는 돈. 저축과 관리에 강합니다."],
+    "편관": ["추진·책임", "압박 속에서 일이 커지는 기운. 책임을 지고 밀어붙이는 자리에서 강합니다."],
+    "정관": ["조직·신뢰", "규칙과 신뢰로 인정받는 기운. 조직·공직·관리 자리에 어울립니다."],
+    "편인": ["직관·전문", "남과 다른 방식으로 파고드는 기운. 기획·연구·틈새 전문성이 무기입니다."],
+    "정인": ["배움·보호", "배움과 돌봄을 받는 기운. 공부·자격·문서에서 이득이 생깁니다."],
+  };
+
+  function buildReading(chart) {
+    const dm = chart.day_master;
+    const [name, text] = STEM_INFO[dm.stem];
+    const elems = chart.elements;
+    const tg = chart.ten_gods;
+    const counts = {};
+    for (const g of tg) counts[g] = (counts[g] || 0) + 1;
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const missing = Object.entries(elems).filter(([, n]) => n === 0).map(([e]) => e);
+    const heavy = Object.entries(elems).filter(([, n]) => n >= 3).map(([e]) => e);
+
+    const lines = [];
+    lines.push({ title: "일간", head: `${dm.stem}(${dm.yang ? "양" : "음"}) · ${name}`, body: text });
+    const strengthText = {
+      "신강": "기운이 센 편이라 밀어붙이는 힘이 좋습니다. 다만 남의 말을 듣는 여유가 성과를 두 배로 만듭니다.",
+      "중화": "기운의 균형이 잡힌 편입니다. 어느 한쪽으로 치우치지 않아 오래 가는 타입입니다.",
+      "신약": "기운이 여린 편이라 혼자 다 짊어지면 쉽게 지칩니다. 사람과 시스템에 나눠 맡기는 것이 핵심입니다.",
+    }[chart.strength];
+    lines.push({ title: "기운의 세기", head: chart.strength, body: strengthText });
+
+    const elemBody = [];
+    if (missing.length) elemBody.push(ELEM_MISSING[missing[0]]);
+    if (heavy.length) elemBody.push(ELEM_MAX[heavy[0]]);
+    if (!elemBody.length) elemBody.push("오행이 고르게 퍼져 있어 어느 하나 크게 흔들리는 자리가 적습니다.");
+    lines.push({
+      title: "오행",
+      head: Object.entries(elems).map(([e, n]) => `${e}${n}`).join(" "),
+      body: elemBody.join(" ")
+    });
+
+    const groups = { 인성: 0, 비겁: 0, 식상: 0, 재성: 0, 관성: 0 };
+    for (const g of tg) {
+      if (g === "편인" || g === "정인") groups.인성++;
+      else if (g === "비견" || g === "겁재") groups.비겁++;
+      else if (g === "식신" || g === "상관") groups.식상++;
+      else if (g === "편재" || g === "정재") groups.재성++;
+      else groups.관성++;
+    }
+    const tgTexts = top.slice(0, 3).map(([g, n]) => `${g}(${TEN_GOD_INFO[g][0]}) ${n}개 — ${TEN_GOD_INFO[g][1]}`);
+    if (groups.관성 >= 2 && chart.strength !== "신강") {
+      tgTexts.push("관성이 강한데 일간이 무거운 편은 아니라서, 압박과 책임을 혼자 다 받아내면 금방 지칩니다. 일을 나눠 맡길 사람과 규칙을 먼저 만들어 두는 쪽이 오래 갑니다.");
+    }
+    if (groups.식상 >= 2) {
+      tgTexts.push("식상이 두 개라 표현력이 좋습니다. 말·글·콘텐츠로 꺼내 보이는 일이 결국 재물이 됩니다.");
+    }
+    lines.push({
+      title: "십신",
+      head: Object.entries(groups).filter(([, n]) => n > 0).map(([g, n]) => `${g}${n}`).join(" · "),
+      body: tgTexts.join(" ")
+    });
+
+    const curD = chart.daeun.items.find((x) => x.start_year <= chart.centerYear && chart.centerYear <= x.end_year) || chart.daeun.items[0];
+    lines.push({
+      title: "현재 대운",
+      head: `${curD.hanja}(${curD.kor}) · ${curD.age}세~ (${curD.start_year}~${curD.end_year})`,
+      body: `지금은 10년 주기로 ${curD.kor}(${curD.stem_tg}·${curD.branch_tg}) 대운을 지나는 중입니다. 전반 5년은 ${curD.stem_tg}(${TEN_GOD_INFO[curD.stem_tg][0]}), 후반 5년은 ${curD.branch_tg}(${TEN_GOD_INFO[curD.branch_tg][0]}) 기운이 앞섭니다. ${TEN_GOD_INFO[curD.branch_tg][1]}`
+    });
+
+    const seunCur = chart.seun.find((x) => x.year === chart.centerYear) || chart.seun[1];
+    const clashes = chart.pillars.filter((p) => p.branch === "子" && seunCur.branch === "午").map((p) => p.label);
+    const sTexts = [`${seunCur.year}년은 ${seunCur.kor}(${seunCur.hanja})년으로 ${seunCur.stem_tg}·${seunCur.branch_tg}의 해입니다.`];
+    if (clashes.length) {
+      sTexts.push(`세운의 오(午)가 ${clashes.join(", ")}주의 자(子)와 정면으로 부딪혀(子午沖), 이사·이직·거처 변경처럼 자리를 옮기는 일이 생기기 쉽습니다.`);
+    }
+    lines.push({ title: `${seunCur.year}년 세운`, head: `${seunCur.kor}년 · ${seunCur.stem_tg}·${seunCur.branch_tg}`, body: sTexts.join(" ") });
+
+    const curMonth = new Date().getMonth() + 1;
+    const wolCur = chart.wolun.find((w) => w.month === curMonth) || chart.wolun[0];
+    lines.push({
+      title: `${curMonth}월 월운`,
+      head: `${wolCur.hanja}(${wolCur.kor})월 · ${wolCur.stem_tg}·${wolCur.branch_tg}`,
+      body: `이번 달은 ${wolCur.kor}월로, ${wolCur.stem_tg}(${TEN_GOD_INFO[wolCur.stem_tg][0]})과 ${wolCur.branch_tg}(${TEN_GOD_INFO[wolCur.branch_tg][0]}) 기운이 함께 들어옵니다.`
+    });
+
+    return lines;
+  }
+
+  const hourSel = document.getElementById("hour");
+  const minSel = document.getElementById("minute");
+  hourSel.innerHTML = '<option value="none">모름</option>' +
+    Array.from({length: 24}, (_, h) => `<option value="${h}">${String(h).padStart(2,"0")}시</option>`).join("");
+  minSel.innerHTML = Array.from({length: 12}, (_, i) => {
+    const m = i * 5;
+    return `<option value="${m}">${String(m).padStart(2,"0")}분</option>`;
+  }).join("");
+  hourSel.value = "21";
+  minSel.value = "30";
+
+  const elemClass = (e) => "e-" + e;
+  const yunCell = (top, item, isNow) =>
+    `<div class="yun-cell${isNow ? " now" : ""}">
+      <div class="top">${top}</div>
+      <div class="hz"><span class="${elemClass(item.stem_elem)}">${item.stem}</span><br><span class="${elemClass(item.branch_elem)}">${item.branch}</span></div>
+      <div class="tg">${item.stem_tg}·${item.branch_tg}</div>
+    </div>`;
+
+  function run() {
+    const birth = document.getElementById("birth").value;
+    if (!birth) return;
+    const [y, m, d] = birth.split("-").map(Number);
+    const hour = hourSel.value === "none" ? null : Number(hourSel.value);
+    const minute = Number(minSel.value || 0);
+    const gender = document.getElementById("gender").value;
+    const chart = analyze(y, m, d, hour, minute, gender);
+    const reading = buildReading(chart);
+
+    const order = { "년": 0, "월": 1, "일": 2, "시": 3 };
+    const list = chart.pillars.slice().sort((a, b) => order[a.label] - order[b.label]);
+    if (list.length === 3) list.push({ label: "시", unknown: true });
+    document.getElementById("pillars").innerHTML = list.map((p) => {
+      if (p.unknown) return `<div class="pillar unknown"><div class="lbl">시</div><div class="hz">모름</div><div class="el">시간 미입력</div></div>`;
+      return `<div class="pillar">
+        <div class="lbl">${p.label}</div>
+        <div class="hz"><span class="${elemClass(p.stem_elem)}">${p.stem}</span><br><span class="${elemClass(p.branch_elem)}">${p.branch}</span></div>
+        <div class="el">${p.stem_elem}·${p.branch_elem}</div>
+      </div>`;
+    }).join("");
+
+    const max = Math.max(1, ...Object.values(chart.elements));
+    document.getElementById("elements").innerHTML = Object.entries(chart.elements).map(([e, n]) =>
+      `<div class="el-cell">
+        <div class="n ${elemClass(e)}">${n}</div>
+        <div class="bar"><i class="${elemClass(e)}" style="width:${(n / max) * 100}%;background:currentColor"></i></div>
+        <div class="t">${e}</div>
+      </div>`
+    ).join("");
+
+    const curYear = chart.centerYear;
+    const curMonth = new Date().getMonth() + 1;
+    document.getElementById("daeun-box").innerHTML =
+      `<div class="yun-head">대운 (10년 주기)<span>${chart.daeun.forward ? "순행" : "역행"} · 대운수 ${chart.daeun.daeun_num}</span></div>
+       <div class="yun-strip">${chart.daeun.items.map((x) => yunCell(`${x.age}세 (${x.start_year})`, x, x.start_year <= curYear && curYear <= x.end_year)).join("")}</div>`;
+    document.getElementById("seun-box").innerHTML =
+      `<div class="yun-head">세운 (매년)<span>입춘 기준</span></div>
+       <div class="yun-strip">${chart.seun.map((x) => yunCell(`${x.year}년`, x, x.year === curYear)).join("")}</div>`;
+    document.getElementById("wolun-box").innerHTML =
+      `<div class="yun-head">${curYear}년 월운 (매월)<span>절기 기준</span></div>
+       <div class="yun-strip">${chart.wolun.map((x) => yunCell(`${x.month}월`, x, x.month === curMonth)).join("")}</div>`;
+
+    document.getElementById("reading").innerHTML = reading.map((r) =>
+      `<div class="card"><h2>${r.title}<span>${r.head}</span></h2><p>${r.body}</p></div>`
+    ).join("");
+    document.getElementById("result").style.display = "flex";
+  }
+
+  document.getElementById("form").addEventListener("submit", (e) => { e.preventDefault(); run(); });
+  run();
+})();
+</script>
+</body>
+</html>
