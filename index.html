@@ -196,7 +196,7 @@
     <div class="row">
       <label>생년월일 (양력) · 성별</label>
       <div class="line">
-        <input type="date" id="birth" value="1984-10-09" min="1900-01-01" max="2100-12-31" style="flex:2;" />
+        <input type="date" id="birth" value="" min="1900-01-01" max="2100-12-31" style="flex:2;" />
         <select id="gender" style="flex:1;">
           <option value="male">남성</option>
           <option value="female">여성</option>
@@ -323,7 +323,7 @@
     const yStem = mod(jy - 4, 10), yBranch = mod(jy - 4, 12);
     const mStem = mod((yStem * 2 + 2) + mod(mBranch - 2, 12), 10);
 
-    // 일주 (1984-10-09 = 丙子 = 12)
+    // 일주 기준일(丙子 = 12)
     const anchorDays = Math.floor(Date.UTC(1984, 9, 9) / 86400000);
     const curDays = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
     const dIdx = mod((curDays - anchorDays) + 12, 60);
@@ -555,8 +555,8 @@
     const m = i * 5;
     return `<option value="${m}">${String(m).padStart(2,"0")}분</option>`;
   }).join("");
-  hourSel.value = "21";
-  minSel.value = "30";
+  hourSel.value = "none";
+  minSel.value = "0";
 
   const elemClass = (e) => "e-" + e;
   const yunCell = (top, item, isNow) =>
@@ -567,8 +567,10 @@
     </div>`;
 
   function run() {
+    const msg = document.getElementById("msg");
     const birth = document.getElementById("birth").value;
-    if (!birth) return;
+    if (!birth) { msg.textContent = "생년월일을 넣어 주세요."; return; }
+    msg.textContent = "";
     const [y, m, d] = birth.split("-").map(Number);
     const hour = hourSel.value === "none" ? null : Number(hourSel.value);
     const minute = Number(minSel.value || 0);
@@ -616,7 +618,6 @@
   }
 
   document.getElementById("form").addEventListener("submit", (e) => { e.preventDefault(); run(); });
-  run();
 })();
 </script>
 </body>
