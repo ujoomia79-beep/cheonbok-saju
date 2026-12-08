@@ -194,20 +194,22 @@
 
   <form id="form">
     <div class="row">
-      <label>생년월일 (양력) · 성별</label>
+      <label>생년월일 (양력)</label>
       <div class="line">
-        <input type="date" id="birth" value="" min="1900-01-01" max="2100-12-31" style="flex:2;" />
-        <select id="gender" style="flex:1;">
-          <option value="male">남성</option>
-          <option value="female">여성</option>
-        </select>
+        <select id="b-year" style="flex:1.4;"></select>
+        <select id="b-month" style="flex:1;"></select>
+        <select id="b-day" style="flex:1;"></select>
       </div>
     </div>
     <div class="row">
-      <label>태어난 시간</label>
+      <label>태어난 시간 · 성별</label>
       <div class="line">
         <select id="hour"></select>
         <select id="minute"></select>
+        <select id="gender">
+          <option value="male">남성</option>
+          <option value="female">여성</option>
+        </select>
       </div>
     </div>
     <button class="go" type="submit" id="go">풀이 보기</button>
@@ -547,6 +549,30 @@
     return lines;
   }
 
+  const yearSel = document.getElementById("b-year");
+  const monthSel = document.getElementById("b-month");
+  const daySel = document.getElementById("b-day");
+  yearSel.innerHTML = '<option value="">년</option>' +
+    Array.from({length: 107}, (_, i) => {
+      const yy = 2026 - i;
+      return `<option value="${yy}">${yy}년</option>`;
+    }).join("");
+  monthSel.innerHTML = '<option value="">월</option>' +
+    Array.from({length: 12}, (_, i) => `<option value="${i + 1}">${i + 1}월</option>`).join("");
+
+  function fillDays() {
+    const prev = daySel.value;
+    const yy = Number(yearSel.value) || 2000;
+    const mm = Number(monthSel.value) || 1;
+    const maxD = monthSel.value ? new Date(yy, mm, 0).getDate() : 31;
+    daySel.innerHTML = '<option value="">일</option>' +
+      Array.from({length: maxD}, (_, i) => `<option value="${i + 1}">${i + 1}일</option>`).join("");
+    if (prev && Number(prev) <= maxD) daySel.value = prev;
+  }
+  fillDays();
+  yearSel.addEventListener("change", fillDays);
+  monthSel.addEventListener("change", fillDays);
+
   const hourSel = document.getElementById("hour");
   const minSel = document.getElementById("minute");
   hourSel.innerHTML = '<option value="none">모름</option>' +
@@ -568,10 +594,14 @@
 
   function run() {
     const msg = document.getElementById("msg");
-    const birth = document.getElementById("birth").value;
-    if (!birth) { msg.textContent = "생년월일을 넣어 주세요."; return; }
+    if (!yearSel.value || !monthSel.value || !daySel.value) {
+      msg.textContent = "생년월일(년·월·일)을 모두 선택해 주세요.";
+      return;
+    }
     msg.textContent = "";
-    const [y, m, d] = birth.split("-").map(Number);
+    const y = Number(yearSel.value);
+    const m = Number(monthSel.value);
+    const d = Number(daySel.value);
     const hour = hourSel.value === "none" ? null : Number(hourSel.value);
     const minute = Number(minSel.value || 0);
     const gender = document.getElementById("gender").value;
