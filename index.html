@@ -1127,6 +1127,9 @@ var ZREL = {
   same:    { label: "비화", score: 1,
     line: "오늘 일진이 띠와 같은 지지로 들어와 기운이 두 배로 세집니다. 추진력은 좋지만 고집도 함께 세지는 날입니다.",
     tip: "내 말이 세게 들리지 않는지 한 번만 살피세요." },
+  sameElem: { label: "비화", score: 1,
+    line: "띠와 오늘 일진의 오행이 같아 기운이 겹칩니다. 힘은 두 배로 붙지만 고집도 함께 세지는 날입니다.",
+    tip: "내 주장을 한 번만 접어 보면 일이 부드러워집니다." },
   yukhap:  { label: "육합", score: 8,
     line: "띠의 지지와 오늘 일진이 육합을 이뤄, 사람을 통해 막힌 일이 부드럽게 풀립니다.",
     tip: "미뤄 둔 연락과 부탁을 오늘 꺼내세요." },
@@ -1935,6 +1938,7 @@ function analyzeCompat(a, b) {
     if (hasPair(CHUNG, A, B)) return "chung";
     if (hasPair(HYEONG, A, B)) return "hyeong";
     var eA = ELEM_CYCLE.indexOf(BRANCH_ELEM[a]), eB = ELEM_CYCLE.indexOf(BRANCH_ELEM[b]);
+    if (eA === eB) return "sameElem";
     if ((eB + 1) % 5 === eA) return "gen";
     if ((eA + 1) % 5 === eB) return "meGen";
     if ((eB + 2) % 5 === eA) return "dayCtrl";
