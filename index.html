@@ -1936,6 +1936,19 @@ function buildChapter(c) {
   var age = c.birth ? (c.centerYear - c.birth.y + 1) : null;
   var pd = paidDaeunInfo(c);
   var items = pd.items, i0 = pd.i0, cur = pd.cur;
+  /* 대운 표가 끝난 나이(고령)는 다음 10년을 이어서 계산해 미래 카드를 만든다 */
+  if (!items[i0 + 1]) {
+    var lastIt = items[items.length - 1];
+    var stepC = c.daeun.forward ? 1 : -1;
+    var sC = mod(STEMS.indexOf(lastIt.stem) + stepC, 10), bC = mod(BRANCHES.indexOf(lastIt.branch) + stepC, 12);
+    items.push({
+      age: lastIt.age + 10, start_year: lastIt.end_year + 1, end_year: lastIt.end_year + 10,
+      hanja: STEMS[sC] + BRANCHES[bC], kor: STEM_KOR[sC] + BRANCH_KOR[bC],
+      stem: STEMS[sC], branch: BRANCHES[bC], stem_elem: STEM_ELEM[sC], branch_elem: BRANCH_ELEM[bC], s: sC, b: bC,
+      stem_tg: tenGod(c.day_master.element, c.day_master.yang, STEM_ELEM[sC], STEM_YANG[sC]),
+      branch_tg: tenGod(c.day_master.element, c.day_master.yang, BRANCH_ELEM[bC], branchYang(bC))
+    });
+  }
   var sig = chartSig(c);
   var yNow = c.centerYear;
   var teen = age !== null && age < 20;
@@ -2010,9 +2023,11 @@ function buildChapter(c) {
   if (nx) {
     futHead = nx.age + "세~ · " + nx.kor;
     futBody.push("다음 흐름(대운)은 '" + nx.kor + "'이며, " + nx.age + "세가 되는 " + nx.start_year + "년부터 " + nx.end_year + "년까지 이어집니다.");
-    futBody.push(teen
-      ? (nx.age < 20 ? "10대 후반부터 이 흐름이 시작됩니다. " : (nx.age < 30 ? "20대에 이 흐름이 시작됩니다. " : "20~30대에 이 흐름이 이어집니다. ")) + LIFE_FUT[groupOf(nx.branch_tg)]
-      : LIFE_FUT[groupOf(nx.branch_tg)]);
+    if (!senior) {
+      futBody.push(teen
+        ? (nx.age < 20 ? "10대 후반부터 이 흐름이 시작됩니다. " : (nx.age < 30 ? "20대에 이 흐름이 시작됩니다. " : "20~30대에 이 흐름이 이어집니다. ")) + LIFE_FUT[groupOf(nx.branch_tg)]
+        : LIFE_FUT[groupOf(nx.branch_tg)]);
+    }
   } else {
     futBody.push("지금 흐름이 이어지며, 새로 크게 바뀌는 구간은 아직 잡히지 않았습니다.");
   }
