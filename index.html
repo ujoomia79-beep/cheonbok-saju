@@ -1198,9 +1198,12 @@ function crossRelations(A, B) {
 }
 
 function currentDaeun(c) {
-  return c.daeun.items.find(function (x) {
+  var hit = c.daeun.items.find(function (x) {
     return x.start_year <= c.centerYear && c.centerYear <= x.end_year;
-  }) || c.daeun.items[0];
+  });
+  if (hit) return hit;
+  /* 대운 표 8칸 범위를 벗어난 나이(고령)는 유료 풀이와 같은 방식으로 다음 대운을 이어서 계산한다 */
+  return paidDaeunInfo(c).cur;
 }
 
 function luckyElement(c) {
