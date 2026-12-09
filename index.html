@@ -2432,7 +2432,7 @@ function buildPaidFull(c) {
   var dom = dominantGroup(groups);
   c.seun.forEach(function (x) {
     if (groupOf(x.stem_tg) === dom || groupOf(x.branch_tg) === dom) {
-      pushPt(x.year, x.year + "년 " + x.hanja + "년에는 " + x.stem_tg + "·" + x.branch_tg + "이 들어와, 원국의 중심인 " + dom + " 기운이 다시 힘을 받습니다. 미뤄 둔 결정을 이 해에 하면 힘이 붙고, 그냥 흘려보내면 다음 대운까지 기다려야 합니다.");
+      pushPt(x.year, x.year + "년 " + x.hanja + "년에는 " + x.stem_tg + "·" + x.branch_tg + " 기운이 들어와, 원국의 중심인 " + dom + " 기운이 다시 힘을 받습니다. 미뤄 둔 결정을 이 해에 하면 힘이 붙고, 그냥 흘려보내면 다음 대운까지 기다려야 합니다.");
     }
   });
   pts.sort(function (a, b) { return parseInt(a.k, 10) - parseInt(b.k, 10); });
