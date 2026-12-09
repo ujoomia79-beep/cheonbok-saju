@@ -1958,6 +1958,20 @@ function analyzeCompat(a, b) {
     return " " + arr[seed % arr.length];
   }
 
+  // 나이 든 분께는 사업·계약 대신 건강·가족 쪽 조언을 드린다
+  var ZAGE_ADV = {
+    "80": [
+      "약과 병원 일정을 먼저 챙기고, 가족에게 안부 전화 한 통 하세요.",
+      "따뜻하게 입고 무리한 외출은 오늘만큼은 피하세요.",
+      "자식·손주에게 짧은 연락 한 통이 오늘의 가장 큰 복입니다."
+    ],
+    "70": [
+      "무거운 것은 자식에게 부탁하고, 오늘은 가볍게 몸을 움직이세요.",
+      "미뤄 둔 건강검진과 약 챙기기를 오늘 해 두면 마음이 놓입니다.",
+      "재산 이야기는 서두르지 말고 가족과 의논해 결정하세요."
+    ]
+  };
+
   // 날짜·연도에 따라 항상 같은 값이 나오는 섞기 (운세를 결정적으로 바꾸기 위한 장치)
   function zhash(a, b, c) {
     var n = Math.imul(a + 0x9e3779b9, 0x85ebca6b)
@@ -2019,12 +2033,16 @@ function analyzeCompat(a, b) {
         else if (isOutputTg(g)) body += " 다만 " + ZREL[rk].label + "이 있는 날이라 말과 글이 오해를 사지 않게 다듬으세요.";
       }
       body += ageLine(p.y - y + 1, zhash(y, t.idx, 41));
+      var age = p.y - y + 1;
+      var ageAdv = age >= 80 ? ZAGE_ADV["80"] : age >= 70 ? ZAGE_ADV["70"] : null;
+      var advice = ageAdv ? ageAdv[zhash(y, t.idx, 53) % ageAdv.length]
+        : ZTG[g].advice[zhash(y, t.idx, 53) % 2];
       var yb = mod(y - 4, 12);
       return {
         year: y, age: p.y - y + 1,
         hanja: STEMS[ys] + BRANCHES[yb], kor: STEM_KOR[ys] + BRANCH_KOR[yb],
         tg: g, relKey: rk, score: sc, body: body,
-        advice: ZTG[g].advice[zhash(y, t.idx, 53) % 2]
+        advice: advice
       };
     });
 
@@ -2047,7 +2065,8 @@ function analyzeCompat(a, b) {
     $("zgrid").innerHTML = ZODIAC.map(function (z) {
       var d = zodiacDaily(z, p);
       var yy = zodiacYears(z.b, p.y);
-      var ys = [yy[0], yy[Math.floor(yy.length / 2)], yy[yy.length - 1]].map(function (y) {
+      var oldies = yy.filter(function (y) { return p.y - y + 1 >= 80; });
+      var ys = [yy[0], yy[Math.floor((yy.length - 1) / 2)], oldies.length ? oldies[0] : yy[yy.length - 1]].map(function (y) {
         return String(y % 100).padStart(2, "0");
       }).join("·");
       return '<button class="zcard" data-z="' + z.slug + '" type="button">'
