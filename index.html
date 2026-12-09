@@ -1116,7 +1116,7 @@ function buildDetail(c) {
   if (c.strength === "신약" && moneyCnt >= 2) m.push("다만 신약한데 재성이 많아 돈은 보이는데 감당이 벅찬 구조입니다. 버는 것보다 지키는 장치(자동이체·통장 분리)를 먼저 만드세요.");
   m.push(moneyCnt > 0
     ? "재물의 바탕인 " + moneyElem + " 기운을 살리는 것이 열쇠입니다. 수입의 20%는 손대지 않는 계좌로 옮기는 규칙 하나면 이 사주의 재물은 훨씬 단단해집니다."
-    : "수입이 생길 때마다의 " + moneyElem + " 기운을 살리는 쪽으로, 월급일 다음 날 자동이체로 20%를 떼어 두세요.");
+    : "이 사주의 재물은 " + moneyElem + " 기운을 쓰는 일(" + ELEM_CAREER[moneyElem] + ")과 연결될 때 잘 붙습니다. 월급일 다음 날 자동이체로 20%를 떼어 두는 습관부터 시작하세요.");
   m.push(dMoney
     ? "지금 대운(" + cur.hanja + ")에 재성이 들어와 있어 10년 중 재물이 움직이는 구간입니다. 벌어 둔 돈을 자산으로 바꾸기 좋습니다."
     : "지금 대운(" + cur.hanja + ")은 재성 운이 아니라 본업과 저축으로 힘을 모으는 구간입니다. 큰 투자보다 현금을 지키세요.");
@@ -1134,7 +1134,9 @@ function buildDetail(c) {
   if (heavyTop !== dm.element) fields.push(ELEM_CAREER[heavyTop]);
   var j = [];
   j.push("적성의 중심은 " + fits.slice(0, 2).join(", ") + " 쪽입니다.");
-  j.push("일간의 " + dm.element + " 기운과 가장 강한 " + heavyTop + " 기운을 살리면 " + fields.join(" / ") + " 분야가 잘 맞습니다.");
+  j.push(heavyTop === dm.element
+    ? "일간의 " + dm.element + " 기운을 살리면 " + fields[0] + " 분야가 잘 맞습니다."
+    : "일간의 " + dm.element + " 기운과 가장 강한 " + heavyTop + " 기운을 살리면 " + fields.join(" / ") + " 분야가 잘 맞습니다.");
   j.push(c.strength === "신강"
     ? "압박을 이겨내는 힘이 있어 책임이 큰 자리에서 오히려 성장합니다."
     : (c.strength === "신약"
@@ -1152,7 +1154,7 @@ function buildDetail(c) {
   if (spouseCnt === 0) l.push("배우자성인 " + spouseGroup + "이 원국에 없어 인연이 늦게 오거나 스스로 만들어 가는 편입니다. 소개·모임처럼 만날 자리를 일부러 만드는 것이 답입니다.");
   else if (spouseCnt >= 3) l.push("배우자성인 " + spouseGroup + "이 " + spouseCnt + "개로 인연의 문이 넓습니다. 다만 선택지가 많아 결정이 늦어질 수 있으니 기준을 미리 정해 두세요.");
   else l.push("배우자성인 " + spouseGroup + "이 " + spouseCnt + "개로 한 사람에게 집중하는 편입니다. 인연이 오면 오래 갑니다.");
-  l.push("일지 " + dayP.branch + "는 배우자궁 — " + BRANCH_INFO[dayP.branch]);
+  l.push("배우자궁인 일지 " + dayP.branch + " — " + BRANCH_INFO[dayP.branch]);
   var dayChung = inner.chung.filter(function (x) { return x.indexOf("일 ") >= 0; });
   if (dayChung.length) l.push("원국 안에서 일지가 " + dayChung[0] + " 충을 이뤄, 가까운 사이에서 밀당과 잦은 의견 차이가 생기기 쉽습니다. 다투면 그날 안에 말로 풀어야 합니다.");
   if (inner.hap.length) l.push("한편 " + inner.hap[0] + " 육합이 있어 사람을 끌어당기는 복이 있습니다.");
