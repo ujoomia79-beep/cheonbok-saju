@@ -412,7 +412,7 @@
   <header>
     <img class="mascot" src="dongja.png" alt="천복동자" />
     <h1>천복동자</h1>
-    <div class="sub">생년월일만 넣으면 사주팔자·오늘의 운세를 바로 풀어 드려요</div>
+    <div class="sub">띠별 오늘의 운세는 생년월일 없이 바로, 사주팔자는 생년월일만 넣으면 풀어 드려요</div>
     <div class="rule"></div>
   </header>
 
@@ -2359,6 +2359,7 @@ function analyzeCompat(a, b) {
     var q = new URLSearchParams(location.search);
     var zs = q.get("z");
     if (zs && ZODIAC_BY_SLUG[zs]) { openZodiac(zs); return true; }
+    if (q.get("t") === "zodiac") { openZodiacHome(); return true; }
     var y = Number(q.get("y")), m = Number(q.get("m")), d = Number(q.get("d"));
     if (!validDate(y, m, d)) return false;
     var h = q.get("h");
