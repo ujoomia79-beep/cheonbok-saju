@@ -1982,11 +1982,36 @@ function paidOrgKey(groups) {
   if (groups.인성 >= 2) return "pro";
   return "org";
 }
-function daeunIdx(c) {
-  for (var i = 0; i < c.daeun.items.length; i++) {
-    if (c.daeun.items[i].start_year <= c.centerYear && c.centerYear <= c.daeun.items[i].end_year) return i;
+/* 대운 표가 현재 나이를 덮지 못하는 경우(고령) 다음 대운을 이어서 만든다 */
+function paidDaeunItems(c) {
+  var items = c.daeun.items.slice();
+  var dm = c.day_master, step = c.daeun.forward ? 1 : -1, guard = 0;
+  function covers() {
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].start_year <= c.centerYear && c.centerYear <= items[i].end_year) return true;
+    }
+    return false;
   }
-  return 0;
+  while (!covers() && guard++ < 12) {
+    var last = items[items.length - 1];
+    var s = mod(last.s + step, 10), b = mod(last.b + step, 12);
+    items.push({
+      age: last.age + 10, start_year: last.end_year + 1, end_year: last.end_year + 10,
+      hanja: STEMS[s] + BRANCHES[b], kor: STEM_KOR[s] + BRANCH_KOR[b],
+      stem: STEMS[s], branch: BRANCHES[b], stem_elem: STEM_ELEM[s], branch_elem: BRANCH_ELEM[b],
+      s: s, b: b,
+      stem_tg: tenGod(dm.element, dm.yang, STEM_ELEM[s], STEM_YANG[s]),
+      branch_tg: tenGod(dm.element, dm.yang, BRANCH_ELEM[b], branchYang(b))
+    });
+  }
+  return items;
+}
+function paidDaeunInfo(c) {
+  var items = paidDaeunItems(c), i0 = 0;
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].start_year <= c.centerYear && c.centerYear <= items[i].end_year) { i0 = i; break; }
+  }
+  return { items: items, i0: i0, cur: items[i0] };
 }
 function teaserOf(p) {
   var m = String(p).match(/^[^.!?]*[.!?]/);
@@ -2205,8 +2230,9 @@ function buildPaidMoney(c) {
   var dom = dominantGroup(groups);
   var pN = countTg(c, "편재"), jN = countTg(c, "정재");
   var moneyCnt = groups.재성;
-  var curD = currentDaeun(c);
-  var i0 = daeunIdx(c);
+  var pd = paidDaeunInfo(c);
+  var curD = pd.cur;
+  var i0 = pd.i0;
   var seunCur = c.seun.filter(function (x) { return x.year === c.centerYear; })[0] || c.seun[0];
   var blocks = [];
 
@@ -2290,7 +2316,7 @@ function buildPaidMoney(c) {
   var minYear = nowD.getMonth() >= 10 ? c.centerYear + 1 : c.centerYear;
   var careerYears = c.seun.filter(function (x) { return x.year >= minYear && (isCareerTg(x.stem_tg) || isCareerTg(x.branch_tg)); }).map(function (x) { return x.year; });
   var moneyYears = c.seun.filter(function (x) { return x.year >= minYear && (isMoneyTg(x.stem_tg) || isMoneyTg(x.branch_tg)); }).map(function (x) { return x.year; });
-  var nextD = c.daeun.items[i0 + 1];
+  var nextD = pd.items[i0 + 1];
   var timing = careerYears.length
     ? "이직·승진처럼 자리가 바뀌는 결정은 " + careerYears.join("·") + "년처럼 관성이 들어오는 해에 하면 힘이 붙습니다. 그런 해에는 평가·시험·발령처럼 시험대가 생기고, 준비한 사람이 자리를 가져갑니다."
     : "앞으로 몇 해 안에 관성이 크게 들어오는 해가 없습니다. 지금은 이직보다 한 자리에서 실적과 자격을 쌓는 쪽이 유리하고, 자리를 옮긴다면 대운이 바뀌는 " + (nextD ? nextD.start_year : c.centerYear + 5) + "년을 기준으로 보세요.";
@@ -2393,8 +2419,9 @@ function buildPaidFull(c) {
   var sig = chartSig(c);
   var groups = groupCounts(c.ten_gods);
   var e = c.elements;
-  var i0 = daeunIdx(c);
-  var items = c.daeun.items;
+  var pd = paidDaeunInfo(c);
+  var i0 = pd.i0;
+  var items = pd.items;
   var extra = [];
   var nowD2 = new Date();
   var minYear2 = nowD2.getMonth() >= 10 ? c.centerYear + 1 : c.centerYear;
@@ -2448,6 +2475,7 @@ function buildPaidFull(c) {
     }
   });
   pts.sort(function (a, b) { return parseInt(a.k, 10) - parseInt(b.k, 10); });
+  pts = pts.filter(function (p) { return parseInt(p.k, 10) >= minYear2; });
   if (!pts.length) {
     pts.push({ k: c.centerYear + "년", v: "원국·대운·세운이 크게 부딪히는 해는 앞으로 5년 안에 없습니다. 이런 시기는 무리하게 판을 바꾸기보다 지금 하는 일을 10년 단위로 키우는 데 쓰면 좋습니다." });
   }
@@ -2456,7 +2484,7 @@ function buildPaidFull(c) {
   /* 시기별 실행 조언 */
   var ratio = c.strength === "신강" ? 25 : (c.strength === "신약" ? 15 : 20);
   var pN = countTg(c, "편재"), jN = countTg(c, "정재");
-  var curD = currentDaeun(c);
+  var curD = pd.cur;
   var careerYears = c.seun.filter(function (x) { return x.year >= minYear2 && (isCareerTg(x.stem_tg) || isCareerTg(x.branch_tg)); }).map(function (x) { return x.year; });
   var orgKey = paidOrgKey(groups);
   var spouseGroup = c.gender === "male" ? "재성" : "관성";
