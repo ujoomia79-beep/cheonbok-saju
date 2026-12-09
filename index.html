@@ -2884,12 +2884,12 @@ function buildPaidFull(c) {
   pn.push(senior2
     ? "이 나이에는 새 일을 벌이기보다 하던 일을 매듭짓는 쪽이 복을 부릅니다. 남은 시간을 누구와 쓰고 싶은지 먼저 정해 보세요."
     : "지금 가장 아까운 것은 시간입니다. 돈은 다시 벌 수 있어도 10년은 돌아오지 않으니, 하지 않을 일을 먼저 정하세요.");
-  extra.push({ h: "지금 이 자리", head: curD.hanja + " · " + curD.age + "세 (" + curD.start_year + "~" + curD.end_year + ")", p: pn.join(" ") });
+  extra.push({ h: "지금 이 자리", head: curD.hanja + " · " + age2 + "세 (" + curD.start_year + "~" + curD.end_year + ")", p: pn.join(" ") });
 
   /* ---------- 앞으로 10년 ---------- */
   var fb = [];
   if (nextD) {
-    fb.push("다음 10년은 '" + nextD.kor + "'으로 " + nextD.age + "세(" + nextD.start_year + "~" + nextD.end_year + "년)부터 시작됩니다.");
+    fb.push("다음 10년은 '" + nextD.kor + "'" + josaSuffix(nextD.kor, "으로", "로") + " " + nextD.age + "세(" + nextD.start_year + "~" + nextD.end_year + "년)부터 시작됩니다.");
     fb.push(senior2 ? LATE_FUT[groupOf(nextD.branch_tg)] : DEEP_FUT[groupOf(nextD.branch_tg)]);
   } else {
     fb.push("지금 흐름이 이어지고, 새로 크게 바뀌는 구간은 아직 계산되지 않습니다.");
@@ -3687,10 +3687,10 @@ function renderPaid(c) {
       "🔮 천복동자 사주 요약",
       birthLine(b),
       pil,
-      "일간 " + c.day_master.stem + "(" + (c.day_master.yang ? "양" : "음") + ") " + STEM_INFO[c.day_master.stem][0] + " · " + c.strength,
+      "일간 " + c.day_master.stem + "(" + (c.day_master.yang ? "양" : "음") + ") " + STEM_INFO[c.day_master.stem][0] + " · " + STRENGTH_HEAD[c.strength],
       "오행 " + ELEM_CYCLE.map(function (e) { return e + c.elements[e]; }).join(" "),
       "현재 대운 " + cur.hanja + "(" + cur.kor + ") · " + cur.age + "세~ (" + cur.start_year + "~" + cur.end_year + ")",
-      y26 ? "2026년 세운 丙午 · " + y26.stem_tg + "·" + y26.branch_tg : "",
+      y26 ? "2026년 세운 丙午 · " + TEN_GOD_INFO[y26.stem_tg][0] + "·" + TEN_GOD_INFO[y26.branch_tg][0] : "",
       "성격 " + d[0].head + " / 재물 " + d[1].head + " / 직업 " + d[2].head,
       "자세히: " + shareUrl("saju")
     ];
