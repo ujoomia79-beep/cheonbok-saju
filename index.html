@@ -47,7 +47,7 @@
     text-rendering: optimizeLegibility;
   }
   ::selection { background: rgba(201,166,107,0.28); color: #fff; }
-  button { -webkit-tap-highlight-color: transparent; }
+  button { -webkit-tap-highlight-color: transparent; font-family: inherit; }
   button:focus-visible, a:focus-visible, select:focus-visible {
     outline: 1px solid var(--gold-bright); outline-offset: 3px;
   }
@@ -263,7 +263,8 @@
   .stack { display: flex; flex-direction: column; gap: 10px; }
   .hint {
     font-size: 12.5px; color: var(--ink-soft); line-height: 1.6;
-    border: 1px dashed var(--line); border-radius: 6px; padding: 12px 13px;
+    border: 1px dashed rgba(201,166,107,0.22); border-radius: 3px; padding: 12px 13px;
+    background: rgba(201,166,107,0.02);
   }
 
   /* ---------- 원국 ---------- */
@@ -433,7 +434,7 @@
   ul.pts li.good::before { content: "✓"; position: absolute; left: 0; color: var(--wood); font-weight: 700; }
   ul.pts li.care::before { content: "!"; position: absolute; left: 2px; color: var(--seal); font-weight: 700; }
   .bar-big { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
-  .bar-big i { display: block; height: 100%; background: linear-gradient(90deg, var(--water), var(--seal)); }
+  .bar-big i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright)); }
 
   /* ---------- 공유 ---------- */
   .share { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
