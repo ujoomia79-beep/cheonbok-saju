@@ -162,6 +162,7 @@
 
   /* ---------- 원국 ---------- */
   .pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  #today-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pillar {
     background: var(--paper-2);
     border: 1px solid var(--line);
@@ -527,6 +528,13 @@ function mod(n, m) { return ((n % m) + m) % m; }
 function rad(d) { return d * Math.PI / 180; }
 function clamp(n, a, b) { return Math.max(a, Math.min(b, Math.round(n))); }
 
+// 받침에 맞춰 조사를 붙인다: josa("수","을를") -> "수를"
+function josa(word, pair) {
+  var c = word.charCodeAt(word.length - 1);
+  var jong = (c >= 0xAC00 && c <= 0xD7A3) ? (c - 0xAC00) % 28 !== 0 : false;
+  return word + (jong ? pair.charAt(0) : pair.charAt(1));
+}
+
 function julianDayUTC(ms) { return ms / 86400000 + 2440587.5; }
 
 function sunLon(jd) {
@@ -750,7 +758,7 @@ function isOutputTg(g) { return g === "식신" || g === "상관"; }
 /* ---------- 지지 관계 ---------- */
 var YUKHAP = [["子","丑"],["寅","亥"],["卯","戌"],["辰","酉"],["巳","申"],["午","未"]];
 var CHUNG  = [["子","午"],["丑","未"],["寅","申"],["卯","酉"],["辰","戌"],["巳","亥"]];
-var HYEONG = [["寅","巳"],["寅","申"],["巳","申"],["丑","戌"],["戌","未"],["子","卯"]];
+var HYEONG = [["寅","巳"],["丑","戌"],["戌","未"],["子","卯"]];
 var SAMHAP = [
   { br: ["申","子","辰"], el: "수" },
   { br: ["亥","卯","未"], el: "목" },
@@ -1359,21 +1367,21 @@ function analyzeCompat(a, b) {
     cares.push("같은 기운끼리라 고집이 부딪히면 둘 다 못 물러섭니다. 한 번은 먼저 양보하는 규칙을 정해 두세요.");
   } else if (aGenB) {
     score += 11;
-    dayTxt = "내 일간 " + A.element + "이 상대의 " + B.element + "을 생합니다(상생). 내가 먼저 챙기고 밀어주는 관계로, 상대는 내게 기대는 편입니다.";
+    dayTxt = "내 일간 " + josa(A.element, "이가") + " 상대의 " + josa(B.element, "을를") + " 생합니다(상생). 내가 먼저 챙기고 밀어주는 관계로, 상대는 내게 기대는 편입니다.";
     goods.push("상생 관계라 내가 주는 만큼 관계가 안정되고 상대가 나를 신뢰합니다.");
     cares.push("내가 계속 주기만 하면 어느 순간 지칩니다. 받는 연습도 필요합니다.");
   } else if (bGenA) {
     score += 11;
-    dayTxt = "상대의 " + B.element + "이 내 " + A.element + "을 생합니다(상생). 상대가 나를 채워 주는 관계로, 힘들 때 의지할 곳이 됩니다.";
+    dayTxt = "상대의 " + josa(B.element, "이가") + " 내 " + josa(A.element, "을를") + " 생합니다(상생). 상대가 나를 채워 주는 관계로, 힘들 때 의지할 곳이 됩니다.";
     goods.push("상대가 나를 생해 주는 관계라 내가 편안하게 기댈 수 있습니다.");
     cares.push("받는 것에 익숙해져 고마움을 잊으면 관계가 상해집니다.");
   } else if (aCtrlB) {
     score -= 6;
-    dayTxt = "내 " + A.element + "이 상대의 " + B.element + "을 극합니다(상극). 내가 관계의 속도를 정하기 쉽지만, 상대는 눌린다고 느낄 수 있습니다.";
+    dayTxt = "내 " + josa(A.element, "이가") + " 상대의 " + josa(B.element, "을를") + " 극합니다(상극). 내가 관계의 속도를 정하기 쉽지만, 상대는 눌린다고 느낄 수 있습니다.";
     cares.push("내가 이끄는 쪽이라 무심코 상대를 재촉하거나 평가하게 됩니다. 결정을 넘기는 연습이 필요합니다.");
   } else {
     score -= 9;
-    dayTxt = "상대의 " + B.element + "이 내 " + A.element + "을 극합니다(상극). 상대의 속도와 기준에 내가 맞추느라 지칠 수 있는 조합입니다.";
+    dayTxt = "상대의 " + josa(B.element, "이가") + " 내 " + josa(A.element, "을를") + " 극합니다(상극). 상대의 속도와 기준에 내가 맞추느라 지칠 수 있는 조합입니다.";
     cares.push("상대의 기준에 맞추다 내가 지치기 쉬운 구조입니다. 불편한 것을 일찍 말해야 오래 갑니다.");
   }
 
@@ -1389,15 +1397,15 @@ function analyzeCompat(a, b) {
   ELEM_CYCLE.forEach(function (el) {
     if (ea[el] === 0 && eb[el] >= 2) {
       score += 8;
-      fill.push("내 사주에 없는 " + el + "을 상대가 " + eb[el] + "개 갖고 있어 부족한 기운을 채워 줍니다.");
+      fill.push("내 사주에 없는 " + josa(el, "을를") + " 상대가 " + eb[el] + "개 갖고 있어 부족한 기운을 채워 줍니다.");
     } else if (ea[el] === 0 && eb[el] === 1) {
       score += 4;
-      fill.push("내 사주에 없는 " + el + "을 상대가 1개 갖고 있어 조금 보태 줍니다.");
+      fill.push("내 사주에 없는 " + josa(el, "을를") + " 상대가 1개 갖고 있어 조금 보태 줍니다.");
     }
   });
   ELEM_CYCLE.forEach(function (el) {
     if (eb[el] === 0 && ea[el] >= 2) {
-      fill.push("반대로 상대에게 없는 " + el + "을 내가 " + ea[el] + "개 갖고 있어 내가 채워 주는 쪽입니다.");
+      fill.push("반대로 상대에게 없는 " + josa(el, "을를") + " 내가 " + ea[el] + "개 갖고 있어 내가 채워 주는 쪽입니다.");
     }
   });
   var heavyA = ELEM_CYCLE.filter(function (el) { return ea[el] >= 3; });
