@@ -1969,6 +1969,11 @@ function chartSig(c) {
   return s;
 }
 function pickBy(list, seed) { return list[Math.abs(seed) % list.length]; }
+function josaSuffix(word, withJong, withoutJong) {
+  var c = String(word).charCodeAt(String(word).length - 1);
+  var jong = (c >= 0xAC00 && c <= 0xD7A3) ? (c - 0xAC00) % 28 !== 0 : false;
+  return jong ? withJong : withoutJong;
+}
 function countTg(c, name) { return c.ten_gods.filter(function (g) { return g === name; }).length; }
 function paidOrgKey(groups) {
   if (groups.관성 >= 2) return "org";
@@ -2290,7 +2295,7 @@ function buildPaidMoney(c) {
     ? "이직·승진처럼 자리가 바뀌는 결정은 " + careerYears.join("·") + "년처럼 관성이 들어오는 해에 하면 힘이 붙습니다. 그런 해에는 평가·시험·발령처럼 시험대가 생기고, 준비한 사람이 자리를 가져갑니다."
     : "앞으로 몇 해 안에 관성이 크게 들어오는 해가 없습니다. 지금은 이직보다 한 자리에서 실적과 자격을 쌓는 쪽이 유리하고, 자리를 옮긴다면 대운이 바뀌는 " + (nextD ? nextD.start_year : c.centerYear + 5) + "년을 기준으로 보세요.";
   timing += " " + (moneyYears.length
-    ? "내 일을 시작하는 쪽이라면 " + moneyYears.join("·") + "년의 재성 흐름이 신호입니다. 다만 종잇돈은 그해에 벌어서 대는 것이 아니라 그 전 해에 모아 두어야 합니다."
+    ? "내 일을 시작하는 쪽이라면 " + moneyYears.join("·") + "년의 재성 흐름이 신호입니다. 다만 종잣돈은 그해에 벌어서 대는 것이 아니라 그 전 해에 모아 두어야 합니다."
     : "내 일을 시작하려면 재성이 들어오는 해를 기다리기보다, 지금 하는 일에서 거래처와 단가를 먼저 확보해 두세요.");
   var sangGwanSeun = c.seun.filter(function (x) { return x.year >= minYear && (x.stem_tg === "상관" || x.branch_tg === "상관"); }).map(function (x) { return x.year; });
   if (sangGwanSeun.length) timing += " " + sangGwanSeun.join("·") + "년은 상관이 들어오는 해라 말실수와 계약 문구에서 탈이 나기 쉽습니다. 서명 전에 한 번 더 읽으세요.";
@@ -2421,7 +2426,7 @@ function buildPaidFull(c) {
   }
   for (var k2 = 1; k2 <= 2; k2++) {
     var nx = items[i0 + k2];
-    if (nx) pushPt(nx.start_year, "대운이 " + nx.kor + "(" + nx.hanja + ")로 바뀌는 해입니다. 대운이 바뀌는 앞뒤 2년은 환경이 실제로 흔들립니다(이사·이직·가족의 변화). 그 전 해에 현금과 사람을 정리해 두면 새 대운을 가볍게 맞습니다.");
+    if (nx) pushPt(nx.start_year, "대운이 " + nx.kor + "(" + nx.hanja + ")" + josaSuffix(nx.kor, "으로", "로") + " 바뀌는 해입니다. 대운이 바뀌는 앞뒤 2년은 환경이 실제로 흔들립니다(이사·이직·가족의 변화). 그 전 해에 현금과 사람을 정리해 두면 새 대운을 가볍게 맞습니다.");
   }
   var dayBranch = c.pillars.filter(function (p) { return p.label === "일"; })[0].branch;
   c.seun.forEach(function (x) {
