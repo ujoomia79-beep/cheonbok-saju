@@ -2011,7 +2011,7 @@ function buildChapter(c) {
     futHead = nx.age + "세~ · " + nx.kor;
     futBody.push("다음 흐름(대운)은 '" + nx.kor + "'이며, " + nx.age + "세가 되는 " + nx.start_year + "년부터 " + nx.end_year + "년까지 이어집니다.");
     futBody.push(teen
-      ? (nx.age < 30 ? "20대에 이 흐름이 시작됩니다. " : "20~30대에 이 흐름이 이어집니다. ") + LIFE_FUT[groupOf(nx.branch_tg)]
+      ? (nx.age < 20 ? "10대 후반부터 이 흐름이 시작됩니다. " : (nx.age < 30 ? "20대에 이 흐름이 시작됩니다. " : "20~30대에 이 흐름이 이어집니다. ")) + LIFE_FUT[groupOf(nx.branch_tg)]
       : LIFE_FUT[groupOf(nx.branch_tg)]);
   } else {
     futBody.push("지금 흐름이 이어지며, 새로 크게 바뀌는 구간은 아직 잡히지 않았습니다.");
@@ -2945,7 +2945,7 @@ function buildPaidFull(c) {
   var dayBranch = c.pillars.filter(function (p) { return p.label === "일"; })[0].branch;
   c.seun.forEach(function (x) {
     if (hasPair(CHUNG, dayBranch, x.branch)) {
-      pushPt(x.year, x.year + "년에는 그해 기운 " + x.branch + "이 내 사주의 일지 " + dayBranch + "와 정면으로 부딪히고, 몸과 가까운 관계에서 변수가 생기기 쉬우니 큰 계약과 이사는 시기를 한 번 더 보고 건강검진을 미루지 마세요.");
+      pushPt(x.year, x.year + "년에는 그해 기운 " + josa(branchKor(x.branch), "이가") + " 내 사주의 일지 " + josa(branchKor(dayBranch), "과와") + " 정면으로 부딪히고, 몸과 가까운 관계에서 변수가 생기기 쉬우니 큰 계약과 이사는 시기를 한 번 더 보고 건강검진을 미루지 마세요.");
     }
   });
   var dom = dominantGroup(groups), domHits = 0;
