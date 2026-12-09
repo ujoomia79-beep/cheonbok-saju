@@ -2035,7 +2035,7 @@ function analyzeCompat(a, b) {
       body += ageLine(p.y - y + 1, zhash(y, t.idx, 41));
       var age = p.y - y + 1;
       var ageAdv = age >= 80 ? ZAGE_ADV["80"] : age >= 70 ? ZAGE_ADV["70"] : null;
-      var advice = ageAdv ? ageAdv[zhash(y, t.idx, 53) % ageAdv.length]
+      var advice = ageAdv ? ageAdv[(zhash(y, t.idx, 53) + Math.floor(age / 10)) % ageAdv.length]
         : ZTG[g].advice[zhash(y, t.idx, 53) % 2];
       var yb = mod(y - 4, 12);
       return {
