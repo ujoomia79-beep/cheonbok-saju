@@ -440,7 +440,7 @@
     </div>
     <div class="stack" style="margin-top:12px;">
       <div class="ztoday" id="z-today-line"></div>
-      <p class="small">태어난 띠를 고르면 그 띠의 출생연도·나이별 오늘의 운세가 바로 나옵니다. 생년월일을 넣지 않아도 되고, 전부 무료입니다.</p>
+      <p class="small">태어난 띠를 고르면 그 띠의 출생연도·나이별 오늘의 운세가 바로 나옵니다. 10대부터 80대 어르신까지 나이대에 맞춰 풀어 드리고, 생년월일을 넣지 않아도 되며 전부 무료입니다.</p>
       <div class="zgrid" id="zgrid"></div>
       <p class="fine">매일 밤 12시(자정)에 12띠·나이별 운세가 새로 바뀝니다.<br>입춘(2월 4일경) 전에 태어났다면 앞해 띠입니다.</p>
     </div>
@@ -1913,13 +1913,49 @@ function analyzeCompat(a, b) {
     };
   }
 
-  // 해당 띠의 최근 출생연도 6개 (내림차순)
+  // 해당 띠의 출생연도 (내림차순) — 한국 나이 10세부터 95세까지, 7~8개
+  // 80대(1938~1947년생) 어르신의 출생연도가 어느 띠에서도 빠지지 않도록
+  // 90대 초반(95세)까지 여유를 두고 자른다. (띠는 12년 간격이라 띠마다 구간이 다름)
   function zodiacYears(b, baseYear) {
     var out = [];
-    for (var y = baseYear; y > baseYear - 80 && out.length < 6; y--) {
-      if (mod(y - 4, 12) === b) out.push(y);
+    for (var y = baseYear; y >= baseYear - 100 && out.length < 8; y--) {
+      if (mod(y - 4, 12) !== b) continue;
+      var age = baseYear - y + 1;
+      if (age < 10 || age > 95) continue;
+      out.push(y);
     }
     return out;
+  }
+
+  // 나이대에 맞는 덧붙임 — 80대 어르신은 건강·안정·가족 중심으로
+  var ZAGE = {
+    "80": [
+      "여든을 넘긴 기운은 서두르지 않는 쪽이 이깁니다. 오늘은 몸을 따뜻하게 하고 무리한 일정은 접으세요. 가까운 가족과 안부를 나누는 것만으로도 복이 붙습니다.",
+      "나이가 들수록 기운은 천천히 돌아야 오래갑니다. 건강을 먼저 챙기고, 자식·손주 이야기를 꺼내면 마음이 한결 편안해집니다.",
+      "오늘은 새로 벌이기보다 몸과 마음을 편히 두는 날입니다. 따뜻한 차 한 잔과 가족과의 통화가 가장 좋은 행운입니다."
+    ],
+    "70": [
+      "일흔의 기운은 지키는 데 쓰면 좋습니다. 욕심내어 새로 시작하기보다 이미 가진 것을 돌보세요.",
+      "오늘은 건강을 먼저 살피세요. 무거운 것 들기와 늦은 밤 외출은 줄이고, 가까운 사람과 가볍게 걷으면 기운이 풀립니다.",
+      "자녀·손주 일로 마음이 쓰이더라도 오늘은 내 몸을 챙기는 쪽이 낫습니다. 병원 예약과 약 챙기기를 미루지 마세요."
+    ],
+    "60": [
+      "예순의 기운은 안정과 정리에 어울립니다. 재산·보험·연금 서류를 한 번 정리해 두면 마음이 놓입니다.",
+      "오늘은 몸을 무리하게 쓰지 말고, 미뤄 둔 건강검진이나 가족 행사를 챙기면 복이 됩니다.",
+      "아랫사람에게 맡길 일은 맡기고 내 몫만 확실히 하면 일이 가볍게 풀립니다."
+    ],
+    "20": [
+      "젊은 기운은 배움에 쓰면 좋습니다. 공부·시험·새 기술 익히기에 오늘을 쓰면 남는 것이 큽니다.",
+      "윗사람의 조언을 한 번 들어 보세요. 오늘은 내 판단보다 어른의 경험이 길을 열어 줍니다.",
+      "돈을 크게 쓰기보다 저축과 기록을 챙기면 다음 달이 편해집니다."
+    ]
+  };
+
+  function ageLine(age, seed) {
+    var key = age >= 80 ? "80" : age >= 70 ? "70" : age >= 60 ? "60" : age <= 24 ? "20" : "";
+    if (!key) return "";
+    var arr = ZAGE[key];
+    return " " + arr[seed % arr.length];
   }
 
   // 날짜·연도에 따라 항상 같은 값이 나오는 섞기 (운세를 결정적으로 바꾸기 위한 장치)
@@ -1982,6 +2018,7 @@ function analyzeCompat(a, b) {
         else if (isCareerTg(g)) body += " 다만 " + ZREL[rk].label + "이 있는 날이라 서류와 계약은 한 번 더 확인하세요.";
         else if (isOutputTg(g)) body += " 다만 " + ZREL[rk].label + "이 있는 날이라 말과 글이 오해를 사지 않게 다듬으세요.";
       }
+      body += ageLine(p.y - y + 1, zhash(y, t.idx, 41));
       var yb = mod(y - 4, 12);
       return {
         year: y, age: p.y - y + 1,
@@ -2009,7 +2046,8 @@ function analyzeCompat(a, b) {
       + " · 오늘 일진 <b>" + t.hanja + "(" + t.kor + ")</b>일";
     $("zgrid").innerHTML = ZODIAC.map(function (z) {
       var d = zodiacDaily(z, p);
-      var ys = zodiacYears(z.b, p.y).slice(1, 4).map(function (y) {
+      var yy = zodiacYears(z.b, p.y);
+      var ys = [yy[0], yy[Math.floor(yy.length / 2)], yy[yy.length - 1]].map(function (y) {
         return String(y % 100).padStart(2, "0");
       }).join("·");
       return '<button class="zcard" data-z="' + z.slug + '" type="button">'
@@ -2061,7 +2099,7 @@ function analyzeCompat(a, b) {
       + '<p class="small">오늘 ' + z.name + '에게 필요한 ' + d.luckyElem + ' 기운이 행운처입니다. 색·숫자·방향으로 가까이 두세요.</p>'
       + '</div>'
       + '<div class="stack">'
-      + '<h2 class="sec-title">출생연도·나이별 오늘의 운세<span>나이는 한국 나이 · 가까운 6개 출생연도</span></h2>'
+      + '<h2 class="sec-title">출생연도·나이별 오늘의 운세<span>한국 나이 10대부터 80대 어르신까지 · ' + d.years.length + '개 출생연도</span></h2>'
       + yearsHtml
       + '</div>'
       + '<div class="share">'
