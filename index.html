@@ -1994,7 +1994,7 @@ function paidDaeunItems(c) {
   }
   while (!covers() && guard++ < 12) {
     var last = items[items.length - 1];
-    var s = mod(last.s + step, 10), b = mod(last.b + step, 12);
+    var s = mod(STEMS.indexOf(last.stem) + step, 10), b = mod(BRANCHES.indexOf(last.branch) + step, 12);
     items.push({
       age: last.age + 10, start_year: last.end_year + 1, end_year: last.end_year + 10,
       hanja: STEMS[s] + BRANCHES[b], kor: STEM_KOR[s] + BRANCH_KOR[b],
