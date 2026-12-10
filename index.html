@@ -5195,6 +5195,14 @@ function renderPaidDetail(c, key) {
   function scrollAppTop() {
     window.scrollTo({ top: Math.max(0, appTopY() - 8), behavior: "auto" });
   }
+  /* 요소 윗변을 화면 위쪽에 맞춘다(붙어 있는 탭 높이만큼은 띄운다) */
+  function scrollToElTop(el) {
+    if (!el || !el.getBoundingClientRect) return;
+    var tabsEl = $("tabs");
+    var gap = (tabsEl && !tabsEl.hidden && tabsEl.offsetHeight) ? tabsEl.offsetHeight : 0;
+    var y = sy() + el.getBoundingClientRect().top - gap - 8;
+    window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+  }
 
   function openApp(tab) {
     state.view = "input";
@@ -5736,7 +5744,7 @@ function renderPaidDetail(c, key) {
       ? analyze(rps.solar.y, rps.solar.m, rps.solar.d, pb.hour, pb.minute, pb.gender)
       : analyze(pb.y, pb.m, pb.d, pb.hour, pb.minute, pb.gender);
     renderCompat(state.chart, state.partnerChart);
-    if (scroll !== false) $("compat-result").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll !== false) scrollToElTop($("compat-result"));
   }
 
   /* ----- 공유 ----- */
