@@ -3866,7 +3866,7 @@ function renderPaidDetail(c, key) {
   function resolveBirth(b, prefix) {
     if (!b.cal || b.cal === "solar") return { ok: true, solar: null };
     var r = lunarToSolar(b.y, b.m, b.d, b.cal === "lunarLeap");
-    var msgEl = $(prefix + "-msg");
+    var msgEl = $(prefix === "b" ? "msg" : prefix + "-msg");
     if (!r.ok) {
       var text;
       if (r.code === "range") {
