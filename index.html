@@ -3308,9 +3308,16 @@ function buildPaidYear(c) {
   /* 6) 조심할 달 — 타이밍 */
   var fm = fm0;
   var risky = [];
+  var CAREER_MONTH = [
+    "책임의 기운이 들어오는 달입니다. 평가나 시험이 몰리면 범위를 좁혀 준비하고, 잠을 줄여서 맞서지 마세요.",
+    "맡은 일이 늘어나는 달입니다. 하는 일을 문서로 남기고, 보고를 평소보다 자주 하면 오히려 자리가 올라갑니다.",
+    "윗사람과 부딪히기 쉬운 달입니다. 할 말은 하되 방식은 부드럽게, 서류와 계약은 한 번 더 읽으세요.",
+    "긴장이 몸에 남는 달입니다. 일정을 앞당겨 끝내고, 주말 하루는 비워 두세요."
+  ];
+  var ci = 0;
   fm.forEach(function (x) {
-    if (hasPair(CHUNG, dayP.branch, x.branch)) risky.push({ k: paidMl(x), v: "일지 " + dayP.branch + "와 부딪히는 달입니다. 몸이 먼저 지치고 가까운 사람과 말이 어긋나기 쉬우니 큰 결정과 과로를 피하세요." });
-    else if (isCareerTg(x.stem_tg) || isCareerTg(x.branch_tg)) risky.push({ k: paidMl(x), v: "책임의 기운이 들어오는 달입니다. 평가·시험이 몰리면 잠을 줄이지 말고 범위를 좁혀 준비하세요." });
+    if (hasPair(CHUNG, dayP.branch, x.branch)) risky.push({ k: paidMl(x), v: paidMl(x) + "은 일지 " + dayP.branch + "와 부딪히는 달입니다. 몸이 먼저 지치고 가까운 사람과 말이 어긋나기 쉬우니, 큰 결정과 과로를 피하세요." });
+    else if (isCareerTg(x.stem_tg) || isCareerTg(x.branch_tg)) risky.push({ k: paidMl(x), v: paidMl(x) + "은 " + CAREER_MONTH[ci++ % CAREER_MONTH.length] });
   });
   if (!risky.length) risky.push({ k: rows[0].k, v: "앞으로 1년 안에 크게 부딪히는 달은 없습니다. 대신 일정이 겹치는 달에 몸이 먼저 지치니, 한 달에 한 번은 쉬는 날을 미리 정해 두세요." });
   blocks.push({
