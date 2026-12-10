@@ -4366,7 +4366,7 @@ function paidQuestionsHtml(c, key, open) {
   var h = '<div class="qa-sec">'
     + '<div class="qa-head">'
     + '<div class="qa-title">천복동자에게 더 물어보기 · 추가 질문<span>ADDITIONAL QUESTION</span></div>'
-    + '<p class="qa-note">리포트에 다 담지 못한 것 중 하나를 골라 물으시오. 질문마다 ' + PAID_Q_PRICE + '이고, 답은 이 사주의 일간·오행·십신·대운·세운을 근거로 적어 드리리다.</p>'
+    + '<p class="qa-note">리포트에 다 담지 못한 것 중 하나를 골라 물으시오. 질문마다 ' + PAID_Q_PRICE + '이고, 지혜는 이 사주의 일간·오행·십신·대운·세운을 근거로 적어 드리리다.</p>'
     + '</div><div class="qa-list">';
   list.forEach(function (q, i) {
     var id = key + ":" + i;
@@ -4386,15 +4386,15 @@ function paidQuestionsHtml(c, key, open) {
         var a = q.ans(c);
         h += '<div class="qa-ans">'
           + '<div class="qa-row"><span class="qa-k">사주 근거</span><p class="qa-v">' + a.d + '</p></div>'
-          + '<div class="qa-row"><span class="qa-k">답</span><p class="qa-v">' + a.a + '</p></div>'
+          + '<div class="qa-row"><span class="qa-k">지혜</span><p class="qa-v">' + a.a + '</p></div>'
           + '<div class="qa-row"><span class="qa-k">시기</span><p class="qa-v">' + a.t + '</p></div>'
           + '</div>'
           + '<div class="qa-foot"><span class="note">테스트로 열린 상태 · 이 브라우저에만 저장됩니다</span>'
           + '<button type="button" class="test-link" data-qrelock="' + id + '">잠금으로 되돌리기</button></div>';
       } else {
         h += '<div class="qa-lock">'
-          + '<p class="qa-lock-t">이 질문의 답은 ' + PAID_Q_PRICE + '입니다. 결제 기능은 준비 중이라, 지금은 테스트로 열어 보실 수 있습니다.</p>'
-          + '<button type="button" class="pay-btn" data-qpay="' + id + '">결제하고 답 보기 (준비 중)</button>'
+          + '<p class="qa-lock-t">이 질문의 지혜는 ' + PAID_Q_PRICE + '입니다. 결제 기능은 준비 중이라, 지금은 테스트로 열어 보실 수 있습니다.</p>'
+          + '<button type="button" class="pay-btn" data-qpay="' + id + '">결제하고 지혜 보기 (준비 중)</button>'
           + '<p class="pay-note" data-qnote="' + id + '"></p>'
           + '<button type="button" class="test-link" data-qunlock="' + id + '">테스트용으로 열어보기</button>'
           + '</div>';
