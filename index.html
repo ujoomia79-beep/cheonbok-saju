@@ -165,6 +165,7 @@
     letter-spacing: 0.1em; color: #f7eedd;
   }
   .big .bd { font-size: 12.5px; color: #c4b69e; line-height: 1.6; letter-spacing: 0.01em; word-break: keep-all; }
+  .big .bd .l { display: inline; }
   .badge {
     display: inline-block; font-family: Pretendard, sans-serif;
     font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
@@ -813,6 +814,7 @@
     .big { padding: 19px 66px 17px 18px; }
     .big .bt { font-size: 20px; }
     .big .bd { font-size: 12px; }
+    .big .bd .l { display: block; }
     .big .stamp { width: 38px; height: 38px; font-size: 18px; right: 16px; }
     .tab { font-size: 11.5px; }
     .pillar .hz { font-size: 23px; }
@@ -856,17 +858,17 @@
     <button class="big today" data-go="zodiac">
       <span class="stamp" aria-hidden="true">運</span>
       <span class="bt">띠별 오늘의 운세<span class="badge">무료</span></span>
-      <span class="bd">띠만 고르시오. 생일은 묻지 않고, 자정마다 새 기운으로 올리리다.</span>
+      <span class="bd"><span class="l">띠만 고르시오. 생일은 묻지 않고,</span> <span class="l">자정마다 새 기운으로 올리리다.</span></span>
     </button>
     <button class="big saju" data-go="saju">
       <span class="stamp" aria-hidden="true">命</span>
       <span class="bt">사주팔자</span>
-      <span class="bd">생년월일 하나로 원국·오행·대운과 지난날·앞날 흐름까지 짚어 드리리다.</span>
+      <span class="bd"><span class="l">생년월일 하나로 원국·오행·대운과</span> <span class="l">지난날·앞날 흐름까지 짚어 드리리다.</span></span>
     </button>
     <button class="big compat" data-go="compat">
       <span class="stamp" aria-hidden="true">緣</span>
       <span class="bt">사랑궁합</span>
-      <span class="bd">두 사람의 생년월일을 나란히 놓으시오. 기운의 어울림과 오래 갈 결을 짚어 드리리다.</span>
+      <span class="bd"><span class="l">두 사람의 생년월일을 나란히 놓으시오.</span> <span class="l">기운의 어울림과 오래 갈 결을 짚어 드리리다.</span></span>
     </button>
     <div class="fine">생년월일은 계산에만 쓰고 저장하지 않습니다.</div>
   </section>
