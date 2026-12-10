@@ -3872,9 +3872,9 @@ function renderPaidDetail(c, key) {
       if (r.code === "range") {
         text = "음력 변환은 1900년부터 2050년까지 지원합니다. 생년월일을 다시 확인해 주세요.";
       } else if (r.code === "no-leap") {
-        text = b.y + "년 음력에는 윤" + b.m + "월이 없습니다. "
-          + (r.leapMonth ? "이 해의 윤달은 윤" + r.leapMonth + "월입니다. " : "이 해에는 윤달이 없습니다. ")
-          + "달력 구분을 '음력(평달)'로 바꾸거나 다른 달을 골라 주세요.";
+        text = r.leapMonth
+          ? b.y + "년 음력에는 윤" + b.m + "월이 없습니다. 이 해의 윤달은 윤" + r.leapMonth + "월입니다. 달력 구분을 '음력(평달)'로 바꾸거나 윤" + r.leapMonth + "월을 골라 주세요."
+          : b.y + "년 음력에는 윤달이 없습니다. 달력 구분을 '음력(평달)'로 바꾸거나 다른 해를 골라 주세요.";
       } else if (r.code === "bad-day") {
         text = b.y + "년 음력 " + (b.cal === "lunarLeap" ? "윤" : "") + b.m + "월은 " + r.maxDay + "일까지입니다. " + b.d + "일은 없으니 날짜를 다시 골라 주세요.";
       } else {
@@ -3896,6 +3896,7 @@ function renderPaidDetail(c, key) {
     $(prefix + "-hour").value = hour === null ? "none" : String(hour);
     $(prefix + "-minute").value = String(minute || 0);
     $(prefix + "-gender").value = gender;
+    updateCalHelp(prefix);
   }
 
   /* ----- 화면/탭 ----- */
