@@ -235,6 +235,19 @@
   button.go:active { transform: translateY(1px); filter: brightness(0.98); }
   .msg { font-size: 12px; color: var(--seal); min-height: 14px; }
 
+  /* 사랑궁합 통합 입력: 내 사주 + 상대방 사주 + 관계를 한 화면에 */
+  #pform { margin-top: 12px; }
+  .fh {
+    display: none; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    padding-bottom: 8px; border-bottom: 1px dashed rgba(201,166,107,0.20);
+  }
+  .fh b {
+    font-family: Hahmlet, serif; font-size: 14.5px; font-weight: 700;
+    letter-spacing: 0.06em; color: var(--gold-bright);
+  }
+  .fh span { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.01em; }
+  #app[data-view="cinput"] .fh { display: flex; }
+
   .appbar { display: flex; align-items: center; gap: 10px; }
   .back {
     background: rgba(201,166,107,0.07); border: 1px solid rgba(201,166,107,0.3); color: var(--ink-soft);
@@ -428,6 +441,13 @@
     border-radius: 999px; padding: 3px 10px;
   }
   .stage-body { display: flex; flex-direction: column; gap: 11px; margin-top: 2px; }
+  .stage-switch {
+    display: flex; flex-direction: column; gap: 6px;
+    background: rgba(201,166,107,0.05); border: 1px dashed rgba(201,166,107,0.22);
+    border-radius: 3px; padding: 10px 11px; margin-bottom: 4px;
+  }
+  .stage-switch select { height: 38px; font-size: 13.5px; }
+  .stage-switch .cal-help { text-align: left; }
   .advbox { display: flex; flex-direction: column; gap: 5px; }
   .advbox + .advbox { border-top: 1px dashed rgba(201,166,107,0.22); padding-top: 11px; }
   .advbox .ah {
@@ -940,7 +960,14 @@
       <button type="button" class="again" id="again">← 생년월일 다시 입력</button>
     </div>
 
+    <nav class="tabs" id="tabs" hidden>
+      <button class="tab" data-tab="saju">사주팔자</button>
+      <button class="tab" data-tab="today">오늘의 운세</button>
+      <button class="tab" data-tab="compat">사랑궁합</button>
+    </nav>
+
     <form id="form" class="box">
+      <div class="fh"><b>① 내 사주</b><span>내 생년월일 · 태어난 시간 · 성별</span></div>
       <div class="row cal-row">
         <label>내 생년월일</label>
         <div class="line">
@@ -972,11 +999,56 @@
       <div class="msg" id="msg"></div>
     </form>
 
-    <nav class="tabs" id="tabs" hidden>
-      <button class="tab" data-tab="saju">사주팔자</button>
-      <button class="tab" data-tab="today">오늘의 운세</button>
-      <button class="tab" data-tab="compat">사랑궁합</button>
-    </nav>
+    <!-- 사랑궁합: 내 사주 + 상대방 사주를 한 페이지에서 -->
+    <form id="pform" class="box" hidden>
+      <div class="fh"><b>② 상대방 사주</b><span>상대의 생년월일 · 태어난 시간 · 성별</span></div>
+      <div class="row cal-row">
+        <label>상대방 생년월일</label>
+        <div class="line">
+          <select id="p-cal" class="cal-sel">
+            <option value="solar">양력</option>
+            <option value="lunar">음력(평달)</option>
+            <option value="lunarLeap">음력(윤달)</option>
+          </select>
+        </div>
+        <div class="line">
+          <select id="p-year" style="flex:1.3;"></select>
+          <select id="p-month"></select>
+          <select id="p-day"></select>
+        </div>
+        <p class="cal-help" id="p-cal-help">상대방 생일도 양력·음력(평달·윤달)을 골라 넣을 수 있습니다.</p>
+      </div>
+      <div class="row">
+        <label>상대방 태어난 시간 · 성별</label>
+        <div class="line">
+          <select id="p-hour"></select>
+          <select id="p-minute"></select>
+          <select id="p-gender">
+            <option value="female">여성</option>
+            <option value="male">남성</option>
+          </select>
+        </div>
+      </div>
+      <div class="fh"><b>③ 지금 두 사람의 관계</b><span>결혼 유무 · 함께한 기간</span></div>
+      <div class="row">
+        <label>지금 두 사람의 관계</label>
+        <div class="line">
+          <select id="p-marital">
+            <option value="single">미혼 (연애·썸)</option>
+            <option value="married">기혼 (부부)</option>
+          </select>
+          <select id="p-years">
+            <option value="lt1">1년 미만</option>
+            <option value="y1to3" selected>1~3년</option>
+            <option value="y3to7">3~7년</option>
+            <option value="gte7">7년 이상</option>
+          </select>
+        </div>
+        <p class="cal-help">결혼 유무와 함께한 기간에 따라 지금 시기에 맞는 조언이 달라집니다.</p>
+      </div>
+      <button class="go" type="submit" id="pgo">사랑궁합 보기</button>
+      <div class="msg" id="pmsg"></div>
+    </form>
 
     <!-- 사주팔자 -->
     <section class="panel" id="panel-saju" hidden>
@@ -1051,54 +1123,6 @@
 
     <!-- 궁합 -->
     <section class="panel" id="panel-compat" hidden>
-      <div class="hint" id="hint-compat">내 사주를 기준으로 두 사람의 사랑궁합을 계산합니다. 상대방 생년월일과 지금 두 사람의 관계를 넣어 보세요.</div>
-      <form id="pform" class="box">
-        <div class="row cal-row">
-          <label>상대방 생년월일</label>
-          <div class="line">
-            <select id="p-cal" class="cal-sel">
-              <option value="solar">양력</option>
-              <option value="lunar">음력(평달)</option>
-              <option value="lunarLeap">음력(윤달)</option>
-            </select>
-          </div>
-          <div class="line">
-            <select id="p-year" style="flex:1.3;"></select>
-            <select id="p-month"></select>
-            <select id="p-day"></select>
-          </div>
-          <p class="cal-help" id="p-cal-help">상대방 생일도 양력·음력(평달·윤달)을 골라 넣을 수 있습니다.</p>
-        </div>
-        <div class="row">
-          <label>상대방 태어난 시간 · 성별</label>
-          <div class="line">
-            <select id="p-hour"></select>
-            <select id="p-minute"></select>
-            <select id="p-gender">
-              <option value="female">여성</option>
-              <option value="male">남성</option>
-            </select>
-          </div>
-        </div>
-        <div class="row">
-          <label>지금 두 사람의 관계</label>
-          <div class="line">
-            <select id="p-marital">
-              <option value="single">미혼 (연애·썸)</option>
-              <option value="married">기혼 (부부)</option>
-            </select>
-            <select id="p-years">
-              <option value="lt1">1년 미만</option>
-              <option value="y1to3" selected>1~3년</option>
-              <option value="y3to7">3~7년</option>
-              <option value="gte7">7년 이상</option>
-            </select>
-          </div>
-          <p class="cal-help">결혼 유무와 함께한 기간에 따라 지금 시기에 맞는 조언이 달라집니다.</p>
-        </div>
-        <button class="go" type="submit" id="pgo">사랑궁합 보기</button>
-        <div class="msg" id="pmsg"></div>
-      </form>
       <div id="compat-result" class="stack" hidden>
         <div class="score">
           <div class="ring" id="cmp-ring"><b id="cmp-num">0</b></div>
@@ -1120,6 +1144,21 @@
         <div class="card"><h2>조심할 점</h2><ul class="pts" id="cmp-care"></ul></div>
         <div class="card stage-card">
           <h2>관계 단계별 조언<span id="cmp-stage-head"></span></h2>
+          <div class="stage-switch">
+            <div class="line">
+              <select id="cmp-marital">
+                <option value="single">미혼 (연애·썸)</option>
+                <option value="married">기혼 (부부)</option>
+              </select>
+              <select id="cmp-years">
+                <option value="lt1">1년 미만</option>
+                <option value="y1to3">1~3년</option>
+                <option value="y3to7">3~7년</option>
+                <option value="gte7">7년 이상</option>
+              </select>
+            </div>
+            <p class="cal-help">관계가 바뀌면 고르는 즉시 다시 풀어 드립니다.</p>
+          </div>
           <div id="cmp-stage-body" class="stage-body"></div>
         </div>
         <div class="share">
@@ -5404,7 +5443,7 @@ function renderPaidDetail(c, key) {
     today: null, compat: null, zodiac: null, zodiacData: null
   };
   var TAB_NAME = { saju: "사주팔자", today: "오늘의 운세", compat: "사랑궁합" };
-  var GO_LABEL = { saju: "사주팔자 풀이 보기", today: "오늘의 운세 보기", compat: "내 사주 먼저 보기" };
+  var GO_LABEL = { saju: "사주팔자 풀이 보기", today: "오늘의 운세 보기", compat: "사랑궁합 보기" };
 
   function $(id) { return document.getElementById(id); }
   function elemClass(e) { return "e-" + e; }
@@ -5512,7 +5551,7 @@ function renderPaidDetail(c, key) {
   function resolveBirth(b, prefix) {
     if (!b.cal || b.cal === "solar") return { ok: true, solar: null };
     var r = lunarToSolar(b.y, b.m, b.d, b.cal === "lunarLeap");
-    var msgEl = $(prefix === "b" ? "msg" : prefix + "-msg");
+    var msgEl = $(prefix === "b" ? "msg" : "pmsg");
     if (!r.ok) {
       var text;
       if (r.code === "range") {
@@ -5546,7 +5585,10 @@ function renderPaidDetail(c, key) {
   }
 
   /* ----- 화면/탭 ----- */
-  /* view: "input" = 내 생년월일 입력 화면만, "result" = 결과 전용 화면(앱바 + 탭 + 결과) */
+  /* view:
+       "input"  = 내 생년월일 입력 화면(사랑궁합이면 내 사주 + 상대 사주 + 관계를 한 화면에)
+       "cinput" = 사주 결과에서 `사랑궁합` 탭으로 들어온 통합 입력 화면(탭은 그대로 보임)
+       "result" = 결과 전용 화면(앱바 + 다시 입력 바 + 탭 + 결과) */
   function applyTab(tab) {
     state.tab = tab;
     var btns = document.querySelectorAll(".tab");
@@ -5554,19 +5596,23 @@ function renderPaidDetail(c, key) {
       btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tab);
     }
     var show = state.view === "result";
+    var compatInput = !show && tab === "compat";
     ["saju", "today", "compat"].forEach(function (t) {
       $("panel-" + t).hidden = !show || t !== tab;
     });
-    $("app").setAttribute("data-view", show ? "result" : "input");
+    $("app").setAttribute("data-view", show ? "result" : (compatInput ? "cinput" : "input"));
     $("form").hidden = show;
+    $("pform").hidden = !compatInput;
+    $("go").hidden = compatInput;
     $("againbar").hidden = !show;
-    $("tabs").hidden = !(show && state.chart);
+    $("again").textContent = tab === "compat" ? "← 다시 입력하기" : "← 생년월일 다시 입력";
+    $("tabs").hidden = !(state.chart && (show || state.view === "cinput"));
     $("appbar-title").textContent = TAB_NAME[tab];
     $("go").textContent = GO_LABEL[tab];
   }
 
   function setView(mode) {
-    state.view = (mode === "result") ? "result" : "input";
+    state.view = (mode === "result") ? "result" : (mode === "cinput" ? "cinput" : "input");
     applyTab(state.tab || "saju");
   }
 
@@ -5652,7 +5698,8 @@ function renderPaidDetail(c, key) {
     if (r.s === "zodiac-home") { openZodiacHome(); return; }
     if (r.s === "zodiac-detail" && r.z) { openZodiac(r.z); return; }
     if (r.s === "app" || r.s === "paid-detail") {
-      state.view = (r.v === "result" && state.chart) ? "result" : "input";
+      state.view = (r.v === "result" && state.chart) ? "result"
+        : (r.v === "cinput" && state.chart ? "cinput" : "input");
       showScreen("app");
       applyTab(state.tab);
       if (r.s === "paid-detail" && state.chart && r.p) {
@@ -6109,6 +6156,7 @@ function renderPaidDetail(c, key) {
     }).join("");
 
     $("compat-result").hidden = false;
+    syncStageSwitch();
   }
 
   /* 관계 단계 선택값 읽기 (없거나 모르는 값이면 미혼 · 1~3년) */
@@ -6117,8 +6165,16 @@ function renderPaidDetail(c, key) {
     return cmpStageOf(mEl ? mEl.value : "", yEl ? yEl.value : "");
   }
 
+  /* 결과 페이지 안의 단계 선택기와 입력 폼의 선택값을 맞춘다 */
+  function syncStageSwitch() {
+    var m = $("p-marital"), y = $("p-years");
+    if (m && $("cmp-marital")) $("cmp-marital").value = m.value;
+    if (y && $("cmp-years")) $("cmp-years").value = y.value;
+  }
+
   /* ----- 계산 실행 ----- */
-  function runMain() {
+  /* 내 사주를 계산·렌더만 한다(화면 전환은 부르는 쪽에서) */
+  function computeMine() {
     var b = readBirth("b");
     if (!b) { $("msg").textContent = "생년월일(년·월·일)을 모두 선택해 주세요."; return false; }
     $("msg").textContent = "";
@@ -6133,6 +6189,11 @@ function renderPaidDetail(c, key) {
     renderBirthNote(b);
     renderToday(state.chart);
     renderPaid(state.chart);
+    return true;
+  }
+
+  function runMain() {
+    if (!computeMine()) return false;
     /* 결과가 나오면 입력 폼을 감추고 결과 전용 화면으로 전환 */
     state.view = "result";
     state.paidKey = null;
@@ -6141,15 +6202,16 @@ function renderPaidDetail(c, key) {
     return true;
   }
 
-  function runPartner(scroll) {
+  /* 상대 사주를 계산하고 궁합을 렌더만 한다(화면 전환은 부르는 쪽에서) */
+  function computePartner() {
     if (!state.chart) {
       $("pmsg").textContent = "내 생년월일을 먼저 넣고 사주를 보면 궁합을 볼 수 있습니다.";
-      return;
+      return false;
     }
     var pb = readBirth("p");
-    if (!pb) { $("pmsg").textContent = "상대방 생년월일(년·월·일)을 모두 선택해 주세요."; return; }
+    if (!pb) { $("pmsg").textContent = "상대방 생년월일(년·월·일)을 모두 선택해 주세요."; return false; }
     var rps = resolveBirth(pb, "p");
-    if (!rps.ok) return;
+    if (!rps.ok) return false;
     $("pmsg").textContent = "";
     pb.solar = rps.solar;
     state.partnerBirth = pb;
@@ -6157,7 +6219,24 @@ function renderPaidDetail(c, key) {
       ? analyze(rps.solar.y, rps.solar.m, rps.solar.d, pb.hour, pb.minute, pb.gender)
       : analyze(pb.y, pb.m, pb.d, pb.hour, pb.minute, pb.gender);
     renderCompat(state.chart, state.partnerChart, readStage());
+    return true;
+  }
+
+  function runPartner(scroll) {
+    if (!computePartner()) return false;
     if (scroll !== false) scrollToElTop($("compat-result"));
+    return true;
+  }
+
+  /* 사랑궁합: 두 사람 사주를 함께 검사하고 계산한 뒤 결과 전용 화면으로 */
+  function runCompatFlow() {
+    if (!computeMine()) return false;
+    if (!computePartner()) return false;
+    state.view = "result";
+    state.paidKey = null;
+    applyTab("compat");
+    scrollToElTop($("compat-result"));
+    return true;
   }
 
   /* ----- 공유 ----- */
@@ -6325,23 +6404,49 @@ function renderPaidDetail(c, key) {
   /* ----- 이벤트 ----- */
   $("form").addEventListener("submit", function (e) {
     e.preventDefault();
+    /* 사랑궁합 입력 중이면 내 사주만 계산하지 않고 두 사람을 함께 본다 */
+    if (state.tab === "compat" && state.view !== "result") {
+      if (runCompatFlow()) pushRoute();
+      return;
+    }
     if (runMain()) pushRoute();
   });
-  $("pform").addEventListener("submit", function (e) { e.preventDefault(); runPartner(true); });
+  $("pform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (state.view !== "result" && state.tab === "compat") {
+      if (runCompatFlow()) pushRoute();
+      return;
+    }
+    runPartner(true);
+  });
   /* 결과가 이미 나와 있으면 관계 단계를 바꾸자마자 다시 풀어 준다 */
   ["p-marital", "p-years"].forEach(function (id) {
     var el = $(id);
     if (!el || !el.addEventListener) return;
     el.addEventListener("change", function () {
+      syncStageSwitch();
       if (state.chart && state.partnerChart && state.compat) {
+        renderCompat(state.chart, state.partnerChart, readStage());
+      }
+    });
+  });
+  /* 결과 페이지 안의 단계 선택기 — 입력 폼의 선택값에 반영하고 바로 다시 풀어 준다 */
+  ["cmp-marital", "cmp-years"].forEach(function (id) {
+    var el = $(id);
+    if (!el || !el.addEventListener) return;
+    el.addEventListener("change", function () {
+      $("p-marital").value = $("cmp-marital").value;
+      $("p-years").value = $("cmp-years").value;
+      if (state.chart && state.partnerChart) {
         renderCompat(state.chart, state.partnerChart, readStage());
       }
     });
   });
   $("again").addEventListener("click", function () {
     state.paidKey = null;
-    if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "app" && rstack[navI - 1].v === "input" && backRoute()) return;
-    setView("input");
+    var prev = navI > 0 ? rstack[navI - 1] : null;
+    if (prev && prev.s === "app" && (prev.v === "input" || prev.v === "cinput") && prev.t === state.tab && backRoute()) return;
+    setView(state.tab === "compat" ? "cinput" : "input");
     scrollAppTop();
     pushRoute();
   });
@@ -6377,7 +6482,17 @@ function renderPaidDetail(c, key) {
   for (var j = 0; j < tabs.length; j++) {
     tabs[j].addEventListener("click", function () {
       var t = this.getAttribute("data-tab");
-      if (state.view !== "result") return;
+      if (state.view === "input") return;
+      /* 사랑궁합 결과가 아직 없으면 통합 입력 화면으로 (탭은 그대로 보임) */
+      if (t === "compat" && !state.compat) {
+        state.view = "cinput";
+        state.paidKey = null;
+        applyTab("compat");
+        replaceRoute();
+        scrollAppTop();
+        return;
+      }
+      state.view = "result";
       applyTab(t);
       replaceRoute();
       scrollAppTop();
@@ -6526,8 +6641,16 @@ function renderPaidDetail(c, key) {
     var t = q.get("t");
     if (["saju", "today", "compat"].indexOf(t) < 0) t = hasPartner ? "compat" : "saju";
     openApp(t);
-    runMain();
-    if (hasPartner) runPartner(false);
+    if (runMain()) {
+      if (hasPartner) runPartner(false);
+      if (t === "compat") {
+        /* 두 사람 사주가 다 있으면 바로 사랑궁합 결과 전용 화면,
+           상대 사주가 없으면 내 사주가 채워진 통합 입력 화면 */
+        state.view = hasPartner ? "result" : "cinput";
+        applyTab("compat");
+        if (hasPartner) scrollToElTop($("compat-result"));
+      }
+    }
     return true;
   }
 
