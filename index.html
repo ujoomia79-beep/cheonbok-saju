@@ -1006,8 +1006,8 @@
     .paid-foot { padding: 2px 12px 10px; }
     .wgrid { gap: 3px; }
     .wday { padding: 6px 0; }
-    .wday .wd, .wday .wdn { font-size: 9.5px; }
-    .wday .wg { font-size: 9.5px; }
+    .wday .wd, .wday .wdn { font-size: 10px; }
+    .wday .wg { font-size: 10.5px; }
     .wday .ws { font-size: 13px; }
     .wday .wb { font-size: 8.5px; padding: 1px 2px; }
     .cb-hi { font-size: 14px; }
@@ -6763,7 +6763,7 @@ function renderPaidDetail(c, key) {
     if (nm) nm.textContent = "이번 주는 " + wd[best.date.getDay()] + "요일("
       + (best.date.getMonth() + 1) + "/" + best.date.getDate() + ")이 " + best.t.score + "점으로 가장 좋고, "
       + wd[worst.date.getDay()] + "요일(" + (worst.date.getMonth() + 1) + "/" + worst.date.getDate() + ")이 "
-      + worst.t.score + "점으로 가장 조심할 날입니다. 길일에는 결정·계약을, 조심에는 말과 지출을 줄이세요.";
+      + worst.t.score + "점으로 가장 낮습니다. 길일에는 결정·계약을, 조심인 날에는 말과 지출을 줄이세요.";
   }
 
   function summaryText() {
