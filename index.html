@@ -5209,6 +5209,10 @@ function renderPaidDetail(c, key) {
   var navI = 0;
   var rstack = [];
   var pendingScroll = "";
+  /* 뒤로가기 때 브라우저가 마음대로 스크롤을 되돌리지 않게 한다(우리가 화면에 맞춰 위치를 잡는다) */
+  if (HAS_HIST && "scrollRestoration" in history) {
+    try { history.scrollRestoration = "manual"; } catch (e) { }
+  }
 
   function currentRoute() {
     return { s: state.screen, v: state.view, t: state.tab, p: state.paidKey || null, z: state.zodiac || null };
