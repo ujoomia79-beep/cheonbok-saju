@@ -3693,7 +3693,7 @@ function renderPaid(c) {
       + '<span class="price-badge">' + t.price + '</span>'
       + '<span class="pmenu-go" aria-hidden="true">→</span></span>'
       + '<span class="pmenu-sub">' + t.sub + '</span>'
-      + '<span class="pmenu-meta">전문 리포트 ' + d.blocks.length + '장 · 진단 → 전략 → 타이밍</span>'
+      + '<span class="pmenu-meta">진단 → 전략 → 타이밍</span>'
       + '</span></button>';
   }).join("");
 }
@@ -3720,7 +3720,7 @@ function paidDetailHtml(c, key) {
     if (!slot) { slot = { g: g, list: [] }; groups.push(slot); }
     slot.list.push(b.h);
   });
-  h += '<div class="rep-toc"><div class="rep-toc-h">이 리포트에 담긴 것 · ' + d.blocks.length + '장</div>';
+  h += '<div class="rep-toc"><div class="rep-toc-h">이 리포트에 담긴 것</div>';
   groups.forEach(function (gr) {
     var s = PAID_SEC[gr.g] || PAID_SEC[1];
     h += '<div class="rep-toc-g"><div class="rep-toc-s">' + s[0] + ' ' + s[1] + '</div><ul class="rep-toc-l">'
@@ -3738,7 +3738,7 @@ function paidDetailHtml(c, key) {
       + '<div class="paid-preview" aria-hidden="true">' + paidBlocksHtml(d.blocks.slice(0, 2)) + '</div>'
       + '<div class="lock-veil">'
       + '<div class="lock-ico" aria-hidden="true"></div>'
-      + '<p class="lock-txt">' + d.blocks.length + '장의 리포트가 잠겨 있습니다</p>'
+      + '<p class="lock-txt">전체 리포트가 잠겨 있습니다</p>'
       + '<button type="button" class="pay-btn" data-pay="' + key + '">결제하고 전체 보기</button>'
       + '<p class="pay-note" data-note="' + key + '"></p>'
       + '<button type="button" class="test-link" data-unlock="' + key + '">테스트용으로 열어보기</button>'
