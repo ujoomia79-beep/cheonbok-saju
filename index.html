@@ -421,6 +421,23 @@
     letter-spacing: 0.04em;
   }
   .score-txt p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
+  .stage-tag {
+    align-self: flex-start;
+    font-size: 11.5px; letter-spacing: 0.04em; color: var(--gold-bright);
+    background: rgba(201,166,107,0.10); border: 1px solid rgba(201,166,107,0.34);
+    border-radius: 999px; padding: 3px 10px;
+  }
+  .stage-body { display: flex; flex-direction: column; gap: 11px; margin-top: 2px; }
+  .advbox { display: flex; flex-direction: column; gap: 5px; }
+  .advbox + .advbox { border-top: 1px dashed rgba(201,166,107,0.22); padding-top: 11px; }
+  .advbox .ah {
+    font-family: Hahmlet, serif; font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--earth);
+  }
+  .advbox p { margin: 0; font-size: 13.5px; line-height: 1.68; color: var(--ink); }
+  .advbox ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .advbox li { position: relative; padding-left: 16px; font-size: 13.5px; line-height: 1.65; }
+  .advbox li::before { content: "·"; position: absolute; left: 3px; color: var(--gold-bright); font-weight: 700; }
 
   .metric {
     display: flex; flex-direction: column; gap: 6px;
@@ -1034,7 +1051,7 @@
 
     <!-- 궁합 -->
     <section class="panel" id="panel-compat" hidden>
-      <div class="hint" id="hint-compat">내 사주를 기준으로 두 사람의 사랑궁합을 계산합니다. 상대방 생년월일을 넣어 보세요.</div>
+      <div class="hint" id="hint-compat">내 사주를 기준으로 두 사람의 사랑궁합을 계산합니다. 상대방 생년월일과 지금 두 사람의 관계를 넣어 보세요.</div>
       <form id="pform" class="box">
         <div class="row cal-row">
           <label>상대방 생년월일</label>
@@ -1063,6 +1080,22 @@
             </select>
           </div>
         </div>
+        <div class="row">
+          <label>지금 두 사람의 관계</label>
+          <div class="line">
+            <select id="p-marital">
+              <option value="single">미혼 (연애·썸)</option>
+              <option value="married">기혼 (부부)</option>
+            </select>
+            <select id="p-years">
+              <option value="lt1">1년 미만</option>
+              <option value="y1to3" selected>1~3년</option>
+              <option value="y3to7">3~7년</option>
+              <option value="gte7">7년 이상</option>
+            </select>
+          </div>
+          <p class="cal-help">결혼 유무와 함께한 기간에 따라 지금 시기에 맞는 조언이 달라집니다.</p>
+        </div>
         <button class="go" type="submit" id="pgo">사랑궁합 보기</button>
         <div class="msg" id="pmsg"></div>
       </form>
@@ -1071,6 +1104,7 @@
           <div class="ring" id="cmp-ring"><b id="cmp-num">0</b></div>
           <div class="score-txt">
             <div class="grade" id="cmp-grade"></div>
+            <div class="stage-tag" id="cmp-stage"></div>
             <p id="cmp-sum"></p>
           </div>
         </div>
@@ -1084,6 +1118,10 @@
         <div class="card"><h2>맞물림과 부딪힘<span>두 사주의 생활 리듬</span></h2><div id="cmp-rel" class="stack"></div></div>
         <div class="card"><h2>잘 맞는 점</h2><ul class="pts" id="cmp-good"></ul></div>
         <div class="card"><h2>조심할 점</h2><ul class="pts" id="cmp-care"></ul></div>
+        <div class="card stage-card">
+          <h2>관계 단계별 조언<span id="cmp-stage-head"></span></h2>
+          <div id="cmp-stage-body" class="stage-body"></div>
+        </div>
         <div class="share">
           <button id="copy-compat" class="primary">사랑궁합 요약 복사</button>
           <button id="copy-link-compat">링크 공유</button>
@@ -2288,7 +2326,7 @@ function analyzeToday(chart, now, luckyElem) {
 
 /* ---------- 궁합 ---------- */
 /* ---------- 궁합 ---------- */
-function analyzeCompat(a, b) {
+function analyzeCompat(a, b, marital, years) {
   var A = a.day_master, B = b.day_master;
   var goods = [], cares = [];
   var score = 52;
@@ -2408,7 +2446,366 @@ function analyzeCompat(a, b) {
     cares: cares,
     flavor: TG_FLAVOR[flavorTg],
     flavorTg: flavorTg,
-    a: a, b: b
+    a: a, b: b,
+    stage: buildCmpStage(a, b, rel, { score: score, complement: complement, flavorTg: flavorTg }, marital, years)
+  };
+}
+
+/* ==================== 사랑궁합 · 관계 단계(미혼/기혼 × 함께한 햇수) ==================== */
+var CMP_YEARS = ["lt1", "y1to3", "y3to7", "gte7"];
+var CMP_YEAR_LABEL = { lt1: "1년 미만", y1to3: "1~3년", y3to7: "3~7년", gte7: "7년 이상" };
+var CMP_MARITAL_LABEL = { single: "미혼", married: "기혼" };
+
+var CMP_STAGE_TEXT = {
+  "single:lt1": {
+    head: "설렘이 먼저 달리는 시기",
+    intro: [
+      "아직 서로의 좋은 면만 보이는 구간입니다. 연락 텀과 만나는 주기가 곧 애정의 온도로 읽히기 때문에, 조금만 달라도 크게 서운해지기 쉬운 때입니다.",
+      "설렘이 판단을 앞서는 때입니다. 상대의 생활 리듬을 아직 다 모른 채 내 기준으로 맞추려 들면, 작은 오해가 성격 차이로 굳어집니다."
+    ],
+    risk: [
+      "내가 좋아하는 만큼 상대도 같은 속도로 표현해 줄 거라고 기대하는 것이 가장 큰 함정입니다.",
+      "확신이 서기 전에 관계의 이름을 정하려 들면 상대는 재촉받았다고 느낍니다."
+    ],
+    do: [
+      "연락 텀, 만나는 주기, 싫은 말투를 첫 몇 달 안에 말로 정해 두세요.",
+      "다음에 볼 날은 헤어지기 전에 정해 두면 기다리는 쪽의 불안이 줄어듭니다."
+    ],
+    signal: [
+      "잘 풀릴 때: 다음 약속이 자연스럽게 잡히고, 답장이 늦어도 이유를 먼저 설명해 줍니다.",
+      "흔들릴 때: 답장 시간을 재거나, 만난 날의 표정을 하루 종일 되짚게 됩니다."
+    ]
+  },
+  "single:y1to3": {
+    head: "성향 차이가 드러나는 시기",
+    intro: [
+      "설렘이 걷히고 생활 습관과 돈 쓰는 방식이 드러나는 구간입니다. 여기서 다투는 방식이 이 관계의 오랜 문법이 됩니다.",
+      "좋아하는 마음은 확인됐지만, 둘의 기준이 다르다는 사실을 배워 가는 때입니다. 싸우지 않는 것보다 싸운 뒤에 어떻게 돌아오는지가 중요합니다."
+    ],
+    risk: [
+      "다툼에서 이기려고 말을 길게 늘어놓으면, 상대는 내용이 아니라 공격으로 기억합니다.",
+      "서운한 것을 그때그때 말하지 않고 쌓아 두면, 어느 날 엉뚝한 일로 터집니다."
+    ],
+    do: [
+      "다툰 뒤 하루 안에 먼저 말을 거는 규칙을 정해 두세요.",
+      "생활비·데이트 비용·연락 습관처럼 반복되는 주제는 한 번 앉아서 숫자와 규칙으로 정리해 두세요."
+    ],
+    signal: [
+      "잘 풀릴 때: 다툰 뒤에 서로가 먼저 말을 걸고, 같은 문제로 두 번 싸우지 않습니다.",
+      "흔들릴 때: 사과는 하는데 달라지는 것이 없고, 같은 장면이 한 달에 두 번 반복됩니다."
+    ]
+  },
+  "single:y3to7": {
+    head: "익숙함과 다음 단계 사이",
+    intro: [
+      "편안함이 커진 만큼 설렘은 줄어드는 구간입니다. 지금이 결혼이나 동거 같은 다음 약속을 판단하기에 가장 현실적인 때입니다.",
+      "둘만의 리듬이 이미 만들어져 있어, 크게 다투지 않아도 마음이 멀어질 수 있는 시기입니다. 익숙함을 사랑으로 착각하지 않는 것이 관건입니다."
+    ],
+    risk: [
+      "결혼 이야기를 언젠가로 미루면, 한쪽은 기다린 시간을 서운함으로 계산하기 시작합니다.",
+      "권태가 왔을 때 다른 사람에게서 설렘을 찾으면 관계의 바탕이 한 번에 무너집니다."
+    ],
+    do: [
+      "결혼·동거·각자의 집 유지 중 어디로 갈지 반 년 안에 말로 정해 보세요.",
+      "같이 해 본 적 없는 일을 한 달에 한 번 새로 넣어 보세요. 익숙한 일정만 반복하면 대화도 같이 줄어듭니다."
+    ],
+    signal: [
+      "잘 풀릴 때: 앞으로의 계획을 구체적인 날짜로 이야기하고, 서로의 가족·친구 자리에 자연스럽게 함께합니다.",
+      "흔들릴 때: 미래 이야기가 나오면 화제를 돌리고, 주말 계획을 각자 정합니다."
+    ]
+  },
+  "single:gte7": {
+    head: "오래된 사이의 갈림길",
+    intro: [
+      "7년을 넘긴 사이는 정도 깊은 대신 결정을 미룬 시간도 길어졌을 수 있습니다. 지금 남은 것이 습관인지 선택인지 한 번은 확인해야 합니다.",
+      "가족처럼 편한 사이입니다. 그 편안함을 지키려면 관계의 이름과 앞으로의 생활을 다시 말로 맞춰야 합니다."
+    ],
+    risk: [
+      "결혼을 원하는 쪽과 지금이 편한 쪽이 서로 말을 아끼면, 같은 시간을 다르게 세게 됩니다.",
+      "오래 만난 사이일수록 말 안 해도 알 것이라고 믿어, 중요한 이야기를 계속 미루게 됩니다."
+    ],
+    do: [
+      "서로가 원하는 5년 뒤 생활(집·돈·가족 계획)을 각자 적어서 바꿔 읽어 보세요.",
+      "함께하는 시간과 각자의 시간을 요일로 나눠 정해 두면 권태가 줄어듭니다."
+    ],
+    signal: [
+      "잘 풀릴 때: 함께 사는 이야기를 불편해하지 않고, 돈과 집안일까지 구체적으로 논의합니다.",
+      "흔들릴 때: 함께 있는 시간이 줄었는데도 아쉽지 않고, 대화가 안부 확인에서 끝납니다."
+    ]
+  },
+  "married:lt1": {
+    head: "신혼, 생활을 맞추는 때",
+    intro: [
+      "사랑으로 시작했지만 지금은 생활을 맞추는 시간입니다. 잠자는 시간, 청소 기준, 돈 관리처럼 작은 것이 크게 부딪힙니다.",
+      "결혼 초반의 습관이 오래 갑니다. 지금 정한 규칙이 10년 뒤의 편안함을 만듭니다."
+    ],
+    risk: [
+      "집안일이 알아서 해 주겠지로 굳으면, 한쪽에만 부담이 쌓여 말투가 날카로워집니다.",
+      "양가 일정과 생활비를 서로 이야기 없이 정하면, 나중에 신뢰 문제로 번집니다."
+    ],
+    do: [
+      "집안일·생활비·양가 방문을 이번 달 안에 표로 나눠 정하고 눈에 보이는 곳에 두세요.",
+      "매주 30분, 돈과 일정만 이야기하는 시간을 따로 두세요. 잔소리 없이 숫자만 보는 자리입니다."
+    ],
+    signal: [
+      "잘 풀릴 때: 불편한 것이 생기면 그날 안에 말하고, 상대의 몫을 먼저 알아봐 줍니다.",
+      "흔들릴 때: 말없이 참다가 한 번에 쏟아내고, 양가 이야기에서 서운함이 먼저 나옵니다."
+    ]
+  },
+  "married:y1to3": {
+    head: "부부의 역할이 굳는 때",
+    intro: [
+      "신혼의 설렘이 가라앉고 역할이 정해지는 구간입니다. 누가 무엇을 맡는지가 이때 굳습니다.",
+      "아이 계획, 일과 가사, 양가와의 거리 같은 현실 과제가 한꺼번에 들어오는 시기입니다."
+    ],
+    risk: [
+      "한쪽이 늘 양보하는 구조가 자리 잡으면, 그 사람의 말수가 줄어드는 것으로 불만이 나타납니다.",
+      "양가 문제에서 편을 정하라고 요구하면 부부 사이가 먼저 상합니다."
+    ],
+    do: [
+      "역할을 반기마다 한 번씩 바꿔 보세요. 서로의 몫을 직접 겪으면 불만이 줄어듭니다.",
+      "양가 문제는 우리 집 기준을 먼저 정하고, 각자 자기 부모에게 전하세요.",
+      "한 달에 한 번은 각자 혼자만의 시간을 갖도록 서로 허락해 주세요."
+    ],
+    signal: [
+      "잘 풀릴 때: 역할을 서로 바꿔 해 보고, 힘든 날을 미리 말해 둡니다.",
+      "흔들릴 때: 대화가 업무 지시처럼 짧아지고, 고마움보다 빠진 일만 눈에 들어옵니다."
+    ]
+  },
+  "married:y3to7": {
+    head: "동반자로 호흡 맞추는 때",
+    intro: [
+      "아이와 일이 겹치며 두 사람 모두 지치는 구간입니다. 사랑보다 배려의 양이 관계를 지탱합니다.",
+      "부부로 살아온 시간이 쌓여 손발이 맞지만, 그만큼 대화가 업무 보고처럼 변하기 쉽습니다."
+    ],
+    risk: [
+      "각자 바쁘다는 이유로 대화를 미루면, 같은 집에 살아도 혼자인 시간이 길어집니다.",
+      "육아와 집안일의 보이지 않는 노동을 서로 못 알아보면 서운함이 오래 남습니다."
+    ],
+    do: [
+      "한 달에 한 번은 아이 없이 두 사람만의 시간을 미리 달력에 적어 두세요.",
+      "고마웠던 일을 하루 하나씩 말로 꺼내는 것만으로도 지치는 속도가 달라집니다.",
+      "아이 이야기 말고 두 사람이 예전에 같이 좋아하던 것 하나를 다시 시작해 보세요."
+    ],
+    signal: [
+      "잘 풀릴 때: 아이와 상관없는 두 사람만의 시간이 한 달에 한 번은 생깁니다.",
+      "흔들릴 때: 같은 집에 있어도 각자 방에 있고, 대화가 아이와 일 이야기로만 채워집니다."
+    ]
+  },
+  "married:gte7": {
+    head: "긴 호흡, 다시 맞추는 때",
+    intro: [
+      "7년을 넘긴 부부는 정도 깊은 대신 서로를 다 안다고 믿습니다. 그 확신이 새로운 대화를 막습니다.",
+      "집·재산·자녀·노후처럼 큰 결정이 몰리는 시기입니다. 결정의 속도보다 방향을 맞추는 것이 먼저입니다."
+    ],
+    risk: [
+      "한쪽만 앞서 큰 결정을 내리면, 나머지 한 사람은 소외감을 오래 기억합니다.",
+      "권태를 당연한 것으로 넘기면, 관계를 다시 데우려는 시도 자체가 어색해집니다."
+    ],
+    do: [
+      "이사·재산·자녀·노후 중 하나를 골라 1년 계획으로 함께 적어 보세요.",
+      "1년에 한 번은 두 사람이 처음 만났을 때의 이야기를 꺼내 보세요. 기억이 관계의 온도를 되돌립니다."
+    ],
+    signal: [
+      "잘 풀릴 때: 큰 결정을 함께 의논하고, 서로의 달라진 취향을 새로 물어봅니다.",
+      "흔들릴 때: 중요한 결정을 나중에 통보받고, 대화가 생활비와 일정 확인으로만 남습니다."
+    ]
+  }
+};
+
+var CMP_FLAVOR_ACT = {
+  "비견": "서로 친구처럼 편한 사이라, 경쟁 대신 같은 편이라는 말을 자주 해 주세요.",
+  "겁재": "자꾸 자극을 주는 사이라 비교하는 말은 독이 됩니다. 이기는 대화를 피하세요.",
+  "식신": "함께 있으면 편하고 즐거운 기운이 강점입니다. 같이 먹고 만드는 시간을 일부러 잡아 두세요.",
+  "상관": "재미있는 대신 말로 부딪히기 쉬운 사이라, 농담이 지나쳤을 때 바로 사과하는 쪽이 이깁니다.",
+  "편재": "함께 크게 움직이고 싶어지는 사이입니다. 큰 지출은 두 사람이 숫자를 적어 보고 정하세요.",
+  "정재": "생활을 차분히 챙겨 주는 쪽이 있습니다. 그 챙김을 당연하게 여기지 마세요.",
+  "편관": "이끄는 힘이 강해 존중과 거리 조절이 필요합니다. 지시가 아니라 부탁으로 말하세요.",
+  "정관": "믿음을 주는 사이입니다. 약속을 지키는 작은 일이 이 관계의 바탕입니다.",
+  "편인": "서로 다른 시선이 매력입니다. 다름을 고치려 들지 말고 이야깃거리로 쓰세요.",
+  "정인": "아껴 주고 배우게 하는 사이입니다. 고마움을 말로 꺼내는 것만으로도 오래 갑니다."
+};
+
+function cmpStageOf(marital, years) {
+  var m = CMP_MARITAL_LABEL[marital] ? marital : "single";
+  var y = CMP_YEARS.indexOf(years) >= 0 ? years : "y1to3";
+  return {
+    marital: m, years: y, key: m + ":" + y,
+    label: CMP_MARITAL_LABEL[m] + " · " + CMP_YEAR_LABEL[y]
+  };
+}
+
+/* "년 子·년 午" → "子·午" (지지 짝만) */
+function cmpPairTxt(x) {
+  return String(x).replace(/[^\u5b50\u4e11\u5bc5\u536f\u8fb0\u5df3\u5348\u672a\u7533\u9149\u620c\u4ea5]/g, "").replace(/^(.)(.)$/, "$1\u00b7$2");
+}
+
+function cmpStageSeed(a, b, key) {
+  var idx = CMP_YEARS.indexOf(key.split(":")[1]) + 1;
+  if (key.indexOf("married") === 0) idx += 4;
+  return pHash(chartSig(a), chartSig(b), idx * 13);
+}
+
+/* 기질과 속도 — 오행 분포·일간 관계·신강약 (v = 문장 변형 선택) */
+function cmpSpeedLine(a, b, v) {
+  var ea = a.elements, eb = b.elements, EK = ELEM_KOR;
+  var A = a.day_master, B = b.day_master;
+  var both = null;
+  ELEM_CYCLE.forEach(function (el) {
+    if (!both && ea[el] >= 3 && eb[el] >= 3) both = el;
+  });
+  var line = "";
+  if (both) {
+    line = {
+      "목": [
+        "둘 다 목(나무) 기운이 세 개 이상인 사주라 각자 자라려는 방향이 또렷합니다. 같이 갈 방향을 말로 정해 두지 않으면 어느새 다른 길에 섭니다.",
+        "목(나무) 기운이 둘 다 세 개 이상이라 서로를 키워 주려는 마음은 큰데, 자라는 속도는 각자 다릅니다. 앞서가는 쪽이 기다려 주는 연습이 필요합니다."
+      ],
+      "화": [
+        "둘 다 화(불) 기운이 세 개 이상인 뜨거운 사주라 좋고 싫은 감정이 얼굴에 바로 올라옵니다. 뜨거워지는 것도 식는 것도 빠릅니다.",
+        "화(불) 기운이 둘 다 세 개 이상이라 함께 있으면 기세가 좋습니다. 대신 말이 뜨거워지는 순간을 조절하지 않으면 하루 만에 크게 벌어집니다."
+      ],
+      "토": [
+        "둘 다 토(흙) 기운이 세 개 이상인 사주라 한 번 정한 생각을 좀처럼 바꾸지 않습니다. 기다리는 쪽이 먼저 지칩니다.",
+        "토(흙) 기운이 둘 다 세 개 이상이라 약속과 생활을 단단히 지킵니다. 대신 굳은 것을 풀어야 할 때 둘 다 머뭇거립니다."
+      ],
+      "금": [
+        "둘 다 금(쇠) 기운이 세 개 이상인 사주라 결단이 빠르고 말이 곧게 떨어집니다. 옳고 그름을 따지는 순간 정도 멀어집니다.",
+        "금(쇠) 기운이 둘 다 세 개 이상이라 기준이 분명한 사이입니다. 그 기준으로 서로를 재기 시작하면 편안함이 사라집니다."
+      ],
+      "수": [
+        "둘 다 수(물) 기운이 세 개 이상인 사주라 속으로 생각이 많습니다. 말하지 않고 넘긴 일이 서운함으로 오래 남습니다.",
+        "수(물) 기운이 둘 다 세 개 이상이라 흐름을 읽는 눈치가 빠릅니다. 대신 확인하지 않고 짐작으로 결론을 내립니다."
+      ]
+    }[both][v];
+  } else if (CHUNGAN_HAP.some(function (p) {
+    return (p[0] === A.stem && p[1] === B.stem) || (p[1] === A.stem && p[0] === B.stem);
+  })) {
+    line = [
+      "중심 기운이 서로 끌리는 짝(천간합)이라 처음부터 익숙한 사이입니다. 그 익숙함을 상대의 생활 리듬까지 아는 것으로 착각하기 쉽습니다.",
+      "중심 기운이 천간합으로 묶여 설명하기 어려운 끌림이 있습니다. 끌림이 클수록 상대가 나와 다른 사람이라는 사실을 늦게 알아챕니다."
+    ][v];
+  } else if (A.element === B.element) {
+    line = [
+      "중심 기운이 같은 " + EK[A.element] + " 기운끼리라 취향과 말투가 닮았습니다. 대신 기분이 상할 때 먼저 물러설 사람이 없습니다.",
+      "중심 기운이 같은 " + EK[A.element] + "끼리라 말이 잘 통합니다. 다만 둘 다 같은 방식으로 화를 내서 진정이 늦습니다."
+    ][v];
+  } else {
+    var ix = ELEM_CYCLE.indexOf(A.element), iy = ELEM_CYCLE.indexOf(B.element);
+    if ((ix + 1) % 5 === iy) {
+      line = [
+        "내 " + EK[A.element] + " 기운이 상대의 " + EK[B.element] + " 기운을 밀어 주는 구조라, 내가 먼저 챙기고 기다리는 자리가 많습니다.",
+        "내 " + EK[A.element] + " 기운이 상대의 " + EK[B.element] + " 기운을 밀어 주는 구조라, 상대는 내 곁에서 편안함을 느낍니다. 그 편안함이 당연해지지 않게 해 주세요."
+      ][v];
+    } else if ((iy + 1) % 5 === ix) {
+      line = [
+        "상대의 " + EK[B.element] + " 기운이 내 " + EK[A.element] + " 기운을 밀어 주는 구조라, 힘들 때 기댈 곳이 이 사람 쪽에 있습니다.",
+        "상대의 " + EK[B.element] + " 기운이 내 " + EK[A.element] + " 기운을 밀어 주는 구조라, 받는 자리에 익숙해지면 고마움을 잊기 쉽습니다."
+      ][v];
+    } else if ((ix + 2) % 5 === iy) {
+      line = [
+        "내 " + EK[A.element] + " 기운이 상대의 " + EK[B.element] + " 기운을 누르는 구조라, 내가 관계의 속도를 정하기 쉽습니다.",
+        "내 " + EK[A.element] + " 기운이 상대의 " + EK[B.element] + " 기운을 누르는 구조라, 결정을 내릴 때 상대의 의견이 잘 들리지 않습니다."
+      ][v];
+    } else {
+      line = [
+        "상대의 " + EK[B.element] + " 기운이 내 " + EK[A.element] + " 기운을 누르는 구조라, 내가 상대의 기준에 맞추는 자리가 생깁니다.",
+        "상대의 " + EK[B.element] + " 기운이 내 " + EK[A.element] + " 기운을 누르는 구조라, 맞추는 일이 늘어나는데 말하지 않으면 상대는 모릅니다."
+      ][v];
+    }
+  }
+  if (a.strength === "신강" && b.strength === "신강") {
+    line += [
+      " 두 사람 모두 기운이 센 편(신강)이라 주도권을 잡으려는 순간이 반드시 옵니다.",
+      " 둘 다 기운이 센 편(신강)이라 한 번 틀어지면 먼저 연락하는 쪽이 없습니다."
+    ][v];
+  } else if (a.strength === "신약" || b.strength === "신약") {
+    line += [
+      " 한쪽은 기운이 여린 편(신약)이라 무리해서 맞추다 지치기 쉬우니, 그 사람의 표정을 먼저 살피세요.",
+      " 기운이 여린 편(신약)인 쪽이 참는 일이 많습니다. 그 침묵을 허락으로 읽지 마세요."
+    ][v];
+  }
+  return line;
+}
+
+/* 부딪히는 지점 — 지지 충·형, 일간 상극, 오행 보완도 */
+function cmpFrictionLine(a, b, rel, r, seed) {
+  var A = a.day_master, B = b.day_master, EK = ELEM_KOR;
+  var ix = ELEM_CYCLE.indexOf(A.element), iy = ELEM_CYCLE.indexOf(B.element);
+  if (rel.chung.length) {
+    return (seed % 2
+      ? "지지에 " + cmpPairTxt(rel.chung[0]) + " 충이 걸려 있어 생활 습관의 방향이 정반대입니다. 맞추려 들기보다 각자의 방식을 인정하는 쪽이 빠릅니다."
+      : "지지의 " + cmpPairTxt(rel.chung[0]) + " 충은 생각이 정면으로 부딪히는 자리입니다. 같은 사안을 두고 서로 다른 결론에 닿는 것이 당연하다고 여기세요.");
+  }
+  if (rel.hyeong.length) {
+    return "지지의 " + cmpPairTxt(rel.hyeong[0]) + " 형이 걸려 있어 말투와 잔소리에서 서로를 피곤하게 만듭니다. 지적보다 부탁으로 바꾸면 이 구간이 크게 줄어듭니다.";
+  }
+  if ((ix + 2) % 5 === iy) {
+    return "내 " + EK[A.element] + " 기운이 상대의 " + EK[B.element] + " 기운을 누르는 구조라, 무심코 상대를 재촉하거나 평가하게 됩니다.";
+  }
+  if ((iy + 2) % 5 === ix) {
+    return "상대의 " + EK[B.element] + " 기운이 내 " + EK[A.element] + " 기운을 누르는 구조라, 맞추는 데 지친 쪽이 조용히 마음을 놓게 됩니다.";
+  }
+  if (r.complement <= 50) {
+    return "오행 분포가 서로 달라 채워 주는 기운이 적습니다. 좋아하는 것과 싫어하는 것의 목록이 다르니, 취향을 알아 가는 과정을 오래 잡아 두세요.";
+  }
+  return (seed % 2
+    ? "두 사주의 기운이 크게 부딪히지는 않습니다. 대신 편안함에 기대어 표현을 아끼면 서운함이 조용히 쌓입니다."
+    : "큰 충돌이 없는 조합이라 방심하기 쉽습니다. 다툼이 없다는 것과 불만이 없다는 것은 다릅니다.");
+}
+
+/* 지금 해 볼 것 중 사주 맞춤 한 가지 */
+function cmpActionLine(a, b, rel, r, seed) {
+  var cands = [];
+  if (CMP_FLAVOR_ACT[r.flavorTg]) cands.push(CMP_FLAVOR_ACT[r.flavorTg]);
+  if (rel.hap.length) {
+    cands.push("두 사주의 지지가 " + cmpPairTxt(rel.hap[0]) + " 육합으로 맞물립니다. 결정을 내릴 때 이 사람과 먼저 상의하는 습관을 들이면 관계가 훨씬 안정됩니다.");
+  }
+  if (rel.sam.length) {
+    cands.push("두 사람이 만나면 힘이 뭉치는 " + rel.sam[0] + " 조합입니다. 같이 시작하는 일이 하나 있으면 관계가 흐트러지지 않습니다.");
+  }
+  if (a.strength === "신약" || b.strength === "신약") {
+    cands.push("여린 쪽이 부담을 혼자 지지 않게, 크고 작은 일을 나눠 맡기는 규칙을 만드세요.");
+  }
+  if (r.complement >= 70) {
+    cands.push("기운이 잘 채워 주는 사이입니다. 힘들 때 이 사람에게 먼저 말하는 것을 아끼지 마세요.");
+  }
+  if (rel.chung.length) {
+    cands.push("부딪히는 " + cmpPairTxt(rel.chung[0]) + " 자리를 미리 알아 두고, 그 주제로 이야기할 때는 시간을 넉넉히 두세요.");
+  }
+  if (a.strength === "신강" && b.strength === "신강") {
+    cands.push("둘 다 기운이 세니, 먼저 연락하는 쪽이 지는 것이 아니라는 규칙을 정해 두세요.");
+  }
+  if (r.complement <= 55) {
+    cands.push("서로 다른 부분이 많은 조합입니다. 상대가 좋아하는 것을 하나씩 배우는 시간을 달력에 넣어 두세요.");
+  }
+  if (!cands.length) {
+    cands.push("하루 10분, 오늘 있었던 일을 서로 말로 꺼내는 시간을 정해 두세요.");
+  }
+  return cands[Math.abs(seed) % cands.length];
+}
+
+function buildCmpStage(a, b, rel, r, marital, years) {
+  var st = cmpStageOf(marital, years);
+  var T = CMP_STAGE_TEXT[st.key];
+  var seed = cmpStageSeed(a, b, st.key);
+  var si = CMP_YEARS.indexOf(st.years) + (st.marital === "married" ? 4 : 0);
+  var vi = (Math.abs(seed) + si) % 2;
+  var spd = cmpSpeedLine(a, b, vi);
+  var fr = cmpFrictionLine(a, b, rel, r, seed + si);
+  var act = cmpActionLine(a, b, rel, r, seed + si * 3);
+  var dos = T.do.slice();
+  if (seed % 2) dos.reverse();
+  dos.push(act);
+  return {
+    key: st.key, marital: st.marital, years: st.years, label: st.label,
+    head: T.head,
+    cards: [
+      { h: "지금 이 단계", p: T.intro[Math.abs(seed + 1) % T.intro.length] + " " + spd },
+      { h: "이 시기에 조심할 것", p: T.risk[Math.abs(seed + 3) % T.risk.length] + " " + fr },
+      { h: "지금 해 볼 것", list: dos },
+      { h: "이 단계의 신호", list: T.signal }
+    ]
   };
 }
 
@@ -5670,12 +6067,14 @@ function renderPaidDetail(c, key) {
       + '</div>';
   }
 
-  function renderCompat(a, b) {
-    var r = analyzeCompat(a, b);
+  function renderCompat(a, b, stage) {
+    stage = stage || cmpStageOf();
+    var r = analyzeCompat(a, b, stage.marital, stage.years);
     state.compat = r;
     $("cmp-num").textContent = r.score;
     $("cmp-ring").style.setProperty("--p", r.score);
     $("cmp-grade").textContent = r.score + "점 · " + r.grade;
+    $("cmp-stage").textContent = r.stage.label + " 기준";
     $("cmp-sum").textContent = r.summary;
     $("cmp-charts").innerHTML = miniCard("나", a) + miniCard("상대", b);
     $("cmp-day").textContent = r.dayTxt + " " + r.flavor;
@@ -5701,7 +6100,21 @@ function renderPaidDetail(c, key) {
     $("cmp-good").innerHTML = r.goods.map(function (x) { return '<li class="good">' + x + '</li>'; }).join("");
     $("cmp-care").innerHTML = r.cares.map(function (x) { return '<li class="care">' + x + '</li>'; }).join("");
 
+    $("cmp-stage-head").textContent = r.stage.head;
+    $("cmp-stage-body").innerHTML = r.stage.cards.map(function (c) {
+      var inner = c.list
+        ? '<ul>' + c.list.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>'
+        : '<p>' + c.p + '</p>';
+      return '<div class="advbox"><div class="ah">' + c.h + '</div>' + inner + '</div>';
+    }).join("");
+
     $("compat-result").hidden = false;
+  }
+
+  /* 관계 단계 선택값 읽기 (없거나 모르는 값이면 미혼 · 1~3년) */
+  function readStage() {
+    var mEl = $("p-marital"), yEl = $("p-years");
+    return cmpStageOf(mEl ? mEl.value : "", yEl ? yEl.value : "");
   }
 
   /* ----- 계산 실행 ----- */
@@ -5743,7 +6156,7 @@ function renderPaidDetail(c, key) {
     state.partnerChart = rps.solar
       ? analyze(rps.solar.y, rps.solar.m, rps.solar.d, pb.hour, pb.minute, pb.gender)
       : analyze(pb.y, pb.m, pb.d, pb.hour, pb.minute, pb.gender);
-    renderCompat(state.chart, state.partnerChart);
+    renderCompat(state.chart, state.partnerChart, readStage());
     if (scroll !== false) scrollToElTop($("compat-result"));
   }
 
@@ -5765,6 +6178,9 @@ function renderPaidDetail(c, key) {
       p.set("ph", pb.hour === null ? "none" : pb.hour);
       p.set("pg", pb.gender);
       if (pb.cal && pb.cal !== "solar") p.set("pcal", pb.cal);
+      var stg = readStage();
+      p.set("pmar", stg.marital);
+      p.set("pyrs", stg.years);
     }
     u.search = "?" + p.toString();
     return u.toString();
@@ -5840,6 +6256,7 @@ function renderPaidDetail(c, key) {
       "💞 천복동자 사랑궁합",
       "나 " + birthLine(state.birth),
       "상대 " + birthLine(state.partnerBirth),
+      "지금 관계 " + r.stage.label + " (" + r.stage.head + ")",
       "사랑궁합 " + r.score + "점 · " + r.grade,
       "일간 " + r.a.day_master.stem + "(" + r.a.day_master.element + ") × " + r.b.day_master.stem + "(" + r.b.day_master.element + ") · 오행 보완도 " + r.complement + "점",
       "잘 맞는 점: " + r.goods[0],
@@ -5911,6 +6328,16 @@ function renderPaidDetail(c, key) {
     if (runMain()) pushRoute();
   });
   $("pform").addEventListener("submit", function (e) { e.preventDefault(); runPartner(true); });
+  /* 결과가 이미 나와 있으면 관계 단계를 바꾸자마자 다시 풀어 준다 */
+  ["p-marital", "p-years"].forEach(function (id) {
+    var el = $(id);
+    if (!el || !el.addEventListener) return;
+    el.addEventListener("change", function () {
+      if (state.chart && state.partnerChart && state.compat) {
+        renderCompat(state.chart, state.partnerChart, readStage());
+      }
+    });
+  });
   $("again").addEventListener("click", function () {
     state.paidKey = null;
     if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "app" && rstack[navI - 1].v === "input" && backRoute()) return;
@@ -6092,6 +6519,9 @@ function renderPaidDetail(c, key) {
       var pg = q.get("pg") === "male" ? "male" : "female";
       var pcal = q.get("pcal") === "lunarLeap" ? "lunarLeap" : (q.get("pcal") === "lunar" ? "lunar" : "solar");
       setBirth("p", py, pm, pd, phour, 0, pg, pcal);
+      var stg = cmpStageOf(q.get("pmar") === "married" ? "married" : "single", q.get("pyrs"));
+      $("p-marital").value = stg.marital;
+      $("p-years").value = stg.years;
     }
     var t = q.get("t");
     if (["saju", "today", "compat"].indexOf(t) < 0) t = hasPartner ? "compat" : "saju";
