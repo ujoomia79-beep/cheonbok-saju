@@ -843,6 +843,116 @@
   }
   .birth-note b { color: var(--earth); font-weight: 600; }
 
+  /* ---------- 저장한 사주(비회원) · 재방문 카드 · 주간 흐름 ---------- */
+  input[type="text"] {
+    width: 100%; min-width: 0; height: 44px;
+    background: var(--paper-4); border: 1px solid rgba(201,166,107,0.28);
+    border-radius: 3px; color: var(--ink);
+    font-family: inherit; font-size: 15px; padding: 0 12px;
+  }
+  input[type="text"]:focus { outline: none; border-color: rgba(226,194,134,0.65); box-shadow: 0 0 0 3px rgba(201,166,107,0.09); }
+  input[type="text"]::placeholder { color: #8d8270; }
+  .savebtn {
+    flex: 0 0 auto; height: 44px; padding: 0 14px;
+    background: rgba(201,166,107,0.08); border: 1px solid rgba(201,166,107,0.34);
+    border-radius: 3px; color: var(--gold-bright);
+    font-size: 12.5px; letter-spacing: 0.03em; cursor: pointer; white-space: nowrap;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .savebtn:hover { background: rgba(201,166,107,0.14); border-color: rgba(226,194,134,0.6); }
+  .msg.ok { color: var(--gold-bright); }
+
+  .saved {
+    display: flex; flex-direction: column; gap: 7px;
+    padding: 10px 11px 11px;
+    border: 1px dashed rgba(201,166,107,0.26); border-radius: 4px;
+    background: rgba(201,166,107,0.045);
+  }
+  .saved-h {
+    display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap;
+    font-size: 12px; color: var(--gold-bright); letter-spacing: 0.03em;
+  }
+  .saved-h span { font-size: 10.5px; color: var(--ink-soft); letter-spacing: 0; }
+  .saved-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pchip {
+    display: inline-flex; align-items: stretch; min-width: 0; max-width: 100%;
+    border: 1px solid rgba(201,166,107,0.28); border-radius: 3px;
+    background: var(--paper-3); overflow: hidden;
+  }
+  .pchip.primary { border-color: rgba(226,194,134,0.6); background: rgba(201,166,107,0.10); }
+  .pchip-b {
+    display: flex; flex-direction: column; gap: 1px; align-items: flex-start;
+    padding: 6px 9px; background: none; border: 0; cursor: pointer; text-align: left;
+    color: var(--ink); min-width: 0;
+  }
+  .pchip-b b { font-size: 12.5px; font-weight: 600; max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pchip-b em { font-style: normal; font-size: 10px; color: var(--ink-soft); white-space: nowrap; }
+  .pchip-tag {
+    display: inline-grid; place-items: center; padding: 0 6px;
+    font-size: 9.5px; color: var(--gold-bright); letter-spacing: 0.02em;
+    border-left: 1px solid rgba(201,166,107,0.22);
+  }
+  .pchip-tag.btn { background: none; border: 0; border-left: 1px solid rgba(201,166,107,0.22); cursor: pointer; color: var(--ink-soft); }
+  .pchip-tag.btn:hover { color: var(--gold-bright); background: rgba(201,166,107,0.10); }
+  .pchip-x {
+    display: inline-grid; place-items: center; width: 25px;
+    background: none; border: 0; border-left: 1px solid rgba(201,166,107,0.22);
+    color: var(--ink-soft); font-size: 13px; cursor: pointer;
+  }
+  .pchip-x:hover { color: var(--seal); background: rgba(212,101,79,0.10); }
+
+  .comeback {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 15px 15px 14px;
+    border: 1px solid rgba(226,194,134,0.42); border-radius: 5px;
+    background:
+      linear-gradient(135deg, rgba(226,194,134,0.14) 0%, rgba(226,194,134,0) 42%),
+      linear-gradient(160deg, #3a2f21 0%, #302718 58%, #281f16 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 16px 34px -18px rgba(0,0,0,0.55);
+  }
+  .cb-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .cb-hi { font-family: Hahmlet, serif; font-size: 15px; font-weight: 700; color: #f7eedd; letter-spacing: 0.03em; }
+  .cb-date { font-size: 10.5px; color: var(--ink-soft); }
+  .cb-mid { display: flex; align-items: center; gap: 12px; }
+  .cb-score { display: flex; align-items: baseline; gap: 5px; flex: 0 0 auto; }
+  .cb-score b { font-family: Hahmlet, serif; font-size: 32px; font-weight: 700; line-height: 1; color: var(--gold-bright); }
+  .cb-score span { font-size: 11.5px; color: var(--earth); }
+  .cb-sum { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
+  .cb-go {
+    height: 46px; border: 1px solid #d8b878; border-radius: 3px;
+    background: linear-gradient(180deg, #efd7a4 0%, #d9b676 44%, #bf9a58 100%);
+    color: #22180c; font-family: Hahmlet, serif; font-size: 15px; font-weight: 700;
+    letter-spacing: 0.1em; cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(255,248,228,0.45), 0 10px 24px -14px rgba(201,166,107,0.55);
+  }
+  .cb-go:active { transform: translateY(1px); }
+  .cb-links { display: flex; gap: 8px; }
+  .cb-links button {
+    flex: 1 1 0; padding: 9px 6px;
+    background: rgba(201,166,107,0.05); border: 1px solid rgba(201,166,107,0.26);
+    border-radius: 3px; color: var(--ink-soft); font-size: 11.5px; cursor: pointer;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .cb-links button:hover { color: var(--gold-bright); border-color: rgba(226,194,134,0.55); }
+
+  .lucky.four { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .lucky.four .v { font-size: 14px; }
+  .wgrid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; }
+  .wday {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 7px 1px; border: 1px solid rgba(201,166,107,0.16);
+    border-radius: 3px; background: rgba(0,0,0,0.12); min-width: 0;
+  }
+  .wday.now { border-color: rgba(226,194,134,0.6); background: rgba(201,166,107,0.11); }
+  .wday .wd { font-size: 10px; color: var(--ink-soft); }
+  .wday .wdn { font-size: 10.5px; color: var(--ink-soft); white-space: nowrap; }
+  .wday .wg { font-family: Hahmlet, serif; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+  .wday .ws { font-family: Hahmlet, serif; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .wday .wb { font-size: 9px; letter-spacing: 0.01em; padding: 1px 3px 2px; border-radius: 2px; white-space: nowrap; }
+  .wb.good { color: #ecd6a6; background: rgba(201,166,107,0.20); }
+  .wb.soso { color: #b9c6d4; background: rgba(131,179,221,0.14); }
+  .wb.care { color: #efa792; background: rgba(224,123,100,0.16); }
+
   @media (max-width: 400px) {
     .pmenu { padding: 12px 12px 11px; gap: 9px; }
     .pmenu-t { font-size: 15px; }
@@ -894,6 +1004,15 @@
     .mline { font-size: 12.5px; }
     .mline .mk { width: 36px; }
     .paid-foot { padding: 2px 12px 10px; }
+    .wgrid { gap: 3px; }
+    .wday { padding: 6px 0; }
+    .wday .wd, .wday .wdn { font-size: 9.5px; }
+    .wday .wg { font-size: 9.5px; }
+    .wday .ws { font-size: 13px; }
+    .wday .wb { font-size: 8.5px; padding: 1px 2px; }
+    .cb-hi { font-size: 14px; }
+    .cb-score b { font-size: 28px; }
+    .pchip-b b { max-width: 104px; }
   }
 </style>
 </head>
@@ -908,6 +1027,22 @@
 
   <!-- ===== 첫 화면 ===== -->
   <section id="home" class="home">
+    <!-- 저장한 대표 사주가 있을 때만: 재방문 카드 -->
+    <section class="comeback" id="comeback" hidden>
+      <div class="cb-top">
+        <span class="cb-hi" id="cb-name"></span>
+        <span class="cb-date" id="cb-date"></span>
+      </div>
+      <div class="cb-mid">
+        <div class="cb-score"><b id="cb-num">0</b><span id="cb-grade"></span></div>
+        <p class="cb-sum" id="cb-sum"></p>
+      </div>
+      <button type="button" class="cb-go" id="cb-today">내 오늘 운세 바로 보기</button>
+      <div class="cb-links">
+        <button type="button" id="cb-saju">내 사주팔자 보기</button>
+        <button type="button" id="cb-other">다른 사람 보기</button>
+      </div>
+    </section>
     <button class="big today" data-go="zodiac">
       <span class="stamp" aria-hidden="true">運</span>
       <span class="bt">띠별 오늘의 운세<span class="badge">무료</span></span>
@@ -923,7 +1058,7 @@
       <span class="bt">사랑궁합</span>
       <span class="bd"><span class="l">두 사람의 생년월일을 나란히 놓으시오.</span> <span class="l">기운의 어울림과 오래 갈 결을 짚어 드리리다.</span></span>
     </button>
-    <div class="fine">생년월일은 계산에만 쓰고 저장하지 않습니다.</div>
+    <div class="fine">저장한 사주는 서버가 아니라 이 기기(브라우저)에만 보관됩니다.</div>
   </section>
 
   <!-- ===== 띠별 오늘의 운세: 12띠 선택 ===== -->
@@ -967,6 +1102,15 @@
     </nav>
 
     <form id="form" class="box">
+      <div class="row name-row">
+        <label for="b-name">이름 · 아이디</label>
+        <div class="line">
+          <input id="b-name" type="text" maxlength="12" placeholder="예: 내 사주, 홍길동 (비우면 생년월일로)" autocomplete="off" />
+          <button type="button" class="savebtn" id="b-save">저장</button>
+        </div>
+        <p class="cal-help">저장해 두면 다음에 생년월일 없이 바로 불러옵니다.</p>
+      </div>
+      <div class="saved" id="saved-b" hidden></div>
       <div class="fh"><b>① 내 사주</b><span>내 생년월일 · 태어난 시간 · 성별</span></div>
       <div class="row cal-row">
         <label>내 생년월일</label>
@@ -1001,6 +1145,14 @@
 
     <!-- 사랑궁합: 내 사주 + 상대방 사주를 한 페이지에서 -->
     <form id="pform" class="box" hidden>
+      <div class="row name-row">
+        <label for="p-name">상대방 이름 · 아이디</label>
+        <div class="line">
+          <input id="p-name" type="text" maxlength="12" placeholder="예: 여자친구, 엄마 (비우면 생년월일로)" autocomplete="off" />
+          <button type="button" class="savebtn" id="p-save">저장</button>
+        </div>
+      </div>
+      <div class="saved" id="saved-p" hidden></div>
       <div class="fh"><b>② 상대방 사주</b><span>상대의 생년월일 · 태어난 시간 · 성별</span></div>
       <div class="row cal-row">
         <label>상대방 생년월일</label>
@@ -1101,12 +1253,17 @@
             <p id="today-sum"></p>
           </div>
         </div>
-        <div id="today-metrics" class="stack"></div>
         <div class="card">
-          <h2>오늘의 행운<span>내 사주에 필요한 기운 기준</span></h2>
-          <div class="lucky" id="today-lucky"></div>
+          <h2>오늘의 행운 포인트<span>내 사주에 필요한 기운 기준</span></h2>
+          <div class="lucky four" id="today-lucky"></div>
           <p class="small" id="today-lucky-note"></p>
         </div>
+        <div class="card week">
+          <h2>이번 주 7일 흐름<span>오늘부터 7일 · 길일·무난·조심</span></h2>
+          <div class="wgrid" id="today-week"></div>
+          <p class="small" id="today-week-note"></p>
+        </div>
+        <div id="today-metrics" class="stack"></div>
         <div class="card">
           <h2>오늘의 한마디<span>행동 지침</span></h2>
           <p id="today-advice"></p>
@@ -1603,6 +1760,14 @@ var ELEM_COLOR = {
 };
 var ELEM_NUM = { "목": "3, 8", "화": "2, 7", "토": "5, 10", "금": "4, 9", "수": "1, 6" };
 var ELEM_DIR = { "목": "동쪽", "화": "남쪽", "토": "중앙", "금": "서쪽", "수": "북쪽" };
+/* 오행이 살아나는 때(지지 시간대) */
+var ELEM_TIME = {
+  "목": "오전 5~9시",
+  "화": "오전 9시~오후 1시",
+  "토": "오후 1~3시·밤 7~9시",
+  "금": "오후 3~7시",
+  "수": "밤 9시~새벽 1시"
+};
 
 var BRANCH_INFO = {
   "子": "겨울 씨앗처럼 물기를 머금은 자리. 속마음을 쉽게 열지 않지만 한 번 정하면 깊게 갑니다.",
@@ -2358,7 +2523,8 @@ function analyzeToday(chart, now, luckyElem) {
       color: ELEM_COLOR[luckyElem],
       number: ELEM_NUM[luckyElem],
       direction: ELEM_DIR[luckyElem],
-      note: "내 사주에서 " + (chart.strength === "신강" ? "기운을 흘려보내는" : "부족한 기운을 채우는") + " " + ELEM_KOR[luckyElem] + "(" + luckyElem + ") 기운이 오늘의 행운처입니다."
+      time: ELEM_TIME[luckyElem],
+      note: "내 사주에서 " + (chart.strength === "신강" ? "기운을 흘려보내는" : "부족한 기운을 채우는") + " " + ELEM_KOR[luckyElem] + "(" + luckyElem + ") 기운이 오늘의 행운처입니다. 그 기운이 살아나는 시간대에 중요한 일을 두세요."
     }
   };
 }
@@ -4064,6 +4230,127 @@ function paidSet(key, on) {
     }
     if (!on && key !== "full") localStorage.setItem(PAID_LS + "full", "0");
   } catch (err) { }
+}
+/* ---------- 저장한 사주 (비회원 · 이 브라우저에 저장) ----------
+   cheonbok.profiles.v1 : [{ id, name, cal, y, m, d, h, min, g, isPrimary, updatedAt }]
+   서버에 올리지 않고 localStorage 에만 남긴다. */
+var PROF_KEY = "cheonbok.profiles.v1";
+function profNorm(p) {
+  if (!p || !p.y || !p.m || !p.d) return null;
+  var h = (p.h === null || p.h === undefined || p.h === "" || p.h === "none") ? null : Number(p.h);
+  if (h !== null && !(h >= 0 && h <= 23)) h = null;
+  var min = Number(p.min === undefined ? 0 : p.min);
+  if (!(min >= 0 && min < 60)) min = 0;
+  return {
+    id: String(p.id || ""),
+    name: String(p.name || "").slice(0, 12),
+    cal: (p.cal === "lunar" || p.cal === "lunarLeap") ? p.cal : "solar",
+    y: Number(p.y), m: Number(p.m), d: Number(p.d),
+    h: h, min: min,
+    g: p.g === "female" ? "female" : "male",
+    isPrimary: !!p.isPrimary,
+    updatedAt: Number(p.updatedAt || 0)
+  };
+}
+function profSig(p) {
+  return [p.cal, p.y, p.m, p.d, p.h === null ? "x" : p.h, p.min || 0, p.g].join(".");
+}
+function profLoad() {
+  var out = [];
+  try {
+    var raw = localStorage.getItem(PROF_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    if (arr && arr.length) {
+      for (var i = 0; i < arr.length; i++) {
+        var n = profNorm(arr[i]);
+        if (!n) continue;
+        if (!n.id) n.id = "p" + n.y + n.m + n.d + (n.h === null ? "x" : n.h) + n.g;
+        out.push(n);
+      }
+    }
+  } catch (err) { out = []; }
+  return out;
+}
+function profSave(list) {
+  try { localStorage.setItem(PROF_KEY, JSON.stringify(list)); } catch (err) { }
+  return list;
+}
+function profSort(list) {
+  return list.slice().sort(function (a, b) {
+    if (!!b.isPrimary !== !!a.isPrimary) return b.isPrimary ? 1 : -1;
+    return (b.updatedAt || 0) - (a.updatedAt || 0);
+  });
+}
+function profPrimary() {
+  var list = profLoad();
+  for (var i = 0; i < list.length; i++) if (list[i].isPrimary) return list[i];
+  return null;
+}
+function profDefaultName(p) { return p.y + "년생"; }
+function profLabel(p) { return p.name || profDefaultName(p); }
+function profDateLabel(p) {
+  var hh = p.h === null ? "" : " · " + (p.h < 10 ? "0" + p.h : p.h) + "시";
+  return (p.cal === "lunarLeap" ? "음력 윤" : (p.cal === "lunar" ? "음력 " : "양력 "))
+    + p.y + "." + p.m + "." + p.d + " · " + (p.g === "female" ? "여" : "남") + hh;
+}
+/* 같은 생년월일·시간·성별이면 새로 만들지 않고 이름만 갱신한다 */
+function profUpsert(b, opts) {
+  opts = opts || {};
+  var one = profNorm({
+    cal: b.cal, y: b.y, m: b.m, d: b.d,
+    h: (b.hour === undefined ? b.h : b.hour),
+    min: (b.minute === undefined ? b.min : b.minute),
+    g: (b.gender === undefined ? b.g : b.gender)
+  });
+  if (!one) return null;
+  var list = profLoad(), hit = null, i;
+  for (i = 0; i < list.length; i++) if (profSig(list[i]) === profSig(one)) { hit = list[i]; break; }
+  var now = Date.now();
+  var nm = String(opts.name || "").trim().slice(0, 12);
+  if (hit) {
+    if (nm) hit.name = nm;
+    hit.updatedAt = now;
+    one = hit;
+  } else {
+    one.id = "p" + now.toString(36) + String(Math.floor(Math.random() * 1296)).toString(36);
+    one.name = nm;
+    one.isPrimary = false;
+    one.updatedAt = now;
+    list.push(one);
+  }
+  if (opts.primaryDuty) {
+    var has = false;
+    for (i = 0; i < list.length; i++) if (list[i].isPrimary) has = true;
+    if (!has) one.isPrimary = true;
+  }
+  profSave(list);
+  return one;
+}
+function profRemove(id) {
+  var list = profLoad().filter(function (p) { return p.id !== id; });
+  var has = false, i;
+  for (i = 0; i < list.length; i++) if (list[i].isPrimary) has = true;
+  if (!has && list.length) profSort(list)[0].isPrimary = true;
+  return profSave(list);
+}
+function profSetPrimary(id) {
+  var list = profLoad();
+  for (var i = 0; i < list.length; i++) list[i].isPrimary = (list[i].id === id);
+  return profSave(list);
+}
+function profSolar(p) {
+  if (!p.cal || p.cal === "solar") return { y: p.y, m: p.m, d: p.d };
+  var r = lunarToSolar(p.y, p.m, p.d, p.cal === "lunarLeap");
+  return (r && r.ok) ? { y: r.y, m: r.m, d: r.d } : null;
+}
+function profChart(p) {
+  var s = profSolar(p);
+  if (!s) return null;
+  return analyze(s.y, s.m, s.d, p.h, p.min || 0, p.g);
+}
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function paidData(key, c) {
   if (key === "wealth") return buildPaidWealth(c);
@@ -5834,17 +6121,19 @@ function renderPaidDetail(c, key) {
     $("today-lucky").innerHTML = [
       ["행운의 색", t.lucky.color],
       ["행운의 숫자", t.lucky.number],
+      ["좋은 시간대", t.lucky.time],
       ["행운의 방향", t.lucky.direction]
     ].map(function (x) {
       return '<div><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div></div>';
     }).join("");
     $("today-lucky-note").textContent = t.lucky.note;
+    renderWeek(c);
 
     var advice = [];
     if (t.rel.chung.length) advice.push("부딪히는 일이 있어도 그 자리에서 결론을 내지 말고 하루를 두고 다시 보세요.");
     else if (t.rel.hap.length || t.rel.sam.length) advice.push("사람을 만나고 부탁하기 좋은 흐름이니 미뤄 둔 연락을 오늘 하세요.");
     else advice.push("크게 벌이기보다 하던 일을 마무리하는 데 힘을 쓰면 좋습니다.");
-    advice.push("오늘은 " + t.lucky.elem + " 기운(색 " + t.lucky.color + ", 숫자 " + t.lucky.number + ", " + t.lucky.direction + ")을 곁에 두면 기운이 보탬이 됩니다.");
+    advice.push("오늘은 " + t.lucky.elem + " 기운(색 " + t.lucky.color + ", 숫자 " + t.lucky.number + ", " + t.lucky.time + ", " + t.lucky.direction + ")을 곁에 두면 기운이 보탬이 됩니다.");
     $("today-advice").textContent = advice.join(" ");
 
     $("hint-today").hidden = true;
@@ -6174,9 +6463,10 @@ function renderPaidDetail(c, key) {
 
   /* ----- 계산 실행 ----- */
   /* 내 사주를 계산·렌더만 한다(화면 전환은 부르는 쪽에서) */
-  function computeMine() {
+  function computeMine(save) {
     var b = readBirth("b");
-    if (!b) { $("msg").textContent = "생년월일(년·월·일)을 모두 선택해 주세요."; return false; }
+    if (!b) { $("msg").className = "msg"; $("msg").textContent = "생년월일(년·월·일)을 모두 선택해 주세요."; return false; }
+    $("msg").className = "msg";
     $("msg").textContent = "";
     var rs = resolveBirth(b, "b");
     if (!rs.ok) return false;
@@ -6185,6 +6475,7 @@ function renderPaidDetail(c, key) {
     state.chart = rs.solar
       ? analyze(rs.solar.y, rs.solar.m, rs.solar.d, b.hour, b.minute, b.gender)
       : analyze(b.y, b.m, b.d, b.hour, b.minute, b.gender);
+    if (save) autoSaveMine(b);
     renderSaju(state.chart);
     renderBirthNote(b);
     renderToday(state.chart);
@@ -6192,8 +6483,8 @@ function renderPaidDetail(c, key) {
     return true;
   }
 
-  function runMain() {
-    if (!computeMine()) return false;
+  function runMain(save) {
+    if (!computeMine(save !== false)) return false;
     /* 결과가 나오면 입력 폼을 감추고 결과 전용 화면으로 전환 */
     state.view = "result";
     state.paidKey = null;
@@ -6203,7 +6494,7 @@ function renderPaidDetail(c, key) {
   }
 
   /* 상대 사주를 계산하고 궁합을 렌더만 한다(화면 전환은 부르는 쪽에서) */
-  function computePartner() {
+  function computePartner(save) {
     if (!state.chart) {
       $("pmsg").textContent = "내 생년월일을 먼저 넣고 사주를 보면 궁합을 볼 수 있습니다.";
       return false;
@@ -6212,26 +6503,28 @@ function renderPaidDetail(c, key) {
     if (!pb) { $("pmsg").textContent = "상대방 생년월일(년·월·일)을 모두 선택해 주세요."; return false; }
     var rps = resolveBirth(pb, "p");
     if (!rps.ok) return false;
+    $("pmsg").className = "msg";
     $("pmsg").textContent = "";
     pb.solar = rps.solar;
     state.partnerBirth = pb;
     state.partnerChart = rps.solar
       ? analyze(rps.solar.y, rps.solar.m, rps.solar.d, pb.hour, pb.minute, pb.gender)
       : analyze(pb.y, pb.m, pb.d, pb.hour, pb.minute, pb.gender);
+    if (save) autoSavePartner(pb);
     renderCompat(state.chart, state.partnerChart, readStage());
     return true;
   }
 
-  function runPartner(scroll) {
-    if (!computePartner()) return false;
+  function runPartner(scroll, save) {
+    if (!computePartner(!!save)) return false;
     if (scroll !== false) scrollToElTop($("compat-result"));
     return true;
   }
 
   /* 사랑궁합: 두 사람 사주를 함께 검사하고 계산한 뒤 결과 전용 화면으로 */
   function runCompatFlow() {
-    if (!computeMine()) return false;
-    if (!computePartner()) return false;
+    if (!computeMine(true)) return false;
+    if (!computePartner(true)) return false;
     state.view = "result";
     state.paidKey = null;
     applyTab("compat");
@@ -6291,6 +6584,188 @@ function renderPaidDetail(c, key) {
     }
   }
 
+  /* ----- 저장한 사주: 칩 · 재방문 카드 · 원클릭 오늘 운세 ----- */
+  function profChipHtml(p, prefix) {
+    return '<span class="pchip' + (p.isPrimary ? ' primary' : '') + '">'
+      + '<button type="button" class="pchip-b" data-pick="' + escHtml(p.id) + '" data-prefix="' + prefix + '">'
+      + '<b>' + escHtml(profLabel(p)) + '</b><em>' + escHtml(profDateLabel(p)) + '</em>'
+      + '</button>'
+      + (p.isPrimary
+        ? '<span class="pchip-tag">대표</span>'
+        : '<button type="button" class="pchip-tag btn" data-fix="' + escHtml(p.id) + '">고정</button>')
+      + '<button type="button" class="pchip-x" data-del="' + escHtml(p.id) + '" aria-label="저장한 사주 지우기">×</button>'
+      + '</span>';
+  }
+  function renderSaved() {
+    var list = profSort(profLoad());
+    ["b", "p"].forEach(function (prefix) {
+      var box = $("saved-" + prefix);
+      if (!box) return;
+      if (!list.length) { box.hidden = true; box.innerHTML = ""; return; }
+      box.hidden = false;
+      box.innerHTML = '<div class="saved-h">저장된 사주 불러오기<span>'
+        + list.length + '명 · 누르면 입력 칸에 채워집니다</span></div>'
+        + '<div class="saved-list">'
+        + list.map(function (p) { return profChipHtml(p, prefix); }).join("")
+        + '</div>';
+    });
+  }
+  function onSavedClick(e, prefix) {
+    var t = e && e.target;
+    if (!t || !t.closest) return;
+    var el = t.closest("[data-del]");
+    var box = $(prefix === "b" ? "msg" : "pmsg");
+    if (el) {
+      var id = el.getAttribute("data-del");
+      var was = profLoad().filter(function (x) { return x.id === id; })[0];
+      profRemove(id);
+      renderSaved();
+      renderComeback();
+      if (box) { box.className = "msg ok"; box.textContent = was ? profLabel(was) + " 사주를 지웠습니다." : "지웠습니다."; }
+      return;
+    }
+    el = t.closest("[data-fix]");
+    if (el) {
+      var idf = el.getAttribute("data-fix");
+      var who = profLoad().filter(function (x) { return x.id === idf; })[0];
+      profSetPrimary(idf);
+      renderSaved();
+      renderComeback();
+      if (box) { box.className = "msg ok"; box.textContent = who ? profLabel(who) + " 사주를 대표로 고정했습니다." : "대표로 고정했습니다."; }
+      return;
+    }
+    el = t.closest("[data-pick]");
+    if (el) {
+      var idp = el.getAttribute("data-pick");
+      var pick = profLoad().filter(function (x) { return x.id === idp; })[0];
+      if (!pick || !profBirthToForm(prefix, pick)) return;
+      if (box) { box.className = "msg ok"; box.textContent = profLabel(pick) + " 사주를 불러왔습니다. 풀이를 눌러 주세요."; }
+    }
+  }
+  /* 저장한 사주를 입력 칸에 그대로 채운다(계산은 하지 않는다) */
+  function profBirthToForm(prefix, p) {
+    if (!p) return false;
+    setBirth(prefix, p.y, p.m, p.d, p.h, p.min || 0, p.g, p.cal);
+    var nameEl = $(prefix + "-name");
+    if (nameEl) nameEl.value = p.name || "";
+    return true;
+  }
+  function autoSaveMine(b) {
+    if (!b) return null;
+    var nameEl = $("b-name");
+    var p = profUpsert(b, { name: nameEl ? String(nameEl.value || "") : "", primaryDuty: true });
+    renderSaved();
+    renderComeback();
+    return p;
+  }
+  function autoSavePartner(b) {
+    if (!b) return null;
+    var nameEl = $("p-name");
+    var p = profUpsert(b, { name: nameEl ? String(nameEl.value || "") : "" });
+    renderSaved();
+    return p;
+  }
+  function mineFromForm() {
+    var b = readBirth("b");
+    if (!b) { $("msg").className = "msg"; $("msg").textContent = "생년월일(년·월·일)을 모두 골라 주세요."; return null; }
+    var p = profUpsert(b, { name: String($("b-name").value || ""), primaryDuty: true });
+    renderSaved();
+    renderComeback();
+    $("msg").className = "msg ok";
+    $("msg").textContent = (p ? profLabel(p) + " 사주를 저장했습니다. 다음에는 이 칸에서 불러오세요." : "저장했습니다.");
+    return p;
+  }
+  function partnerFromForm() {
+    var b = readBirth("p");
+    if (!b) { $("pmsg").className = "msg"; $("pmsg").textContent = "상대방 생년월일(년·월·일)을 모두 골라 주세요."; return null; }
+    var p = profUpsert(b, { name: String($("p-name").value || "") });
+    renderSaved();
+    $("pmsg").className = "msg ok";
+    $("pmsg").textContent = (p ? profLabel(p) + " 사주를 저장했습니다." : "저장했습니다.");
+    return p;
+  }
+  function shortTodayLine(t) {
+    var g = t.score >= 85 ? "기운이 크게 열린 날" : t.score >= 70 ? "흐름이 좋은 날"
+      : t.score >= 55 ? "무난하게 흐르는 날" : t.score >= 40 ? "한 박자 늦추면 좋은 날" : "기운이 눌리는 날";
+    var tail = t.rel.chung.length ? " 부딪힘을 조심하세요."
+      : ((t.rel.hap.length || t.rel.sam.length) ? " 사람을 만나면 좋습니다." : " 하던 일을 마무리하기 좋습니다.");
+    return g + "입니다." + tail;
+  }
+  /* 첫 화면 재방문 카드: 저장된 대표 내 사주가 있을 때만 */
+  function renderComeback() {
+    var card = $("comeback");
+    if (!card) return;
+    var p = profPrimary();
+    var c = p ? profChart(p) : null;
+    if (!p || !c) { card.hidden = true; return; }
+    var t = analyzeToday(c, new Date(), luckyElement(c));
+    $("cb-name").textContent = profLabel(p) + "님의 오늘 기운";
+    $("cb-date").textContent = t.dateLabel + " · " + t.dayPillar.hanja + "일";
+    $("cb-num").textContent = t.score;
+    $("cb-grade").textContent = "점 · " + scoreGrade(t.score);
+    $("cb-sum").textContent = shortTodayLine(t);
+    card.hidden = false;
+  }
+  /* 저장된 대표 사주로 생년월일 입력 없이 바로 결과 전용 화면 */
+  function openQuick(tab) {
+    var p = profPrimary();
+    if (!p) return false;
+    if (!profBirthToForm("b", p)) return false;
+    if (!computeMine(false)) return false;
+    state.view = "result";
+    state.paidKey = null;
+    state.tab = tab === "saju" ? "saju" : "today";
+    applyTab(state.tab);
+    showScreen("app");
+    scrollAppTop();
+    pushRoute();
+    return true;
+  }
+  /* 다른 사람 보기: 내 사주는 채워 둔 채 사랑궁합 통합 입력으로 */
+  function openOtherPerson() {
+    var p = profPrimary();
+    openApp("compat");
+    if (p) profBirthToForm("b", p);
+    setView("cinput");
+    pushRoute();
+  }
+  /* ----- 이번 주 7일 흐름 ----- */
+  function weekBadge(n) {
+    return n >= 72 ? ["길일", "good"] : (n >= 52 ? ["무난", "soso"] : ["조심", "care"]);
+  }
+  function renderWeek(c) {
+    var box = $("today-week");
+    if (!box) return;
+    var lucky = luckyElement(c);
+    var now = new Date();
+    var wd = ["일", "월", "화", "수", "목", "금", "토"];
+    var days = [];
+    for (var i = 0; i < 7; i++) {
+      var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      var d = analyzeToday(c, dt, lucky);
+      days.push({ i: i, date: dt, t: d, badge: weekBadge(d.score) });
+    }
+    box.innerHTML = days.map(function (x) {
+      return '<div class="wday' + (x.i === 0 ? ' now' : '') + '">'
+        + '<div class="wd">' + wd[x.date.getDay()] + '</div>'
+        + '<div class="wdn">' + (x.date.getMonth() + 1) + '/' + x.date.getDate() + '</div>'
+        + '<div class="wg ' + elemClass(x.t.dayPillar.branch_elem) + '">' + x.t.dayPillar.hanja + '</div>'
+        + '<div class="ws">' + x.t.score + '</div>'
+        + '<span class="wb ' + x.badge[1] + '">' + x.badge[0] + '</span>'
+        + '</div>';
+    }).join("");
+    var best = days[0], worst = days[0];
+    days.forEach(function (x) {
+      if (x.t.score > best.t.score) best = x;
+      if (x.t.score < worst.t.score) worst = x;
+    });
+    var nm = $("today-week-note");
+    if (nm) nm.textContent = "이번 주는 " + wd[best.date.getDay()] + "요일("
+      + (best.date.getMonth() + 1) + "/" + best.date.getDate() + ")이 " + best.t.score + "점으로 가장 좋고, "
+      + wd[worst.date.getDay()] + "요일(" + (worst.date.getMonth() + 1) + "/" + worst.date.getDate() + ")이 "
+      + worst.t.score + "점으로 가장 조심할 날입니다. 길일에는 결정·계약을, 조심에는 말과 지출을 줄이세요.";
+  }
+
   function summaryText() {
     if (!state.chart || !state.birth) return "";
     var c = state.chart, b = state.birth;
@@ -6324,7 +6799,7 @@ function renderPaidDetail(c, key) {
       t.dateLabel + " · 일진 " + t.dayPillar.hanja,
       birthLine(state.birth),
       "총운 " + m[0].v + "점 (" + scoreGrade(m[0].v) + ") · 재물 " + m[1].v + " · 연애 " + m[2].v + " · 건강 " + m[3].v,
-      "행운 색 " + t.lucky.color + " / 숫자 " + t.lucky.number + " / 방향 " + t.lucky.direction,
+      "행운 색 " + t.lucky.color + " / 숫자 " + t.lucky.number + " / 좋은 시간 " + t.lucky.time + " / 방향 " + t.lucky.direction,
       "자세히: " + shareUrl("today")
     ].join("\n");
   }
@@ -6418,8 +6893,31 @@ function renderPaidDetail(c, key) {
       if (runCompatFlow()) pushRoute();
       return;
     }
-    runPartner(true);
+    runPartner(true, true);
   });
+  /* 이 사주 저장 / 상대 사주 저장 (계산 없이 저장만) */
+  if ($("b-save") && $("b-save").addEventListener) {
+    $("b-save").addEventListener("click", function () { mineFromForm(); });
+  }
+  if ($("p-save") && $("p-save").addEventListener) {
+    $("p-save").addEventListener("click", function () { partnerFromForm(); });
+  }
+  /* 저장된 사주 칩: 불러오기 · 대표 고정 · 삭제 (이벤트 위임) */
+  ["saved-b", "saved-p"].forEach(function (id) {
+    var el = $(id);
+    if (!el || !el.addEventListener) return;
+    el.addEventListener("click", function (e) { onSavedClick(e, id === "saved-b" ? "b" : "p"); });
+  });
+  /* 첫 화면 재방문 카드 */
+  if ($("cb-today") && $("cb-today").addEventListener) {
+    $("cb-today").addEventListener("click", function () { openQuick("today"); });
+  }
+  if ($("cb-saju") && $("cb-saju").addEventListener) {
+    $("cb-saju").addEventListener("click", function () { openQuick("saju"); });
+  }
+  if ($("cb-other") && $("cb-other").addEventListener) {
+    $("cb-other").addEventListener("click", function () { openOtherPerson(); });
+  }
   /* 결과가 이미 나와 있으면 관계 단계를 바꾸자마자 다시 풀어 준다 */
   ["p-marital", "p-years"].forEach(function (id) {
     var el = $(id);
@@ -6503,6 +7001,7 @@ function renderPaidDetail(c, key) {
     state.view = "input";
     state.paidKey = null;
     if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "home" && backRoute()) return;
+    renderComeback();
     showScreen("home");
     pushRoute();
   });
@@ -6642,8 +7141,8 @@ function renderPaidDetail(c, key) {
     var t = q.get("t");
     if (["saju", "today", "compat"].indexOf(t) < 0) t = hasPartner ? "compat" : "saju";
     openApp(t);
-    if (runMain()) {
-      if (hasPartner) runPartner(false);
+    if (runMain(false)) {
+      if (hasPartner) runPartner(false, false);
       if (t === "compat") {
         /* 두 사람 사주가 다 있으면 바로 사랑궁합 결과 전용 화면,
            상대 사주가 없으면 내 사주가 채워진 통합 입력 화면 */
@@ -6659,6 +7158,8 @@ function renderPaidDetail(c, key) {
   applyTab("saju");
   updateCalHelp("b");
   updateCalHelp("p");
+  renderSaved();
+  renderComeback();
   readQuery();
   rstack[0] = currentRoute();
   if (HAS_HIST) { try { history.replaceState({ i: 0, r: rstack[0] }, ""); } catch (e) { } }
