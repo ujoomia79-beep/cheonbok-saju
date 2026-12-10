@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 궁합</title>
-<meta name="description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료). 매일 밤 12시에 새로 바뀌고, 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이, 재물·연애·건강 등 주제별 리포트와 궁합까지. 절기·60갑자·대운·세운을 직접 계산하는 만세력 엔진." />
+<title>천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합</title>
+<meta name="description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료). 매일 밤 12시에 새로 바뀌고, 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이, 재물·연애·건강 등 주제별 리포트와 사랑궁합까지. 절기·60갑자·대운·세운을 직접 계산하는 만세력 엔진." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 궁합" />
+<meta property="og:title" content="천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합" />
 <meta property="og:description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료), 매일 자정 갱신. 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이와 재물·연애·건강 등 주제별 리포트, 2026년 신년운세까지." />
 <meta property="og:image" content="https://ujoomia79-beep.github.io/cheonbok-saju/dongja.png" />
 <meta property="og:url" content="https://ujoomia79-beep.github.io/cheonbok-saju/" />
@@ -174,21 +174,21 @@
   }
   .big.saju { border-color: rgba(212,101,79,0.3); }
   .big.today { border-color: rgba(201,166,107,0.3); }
-  .big.saju:hover, .big.today:hover { border-color: rgba(226,194,134,0.6); }
-  .mini-link {
-    align-self: center; position: relative;
-    background: linear-gradient(180deg, rgba(201,166,107,0.10), rgba(201,166,107,0.03));
-    border: 1px solid rgba(201,166,107,0.34); border-radius: 3px;
-    color: var(--gold-bright); font-family: Hahmlet, serif;
-    font-size: 13.5px; letter-spacing: 0.2em; padding: 11px 32px 10px; cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 22px -16px rgba(0,0,0,0.5);
-    transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  .big.compat {
+    border-color: rgba(224,140,150,0.3);
+    background:
+      linear-gradient(135deg, rgba(224,140,150,0.11) 0%, rgba(224,140,150,0) 36%),
+      linear-gradient(160deg, #382d20 0%, #2f2619 54%, #271f16 100%);
   }
-  .mini-link:hover {
-    color: #f3e3c0; border-color: rgba(226,194,134,0.6); background: rgba(201,166,107,0.1);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 0 22px -6px rgba(201,166,107,0.25);
+  .big.compat .stamp {
+    color: #e8978a; border-color: rgba(224,140,150,0.55);
+    background: rgba(224,140,150,0.05); box-shadow: inset 0 0 0 2px rgba(224,140,150,0.10);
   }
-  .mini-link:active { transform: translateY(1px); }
+  .big.compat:hover .stamp {
+    color: #f2ab9d; border-color: rgba(242,171,157,0.9);
+    box-shadow: inset 0 0 0 2px rgba(224,140,150,0.16), 0 0 20px rgba(224,140,150,0.12);
+  }
+  .big.saju:hover, .big.today:hover, .big.compat:hover { border-color: rgba(226,194,134,0.6); }
   .fine { text-align: center; font-size: 11.5px; color: #a99b85; line-height: 1.6; }
   #zodiac-home p.small { word-break: keep-all; }
 
@@ -863,7 +863,11 @@
       <span class="bt">사주팔자</span>
       <span class="bd">생년월일만 이리 내놓으시오. 원국·오행·대운에 타고난 기질과 과거·현재·미래 흐름까지 짚어 드리리다. 주제별 깊은 풀이는 안에서 따로 열 수 있소.</span>
     </button>
-    <button class="mini-link" data-go="compat">궁합 보기</button>
+    <button class="big compat" data-go="compat">
+      <span class="stamp" aria-hidden="true">緣</span>
+      <span class="bt">사랑궁합</span>
+      <span class="bd">두 사람의 생년월일을 나란히 놓으시오. 타고난 기운의 어울림과 오래 함께 갈 결을 짚어 드리리다.</span>
+    </button>
     <div class="fine">생년월일은 계산에만 쓰고 저장하지 않습니다.</div>
   </section>
 
@@ -932,7 +936,7 @@
     <nav class="tabs" id="tabs" hidden>
       <button class="tab" data-tab="saju">사주팔자</button>
       <button class="tab" data-tab="today">오늘의 운세</button>
-      <button class="tab" data-tab="compat">궁합</button>
+      <button class="tab" data-tab="compat">사랑궁합</button>
     </nav>
 
     <!-- 사주팔자 -->
@@ -1008,7 +1012,7 @@
 
     <!-- 궁합 -->
     <section class="panel" id="panel-compat" hidden>
-      <div class="hint" id="hint-compat">내 사주(위 입력)를 기준으로 상대방 사주와의 궁합을 계산합니다.</div>
+      <div class="hint" id="hint-compat">내 사주(위 입력)를 기준으로 두 사람의 사랑궁합을 계산합니다.</div>
       <form id="pform" class="box">
         <div class="row cal-row">
           <label>상대방 생년월일</label>
@@ -1037,7 +1041,7 @@
             </select>
           </div>
         </div>
-        <button class="go" type="submit" id="pgo">궁합 보기</button>
+        <button class="go" type="submit" id="pgo">사랑궁합 보기</button>
         <div class="msg" id="pmsg"></div>
       </form>
       <div id="compat-result" class="stack" hidden>
@@ -4980,7 +4984,7 @@ function renderPaidDetail(c, key) {
     partnerChart: null, partnerBirth: null,
     today: null, compat: null, zodiac: null, zodiacData: null
   };
-  var TAB_NAME = { saju: "사주팔자", today: "오늘의 운세", compat: "궁합" };
+  var TAB_NAME = { saju: "사주팔자", today: "오늘의 운세", compat: "사랑궁합" };
   var GO_LABEL = { saju: "사주팔자 풀이 보기", today: "오늘의 운세 보기", compat: "내 사주 먼저 보기" };
 
   function $(id) { return document.getElementById(id); }
@@ -5696,10 +5700,10 @@ function renderPaidDetail(c, key) {
     var r = state.compat;
     if (!r || !state.birth || !state.partnerBirth) return "";
     return [
-      "💞 천복동자 궁합",
+      "💞 천복동자 사랑궁합",
       "나 " + birthLine(state.birth),
       "상대 " + birthLine(state.partnerBirth),
-      "궁합 " + r.score + "점 · " + r.grade,
+      "사랑궁합 " + r.score + "점 · " + r.grade,
       "일간 " + r.a.day_master.stem + "(" + r.a.day_master.element + ") × " + r.b.day_master.stem + "(" + r.b.day_master.element + ") · 오행 보완도 " + r.complement + "점",
       "잘 맞는 점: " + r.goods[0],
       "조심할 점: " + r.cares[0],
