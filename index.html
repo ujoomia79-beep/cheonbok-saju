@@ -244,6 +244,22 @@
   .back:hover { color: var(--gold-bright); border-color: rgba(226,194,134,0.55); background: rgba(201,166,107,0.08); }
   .appbar-title { font-family: Hahmlet, serif; font-size: 14px; letter-spacing: 0.14em; color: var(--gold); }
 
+  /* ---------- 입력 → 결과 전용 화면 ---------- */
+  .againbar { display: flex; margin-top: 12px; }
+  .again {
+    flex: 1 1 auto; display: flex; align-items: center; justify-content: flex-start;
+    padding: 11px 14px;
+    background: rgba(201,166,107,0.06);
+    border: 1px dashed rgba(201,166,107,0.34);
+    border-radius: 3px;
+    color: var(--gold-bright);
+    font-size: 12.5px; letter-spacing: 0.04em; text-align: left; cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .again:hover { background: rgba(201,166,107,0.13); border-color: rgba(226,194,134,0.6); color: #f3e2c0; }
+  .again:active { transform: translateY(1px); }
+  #app[data-view="result"] .tabs { margin-top: 6px; }
+
   /* ---------- 탭 ---------- */
   .tabs {
     position: sticky; top: 0; z-index: 6;
@@ -903,6 +919,10 @@
       <span id="appbar-title" class="appbar-title">사주팔자</span>
     </div>
 
+    <div class="againbar" id="againbar" hidden>
+      <button type="button" class="again" id="again">← 생년월일 다시 입력</button>
+    </div>
+
     <form id="form" class="box">
       <div class="row cal-row">
         <label>내 생년월일</label>
@@ -943,7 +963,7 @@
 
     <!-- 사주팔자 -->
     <section class="panel" id="panel-saju" hidden>
-      <div class="hint" id="hint-saju">생년월일을 선택하고 아래 버튼을 누르면 원국과 상세 풀이가 나옵니다.</div>
+      <div class="hint" id="hint-saju">생년월일을 고르고 풀이를 누르면 원국과 상세 풀이가 나옵니다.</div>
       <div id="saju-result" class="stack" hidden>
         <p class="birth-note" id="birth-note"></p>
         <div class="pillars" id="pillars"></div>
@@ -978,7 +998,7 @@
 
     <!-- 오늘의 운세 -->
     <section class="panel" id="panel-today" hidden>
-      <div class="hint" id="hint-today">내 생년월일을 위에서 선택하고 버튼을 누르면 오늘의 기운과 비교해 드립니다.</div>
+      <div class="hint" id="hint-today">내 생년월일로 사주를 보면 오늘의 기운과 견줘 드립니다.</div>
       <div id="today-result" class="stack" hidden>
         <div class="card">
           <h2>오늘의 일진<span id="today-date"></span></h2>
@@ -1014,7 +1034,7 @@
 
     <!-- 궁합 -->
     <section class="panel" id="panel-compat" hidden>
-      <div class="hint" id="hint-compat">내 사주(위 입력)를 기준으로 두 사람의 사랑궁합을 계산합니다.</div>
+      <div class="hint" id="hint-compat">내 사주를 기준으로 두 사람의 사랑궁합을 계산합니다. 상대방 생년월일을 넣어 보세요.</div>
       <form id="pform" class="box">
         <div class="row cal-row">
           <label>상대방 생년월일</label>
@@ -4982,8 +5002,8 @@ function renderPaidDetail(c, key) {
 /* ==================== UI ==================== */
 (function () {
   var state = {
-    tab: "saju", chart: null, birth: null,
-    partnerChart: null, partnerBirth: null,
+    screen: "home", view: "input", tab: "saju", chart: null, birth: null,
+    partnerChart: null, partnerBirth: null, paidKey: null,
     today: null, compat: null, zodiac: null, zodiacData: null
   };
   var TAB_NAME = { saju: "사주팔자", today: "오늘의 운세", compat: "사랑궁합" };
@@ -5129,21 +5149,32 @@ function renderPaidDetail(c, key) {
   }
 
   /* ----- 화면/탭 ----- */
+  /* view: "input" = 내 생년월일 입력 화면만, "result" = 결과 전용 화면(앱바 + 탭 + 결과) */
   function applyTab(tab) {
     state.tab = tab;
     var btns = document.querySelectorAll(".tab");
     for (var i = 0; i < btns.length; i++) {
       btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tab);
     }
+    var show = state.view === "result";
     ["saju", "today", "compat"].forEach(function (t) {
-      $("panel-" + t).hidden = (t !== tab);
+      $("panel-" + t).hidden = !show || t !== tab;
     });
+    $("app").setAttribute("data-view", show ? "result" : "input");
+    $("form").hidden = show;
+    $("againbar").hidden = !show;
+    $("tabs").hidden = !(show && state.chart);
     $("appbar-title").textContent = TAB_NAME[tab];
     $("go").textContent = GO_LABEL[tab];
-    $("tabs").hidden = !state.chart;
+  }
+
+  function setView(mode) {
+    state.view = (mode === "result") ? "result" : "input";
+    applyTab(state.tab || "saju");
   }
 
   function showScreen(name) {
+    state.screen = name;
     ["home", "app", "zodiac-home", "zodiac-detail", "paid-detail"].forEach(function (k) {
       var el = $(k);
       if (el) el.hidden = (k !== name);
@@ -5151,9 +5182,99 @@ function renderPaidDetail(c, key) {
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
+  /* 화면 상단(앱바)이 화면 맨 위에 오도록 — 입력·결과 전환 시 머리말을 지나 바로 결과를 보여 준다 */
+  function sy() {
+    return window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+  }
+  function appTopY() {
+    var el = $("app");
+    if (!el || !el.getBoundingClientRect) return 0;
+    var y = sy() + el.getBoundingClientRect().top;
+    return y > 0 ? y : 0;
+  }
+  function scrollAppTop() {
+    window.scrollTo({ top: Math.max(0, appTopY() - 8), behavior: "auto" });
+  }
+
   function openApp(tab) {
+    state.view = "input";
+    state.paidKey = null;
     showScreen("app");
-    applyTab(tab);
+    applyTab(tab || state.tab || "saju");
+    scrollAppTop();
+  }
+
+  /* ----- 이동 기록 (브라우저 뒤로가기) ----- */
+  var HAS_HIST = (typeof history !== "undefined") && !!history && (typeof history.pushState === "function");
+  var navI = 0;
+  var rstack = [];
+  var pendingScroll = "";
+
+  function currentRoute() {
+    return { s: state.screen, v: state.view, t: state.tab, p: state.paidKey || null, z: state.zodiac || null };
+  }
+  function sameRoute(a, b) {
+    return !!a && !!b && a.s === b.s && a.v === b.v && a.t === b.t && a.p === b.p && a.z === b.z;
+  }
+  function pushRoute() {
+    var r = currentRoute();
+    if (sameRoute(rstack[navI], r)) return;
+    if (!HAS_HIST) { rstack[navI] = r; return; }
+    navI += 1;
+    rstack[navI] = r;
+    try { history.pushState({ i: navI, r: r }, ""); } catch (e) { }
+  }
+  function replaceRoute() {
+    var r = currentRoute();
+    rstack[navI] = r;
+    if (!HAS_HIST) return;
+    try { history.replaceState({ i: navI, r: r }, ""); } catch (e) { }
+  }
+  function backRoute() {
+    if (!HAS_HIST || navI <= 0) return false;
+    history.back();
+    return true;
+  }
+  function applyRoute(r) {
+    if (!r) return;
+    state.tab = TAB_NAME[r.t] ? r.t : "saju";
+    state.paidKey = r.p || null;
+    if (r.z) state.zodiac = r.z;
+    if (r.s === "zodiac-home") { openZodiacHome(); return; }
+    if (r.s === "zodiac-detail" && r.z) { openZodiac(r.z); return; }
+    if (r.s === "app" || r.s === "paid-detail") {
+      state.view = (r.v === "result" && state.chart) ? "result" : "input";
+      showScreen("app");
+      applyTab(state.tab);
+      if (r.s === "paid-detail" && state.chart && r.p) {
+        renderPaidDetail(state.chart, r.p);
+        showScreen("paid-detail");
+        return;
+      }
+      if (pendingScroll === "paid") {
+        pendingScroll = "";
+        var sec = $("paid-sections");
+        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "auto", block: "center" });
+        return;
+      }
+      scrollAppTop();
+      return;
+    }
+    state.view = "input";
+    showScreen("home");
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("popstate", function (e) {
+      var st = e ? e.state : null;
+      if (st && st.r && typeof st.i === "number") {
+        navI = st.i;
+        rstack[navI] = st.r;
+        applyRoute(st.r);
+        return;
+      }
+      navI = 0;
+      applyRoute(rstack[0] || { s: "home", v: "input", t: "saju" });
+    });
   }
 
   /* ----- 렌더: 사주 ----- */
@@ -5510,7 +5631,7 @@ function renderPaidDetail(c, key) {
 
     $("z-copy").onclick = function () { doCopy(zodiacText(), "copybox-z", "share-msg-z"); };
     $("z-link").onclick = function () { doCopy(zodiacShareUrl(slug), "copybox-z", "share-msg-z"); };
-    $("z-cta").onclick = function () { openApp("saju"); };
+    $("z-cta").onclick = function () { openApp("saju"); pushRoute(); };
     return true;
   }
 
@@ -5572,12 +5693,12 @@ function renderPaidDetail(c, key) {
   }
 
   /* ----- 계산 실행 ----- */
-  function runMain(scroll) {
+  function runMain() {
     var b = readBirth("b");
-    if (!b) { $("msg").textContent = "생년월일(년·월·일)을 모두 선택해 주세요."; return; }
+    if (!b) { $("msg").textContent = "생년월일(년·월·일)을 모두 선택해 주세요."; return false; }
     $("msg").textContent = "";
     var rs = resolveBirth(b, "b");
-    if (!rs.ok) return;
+    if (!rs.ok) return false;
     b.solar = rs.solar;
     state.birth = b;
     state.chart = rs.solar
@@ -5587,15 +5708,17 @@ function renderPaidDetail(c, key) {
     renderBirthNote(b);
     renderToday(state.chart);
     renderPaid(state.chart);
-    applyTab(state.tab);
-    if (scroll !== false) {
-      $("tabs").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    /* 결과가 나오면 입력 폼을 감추고 결과 전용 화면으로 전환 */
+    state.view = "result";
+    state.paidKey = null;
+    applyTab(state.tab || "saju");
+    scrollAppTop();
+    return true;
   }
 
   function runPartner(scroll) {
     if (!state.chart) {
-      $("pmsg").textContent = "위에서 내 생년월일을 먼저 선택하고 [내 사주 먼저 보기]를 눌러 주세요.";
+      $("pmsg").textContent = "내 생년월일을 먼저 넣고 사주를 보면 궁합을 볼 수 있습니다.";
       return;
     }
     var pb = readBirth("p");
@@ -5771,8 +5894,18 @@ function renderPaidDetail(c, key) {
   }
 
   /* ----- 이벤트 ----- */
-  $("form").addEventListener("submit", function (e) { e.preventDefault(); runMain(true); });
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (runMain()) pushRoute();
+  });
   $("pform").addEventListener("submit", function (e) { e.preventDefault(); runPartner(true); });
+  $("again").addEventListener("click", function () {
+    state.paidKey = null;
+    if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "app" && rstack[navI - 1].v === "input" && backRoute()) return;
+    setView("input");
+    scrollAppTop();
+    pushRoute();
+  });
 
   var goBtns = document.querySelectorAll("[data-go]");
   for (var i = 0; i < goBtns.length; i++) {
@@ -5780,33 +5913,43 @@ function renderPaidDetail(c, key) {
       var go = this.getAttribute("data-go");
       if (go === "zodiac") openZodiacHome();
       else openApp(go);
+      pushRoute();
     });
   }
   $("zgrid").addEventListener("click", function (e) {
     var btn = e.target && e.target.closest ? e.target.closest("[data-z]") : null;
-    if (btn) openZodiac(btn.getAttribute("data-z"));
+    if (btn && openZodiac(btn.getAttribute("data-z"))) pushRoute();
   });
   var zbacks = document.querySelectorAll("[data-zback]");
   for (var zi = 0; zi < zbacks.length; zi++) {
     zbacks[zi].addEventListener("click", function () {
-      if (this.getAttribute("data-zback") === "zodiac") openZodiacHome();
-      else showScreen("home");
+      if (this.getAttribute("data-zback") === "zodiac") {
+        if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "zodiac-home" && backRoute()) return;
+        openZodiacHome();
+        pushRoute();
+        return;
+      }
+      if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "home" && backRoute()) return;
+      showScreen("home");
+      pushRoute();
     });
   }
   var tabs = document.querySelectorAll(".tab");
   for (var j = 0; j < tabs.length; j++) {
     tabs[j].addEventListener("click", function () {
       var t = this.getAttribute("data-tab");
+      if (state.view !== "result") return;
       applyTab(t);
-      if (t === "compat" && !state.chart) {
-        $("hint-compat").textContent = "위에서 내 생년월일을 먼저 선택하고 버튼을 눌러 주세요.";
-      }
+      replaceRoute();
+      scrollAppTop();
     });
   }
   $("back").addEventListener("click", function () {
-    $("app").hidden = true;
-    $("home").hidden = false;
-    window.scrollTo({ top: 0, behavior: "auto" });
+    state.view = "input";
+    state.paidKey = null;
+    if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "home" && backRoute()) return;
+    showScreen("home");
+    pushRoute();
   });
 
   $("copy-summary").addEventListener("click", function () { doCopy(summaryText(), "copybox-saju", "share-msg"); });
@@ -5819,11 +5962,18 @@ function renderPaidDetail(c, key) {
   /* 유료 리포트: 메뉴 → 전용 페이지, 잠금 해제·복귀 (이벤트 위임) */
   function openPaidDetail(key) {
     if (!state.chart) return;
+    state.view = "result";
     state.paidKey = key;
     renderPaidDetail(state.chart, key);
     showScreen("paid-detail");
+    pushRoute();
   }
   function backFromPaid() {
+    pendingScroll = "paid";
+    if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "app" && backRoute()) return;
+    pendingScroll = "";
+    state.paidKey = null;
+    state.view = "result";
     showScreen("app");
     applyTab(state.tab || "saju");
     var sec = $("paid-sections");
@@ -5934,7 +6084,7 @@ function renderPaidDetail(c, key) {
     var t = q.get("t");
     if (["saju", "today", "compat"].indexOf(t) < 0) t = hasPartner ? "compat" : "saju";
     openApp(t);
-    runMain(false);
+    runMain();
     if (hasPartner) runPartner(false);
     return true;
   }
@@ -5944,6 +6094,8 @@ function renderPaidDetail(c, key) {
   updateCalHelp("b");
   updateCalHelp("p");
   readQuery();
+  rstack[0] = currentRoute();
+  if (HAS_HIST) { try { history.replaceState({ i: 0, r: rstack[0] }, ""); } catch (e) { } }
 })();
 </script>
 </body>
