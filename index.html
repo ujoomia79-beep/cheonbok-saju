@@ -901,39 +901,25 @@
   }
   .pchip-x:hover { color: var(--seal); background: rgba(212,101,79,0.10); }
 
-  .comeback {
-    display: flex; flex-direction: column; gap: 10px;
-    padding: 15px 15px 14px;
-    border: 1px solid rgba(226,194,134,0.42); border-radius: 5px;
+  /* 내 오늘의 운세: 띠별 운세 바로 아래 붙는 회원 카드 */
+  .big.mine {
+    border-color: rgba(201,166,107,0.34);
     background:
-      linear-gradient(135deg, rgba(226,194,134,0.14) 0%, rgba(226,194,134,0) 42%),
-      linear-gradient(160deg, #3a2f21 0%, #302718 58%, #281f16 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 16px 34px -18px rgba(0,0,0,0.55);
+      linear-gradient(135deg, rgba(226,194,134,0.17) 0%, rgba(226,194,134,0) 40%),
+      linear-gradient(160deg, #3b3022 0%, #31281a 54%, #281f16 100%);
   }
-  .cb-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .cb-hi { font-family: Hahmlet, serif; font-size: 15px; font-weight: 700; color: #f7eedd; letter-spacing: 0.03em; }
-  .cb-date { font-size: 10.5px; color: var(--ink-soft); }
-  .cb-mid { display: flex; align-items: center; gap: 12px; }
-  .cb-score { display: flex; align-items: baseline; gap: 5px; flex: 0 0 auto; }
-  .cb-score b { font-family: Hahmlet, serif; font-size: 32px; font-weight: 700; line-height: 1; color: var(--gold-bright); }
-  .cb-score span { font-size: 11.5px; color: var(--earth); }
-  .cb-sum { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
-  .cb-go {
-    height: 46px; border: 1px solid #d8b878; border-radius: 3px;
-    background: linear-gradient(180deg, #efd7a4 0%, #d9b676 44%, #bf9a58 100%);
-    color: #22180c; font-family: Hahmlet, serif; font-size: 15px; font-weight: 700;
-    letter-spacing: 0.1em; cursor: pointer;
-    box-shadow: inset 0 0 0 1px rgba(255,248,228,0.45), 0 10px 24px -14px rgba(201,166,107,0.55);
+  .big.mine .badge.member {
+    color: #e8978a; border-color: rgba(224,140,150,0.55); background: rgba(224,140,150,0.07);
+    letter-spacing: 0.12em;
   }
-  .cb-go:active { transform: translateY(1px); }
-  .cb-links { display: flex; gap: 8px; }
-  .cb-links button {
-    flex: 1 1 0; padding: 9px 6px;
-    background: rgba(201,166,107,0.05); border: 1px solid rgba(201,166,107,0.26);
-    border-radius: 3px; color: var(--ink-soft); font-size: 11.5px; cursor: pointer;
-    transition: color .2s ease, border-color .2s ease;
+  .big .myline {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 12px; letter-spacing: 0.01em; color: var(--gold-bright);
+    padding: 0; margin: 0;
   }
-  .cb-links button:hover { color: var(--gold-bright); border-color: rgba(226,194,134,0.55); }
+  .big .myline b { font-family: Hahmlet, serif; font-size: 13px; font-weight: 700; }
+  .big .myline em { font-style: normal; font-size: 11px; color: #c9b998; }
+  .big .myline .dot { color: rgba(201,166,107,0.45); }
 
   .lucky.four { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .lucky.four .v { font-size: 14px; }
@@ -1010,9 +996,12 @@
     .wday .wg { font-size: 10.5px; }
     .wday .ws { font-size: 13px; }
     .wday .wb { font-size: 8.5px; padding: 1px 2px; }
-    .cb-hi { font-size: 14px; }
-    .cb-score b { font-size: 28px; }
     .pchip-b b { max-width: 104px; }
+    .home { gap: 11px; }
+    .big.mine { padding-bottom: 18px; }
+    .big .myline { font-size: 11.5px; }
+    .big .myline b { font-size: 12.5px; }
+    .big .myline em { font-size: 10.5px; }
   }
 </style>
 </head>
@@ -1027,26 +1016,16 @@
 
   <!-- ===== 첫 화면 ===== -->
   <section id="home" class="home">
-    <!-- 저장한 대표 사주가 있을 때만: 재방문 카드 -->
-    <section class="comeback" id="comeback" hidden>
-      <div class="cb-top">
-        <span class="cb-hi" id="cb-name"></span>
-        <span class="cb-date" id="cb-date"></span>
-      </div>
-      <div class="cb-mid">
-        <div class="cb-score"><b id="cb-num">0</b><span id="cb-grade"></span></div>
-        <p class="cb-sum" id="cb-sum"></p>
-      </div>
-      <button type="button" class="cb-go" id="cb-today">내 오늘 운세 바로 보기</button>
-      <div class="cb-links">
-        <button type="button" id="cb-saju">내 사주팔자 보기</button>
-        <button type="button" id="cb-other">다른 사람 보기</button>
-      </div>
-    </section>
     <button class="big today" data-go="zodiac">
       <span class="stamp" aria-hidden="true">運</span>
       <span class="bt">띠별 오늘의 운세<span class="badge">무료</span></span>
       <span class="bd"><span class="l">띠만 고르시오. 생일은 묻지 않고,</span> <span class="l">자정마다 새 기운으로 올리리다.</span></span>
+    </button>
+    <button class="big mine" id="my-today" type="button">
+      <span class="stamp" aria-hidden="true">氣</span>
+      <span class="bt">내 오늘의 운세<span class="badge member">회원 전용</span></span>
+      <span class="myline" id="mt-line" hidden></span>
+      <span class="bd"><span class="l">로그인하시면 그대 사주에 맞춰 오늘의 기운과</span> <span class="l">좋은 시간·방향을 매일 짚어 드리리다.</span></span>
     </button>
     <button class="big saju" data-go="saju">
       <span class="stamp" aria-hidden="true">命</span>
@@ -1058,7 +1037,7 @@
       <span class="bt">사랑궁합</span>
       <span class="bd"><span class="l">두 사람의 생년월일을 나란히 놓으시오.</span> <span class="l">기운의 어울림과 오래 갈 결을 짚어 드리리다.</span></span>
     </button>
-    <div class="fine">저장한 사주는 서버가 아니라 이 기기(브라우저)에만 보관됩니다.</div>
+    <div class="fine" id="home-fine">띠별 운세는 누구나 무료입니다. 내 오늘의 운세는 이 기기에 저장한 사주로 매일 무료로 보고,<br />저장한 사주는 서버가 아니라 이 기기(브라우저)에만 보관됩니다.</div>
   </section>
 
   <!-- ===== 띠별 오늘의 운세: 12띠 선택 ===== -->
@@ -6620,7 +6599,7 @@ function renderPaidDetail(c, key) {
       var was = profLoad().filter(function (x) { return x.id === id; })[0];
       profRemove(id);
       renderSaved();
-      renderComeback();
+      renderMyToday();
       if (box) { box.className = "msg ok"; box.textContent = was ? profLabel(was) + " 사주를 지웠습니다." : "지웠습니다."; }
       return;
     }
@@ -6630,7 +6609,7 @@ function renderPaidDetail(c, key) {
       var who = profLoad().filter(function (x) { return x.id === idf; })[0];
       profSetPrimary(idf);
       renderSaved();
-      renderComeback();
+      renderMyToday();
       if (box) { box.className = "msg ok"; box.textContent = who ? profLabel(who) + " 사주를 대표로 고정했습니다." : "대표로 고정했습니다."; }
       return;
     }
@@ -6655,7 +6634,7 @@ function renderPaidDetail(c, key) {
     var nameEl = $("b-name");
     var p = profUpsert(b, { name: nameEl ? String(nameEl.value || "") : "", primaryDuty: true });
     renderSaved();
-    renderComeback();
+    renderMyToday();
     return p;
   }
   function autoSavePartner(b) {
@@ -6670,7 +6649,7 @@ function renderPaidDetail(c, key) {
     if (!b) { $("msg").className = "msg"; $("msg").textContent = "생년월일(년·월·일)을 모두 골라 주세요."; return null; }
     var p = profUpsert(b, { name: String($("b-name").value || ""), primaryDuty: true });
     renderSaved();
-    renderComeback();
+    renderMyToday();
     $("msg").className = "msg ok";
     $("msg").textContent = (p ? profLabel(p) + " 사주를 저장했습니다. 다음에는 이 칸에서 불러오세요." : "저장했습니다.");
     return p;
@@ -6684,27 +6663,18 @@ function renderPaidDetail(c, key) {
     $("pmsg").textContent = (p ? profLabel(p) + " 사주를 저장했습니다." : "저장했습니다.");
     return p;
   }
-  function shortTodayLine(t) {
-    var g = t.score >= 85 ? "기운이 크게 열린 날" : t.score >= 70 ? "흐름이 좋은 날"
-      : t.score >= 55 ? "무난하게 흐르는 날" : t.score >= 40 ? "한 박자 늦추면 좋은 날" : "기운이 눌리는 날";
-    var tail = t.rel.chung.length ? " 부딪힘을 조심하세요."
-      : ((t.rel.hap.length || t.rel.sam.length) ? " 사람을 만나면 좋습니다." : " 하던 일을 마무리하기 좋습니다.");
-    return g + "입니다." + tail;
-  }
-  /* 첫 화면 재방문 카드: 저장된 대표 내 사주가 있을 때만 */
-  function renderComeback() {
-    var card = $("comeback");
-    if (!card) return;
+  /* 첫 화면 '내 오늘의 운세' 카드: 저장된 대표 사주가 있으면 오늘 기운을 한 줄로 얹는다 */
+  function renderMyToday() {
+    var line = $("mt-line");
+    if (!line) return;
     var p = profPrimary();
     var c = p ? profChart(p) : null;
-    if (!p || !c) { card.hidden = true; return; }
+    if (!p || !c) { line.hidden = true; line.innerHTML = ""; return; }
     var t = analyzeToday(c, new Date(), luckyElement(c));
-    $("cb-name").textContent = profLabel(p) + "님의 오늘 기운";
-    $("cb-date").textContent = t.dateLabel + " · " + t.dayPillar.hanja + "일";
-    $("cb-num").textContent = t.score;
-    $("cb-grade").textContent = "점 · " + scoreGrade(t.score);
-    $("cb-sum").textContent = shortTodayLine(t);
-    card.hidden = false;
+    line.innerHTML = '<b>' + escHtml(profLabel(p)) + '님 오늘 ' + t.score + '점</b>'
+      + '<span class="dot">·</span><em>' + escHtml(scoreGrade(t.score)) + '</em>'
+      + '<span class="dot">·</span><em>' + escHtml(t.dayPillar.hanja) + '일</em>';
+    line.hidden = false;
   }
   /* 저장된 대표 사주로 생년월일 입력 없이 바로 결과 전용 화면 */
   function openQuick(tab) {
@@ -6721,13 +6691,18 @@ function renderPaidDetail(c, key) {
     pushRoute();
     return true;
   }
-  /* 다른 사람 보기: 내 사주는 채워 둔 채 사랑궁합 통합 입력으로 */
-  function openOtherPerson() {
-    var p = profPrimary();
-    openApp("compat");
-    if (p) profBirthToForm("b", p);
-    setView("cinput");
-    pushRoute();
+  /* 내 오늘의 운세 카드의 문턱.
+     지금은 '이 기기에 저장된 대표 사주'가 있으면 열린다. Supabase 로그인을 붙일 때는
+     ready()만 '세션 있음'으로 바꾸고, 없을 때 prompt()에서 로그인 안내를 띄우면 된다
+     (카드·화면 구조는 그대로 두고 이 두 함수만 갈아끼우는 자리). */
+  var MY_TODAY_GATE = {
+    ready: function () { return !!profPrimary(); },
+    prompt: function () { openApp("today"); pushRoute(); }
+  };
+  function openMyToday() {
+    if (MY_TODAY_GATE.ready() && openQuick("today")) return true;
+    MY_TODAY_GATE.prompt();
+    return false;
   }
   /* ----- 이번 주 7일 흐름 ----- */
   function weekBadge(n) {
@@ -6908,15 +6883,9 @@ function renderPaidDetail(c, key) {
     if (!el || !el.addEventListener) return;
     el.addEventListener("click", function (e) { onSavedClick(e, id === "saved-b" ? "b" : "p"); });
   });
-  /* 첫 화면 재방문 카드 */
-  if ($("cb-today") && $("cb-today").addEventListener) {
-    $("cb-today").addEventListener("click", function () { openQuick("today"); });
-  }
-  if ($("cb-saju") && $("cb-saju").addEventListener) {
-    $("cb-saju").addEventListener("click", function () { openQuick("saju"); });
-  }
-  if ($("cb-other") && $("cb-other").addEventListener) {
-    $("cb-other").addEventListener("click", function () { openOtherPerson(); });
+  /* 첫 화면 '내 오늘의 운세' 카드 */
+  if ($("my-today") && $("my-today").addEventListener) {
+    $("my-today").addEventListener("click", function () { openMyToday(); });
   }
   /* 결과가 이미 나와 있으면 관계 단계를 바꾸자마자 다시 풀어 준다 */
   ["p-marital", "p-years"].forEach(function (id) {
@@ -7001,7 +6970,7 @@ function renderPaidDetail(c, key) {
     state.view = "input";
     state.paidKey = null;
     if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "home" && backRoute()) return;
-    renderComeback();
+    renderMyToday();
     showScreen("home");
     pushRoute();
   });
@@ -7159,7 +7128,7 @@ function renderPaidDetail(c, key) {
   updateCalHelp("b");
   updateCalHelp("p");
   renderSaved();
-  renderComeback();
+  renderMyToday();
   readQuery();
   rstack[0] = currentRoute();
   if (HAS_HIST) { try { history.replaceState({ i: 0, r: rstack[0] }, ""); } catch (e) { } }
