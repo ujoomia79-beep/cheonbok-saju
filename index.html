@@ -6,6 +6,8 @@
 <title>천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합</title>
 <meta name="description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료). 매일 밤 12시에 새로 바뀌고, 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이, 재물·연애·건강 등 주제별 리포트와 사랑궁합까지. 절기·60갑자·대운·세운을 직접 계산하는 만세력 엔진." />
 <link rel="canonical" href="https://ujoomia79-beep.github.io/cheonbok-saju/" />
+<link rel="icon" href="favicon.ico?v=49" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=49" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합" />
 <meta property="og:description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료), 매일 자정 갱신. 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이와 재물·연애·건강 등 주제별 리포트, 2026년 신년운세까지." />
@@ -647,6 +649,23 @@
     background: linear-gradient(180deg, #ecd6a6 0%, #cda969 62%, #b78f4e 100%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
   }
+  /* 오픈 기념 무료: 정가(취소선) 옆에 붙이는 낙관빛 배지 */
+  .free-badge {
+    display: inline-block; white-space: nowrap;
+    font-family: Pretendard, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+    color: #f8ecdc; padding: 3px 9px 2px; border-radius: 999px;
+    background: linear-gradient(180deg, #d97f69 0%, #c3644f 100%);
+    border: 1px solid rgba(226,194,134,0.62);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 10px -8px rgba(0,0,0,0.6);
+  }
+  .free-badge.sm { font-size: 9.5px; padding: 2px 7px 1px; letter-spacing: 0; }
+  .price-was {
+    font-family: Pretendard, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0;
+    color: #a99c86; text-decoration: line-through;
+    text-decoration-color: rgba(224,123,100,0.85); text-decoration-thickness: 1.5px;
+    white-space: nowrap;
+  }
+  .price-was.sm { font-size: 10.5px; }
   .paid-sub { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-soft); }
   .paid-teaser {
     margin: 0; padding: 9px 14px 0;
@@ -754,6 +773,7 @@
     border-radius: 999px; padding: 2px 7px; letter-spacing: 0;
   }
   .pmenu-row .price-badge { margin-left: auto; }
+  .pmenu-price { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
   .pmenu-go { color: var(--gold-bright); font-size: 14px; line-height: 1; }
   .pmenu-sub { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
 
@@ -765,6 +785,7 @@
     display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
     font-family: Hahmlet, serif; font-size: 22px; font-weight: 700; letter-spacing: 0.07em;
   }
+  .rep-price { display: inline-flex; align-items: center; gap: 7px; margin-left: 2px; }
   .rep-lede { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); word-break: keep-all; }
   .rep-facts {
     margin-top: 3px; padding: 8px 10px; border: 1px dashed rgba(201,166,107,0.26); border-radius: 4px;
@@ -815,6 +836,7 @@
   .qa-card.is-open .qa-t { color: var(--gold-bright); }
   .qa-meta { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
   .qa-meta .price-badge { font-size: 10.5px; padding: 3px 8px; }
+  .qa-price { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
   .qa-done { font-style: normal; font-size: 10.5px; color: var(--seal); letter-spacing: 0.02em; }
   .qa-caret { font-size: 10px; color: #a59880; line-height: 1.6; }
   .qa-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 9px; }
@@ -1024,9 +1046,9 @@
     </button>
     <button class="big mine" id="my-today" type="button">
       <span class="stamp" aria-hidden="true">氣</span>
-      <span class="bt">내 오늘의 운세<span class="badge member">회원 전용</span></span>
+      <span class="bt">내 오늘의 운세<span class="badge member">매일 무료</span></span>
       <span class="myline" id="mt-line" hidden></span>
-      <span class="bd"><span class="l">로그인하시면 그대 사주에 맞춰 오늘의 기운과</span> <span class="l">좋은 시간·방향을 매일 짚어 드리리다.</span></span>
+      <span class="bd"><span class="l">사주를 한 번 저장해 두시면 오늘의 기운과</span> <span class="l">좋은 시간·방향을 매일 짚어 드리리다.</span></span>
     </button>
     <button class="big saju" data-go="saju">
       <span class="stamp" aria-hidden="true">命</span>
@@ -1203,8 +1225,8 @@
           <div id="chapter" class="stack"></div>
         </div>
         <div class="paid-h">
-          <div class="sec-title">깊은 풀이 · 유료 리포트<span>항목을 고르면 전용 페이지로</span></div>
-          <p class="paid-h-note">무료 풀이에서 다루지 않은 내용을 주제별 전문 리포트로 나눴습니다. 보고 싶은 항목을 누르면 전용 페이지에서 사주 근거 → 지금 할 일 → 시기별 타이밍 순서로 자세히 풀어 드립니다.</p>
+          <div class="sec-title">깊은 풀이 · 정밀 리포트<span>항목을 고르면 전용 페이지로</span></div>
+          <p class="paid-h-note">무료 풀이에서 다루지 않은 내용을 주제별 전문 리포트로 나눴습니다. 보고 싶은 항목을 누르면 전용 페이지에서 사주 근거 → 지금 할 일 → 시기별 타이밍 순서로 자세히 풀어 드립니다. 오픈 기념 기간에는 별도 결제 없이 모두 무료로 여실 수 있으리다.</p>
         </div>
         <div id="paid-sections" class="paid-menu"></div>
         <div class="share">
@@ -1313,7 +1335,7 @@
   <section id="paid-detail" hidden>
     <div class="appbar">
       <button class="back" data-pback="saju">← 사주 결과로 돌아가기</button>
-      <span class="appbar-title" id="pd-title">유료 리포트</span>
+      <span class="appbar-title" id="pd-title">정밀 리포트</span>
     </div>
     <div id="paid-detail-body" class="stack" style="margin-top:12px;"></div>
   </section>
@@ -4374,8 +4396,8 @@ function renderPaid(c) {
       + '<span class="pmenu-no">' + t.no + '</span>'
       + '<span class="pmenu-body">'
       + '<span class="pmenu-row"><span class="pmenu-t">' + t.title + '</span>'
-      + (st[t.key] ? '<em class="pmenu-state">열람 가능</em>' : '')
-      + '<span class="price-badge">' + t.price + '</span>'
+      + (st[t.key] ? '<em class="pmenu-state">열람함</em>' : '')
+      + '<span class="pmenu-price"><span class="free-badge">오픈 기념 무료</span><s class="price-was">' + t.price + '</s></span>'
       + '<span class="pmenu-go" aria-hidden="true">→</span></span>'
       + '<span class="pmenu-sub">' + t.sub + '</span>'
       + '</span></button>';
@@ -4392,7 +4414,7 @@ function paidDetailHtml(c, key) {
   var h = '<section class="paid rep">';
   h += '<div class="rep-head">'
     + '<div class="rep-kicker">천복동자 전문 리포트 · ' + t.no + '</div>'
-    + '<div class="rep-title">' + t.title + '<span class="price-badge">' + t.price + '</span></div>'
+    + '<div class="rep-title">' + t.title + '<span class="rep-price"><span class="free-badge">오픈 기념 무료</span><s class="price-was">' + t.price + '</s></span></div>'
     + '<p class="rep-lede">' + t.sub + '</p>'
     + '<div class="rep-facts"><span class="rep-facts-t">이 리포트의 기준</span>' + paidFactLine(c) + '</div>'
     + '</div>';
@@ -4414,8 +4436,7 @@ function paidDetailHtml(c, key) {
 
   if (open) {
     h += '<div class="paid-body rep-body">' + paidBlocksHtml(d.blocks) + '</div>'
-      + '<div class="paid-foot"><span class="note">테스트로 열린 상태 · 이 브라우저에만 저장됩니다</span>'
-      + '<button type="button" class="test-link" data-relock="' + key + '">잠금으로 되돌리기</button></div>';
+      + '<div class="paid-foot"><span class="note">오픈 기념 무료 열람 기간 · 이 브라우저에 열람 상태가 저장됩니다</span></div>';
   } else {
     h += '<p class="paid-teaser">미리보기 — ' + d.teaser + '</p>'
       + '<div class="paid-lock">'
@@ -4423,11 +4444,9 @@ function paidDetailHtml(c, key) {
       + '<div class="lock-veil">'
       + '<div class="lock-ico" aria-hidden="true"></div>'
       + '<p class="lock-txt">전체 리포트가 잠겨 있습니다</p>'
-      + '<button type="button" class="pay-btn" data-pay="' + key + '">결제하고 전체 보기</button>'
-      + '<p class="pay-note" data-note="' + key + '"></p>'
-      + '<button type="button" class="test-link" data-unlock="' + key + '">테스트용으로 열어보기</button>'
+      + '<button type="button" class="pay-btn" data-pay="' + key + '">오픈 기념 무료로 전체 보기</button>'
       + '</div></div>'
-      + '<div class="paid-foot"><span class="note">결제 기능 준비 중 · 테스트 열람 가능</span></div>';
+      + '<div class="paid-foot"><span class="note">오픈 기념 무료 열람 기간 · 별도 결제 없이 바로 확인</span></div>';
   }
   h += paidQuestionsHtml(c, key, open);
   return h + '</section>';
@@ -5651,7 +5670,7 @@ function paidQuestionsHtml(c, key, open) {
     + '<div class="qa-head">'
     + '<div class="qa-title">천복동자에게 더 물어보기 · 추가 질문<span>ADDITIONAL QUESTION</span></div>'
     + '<p class="qa-note">' + qaProfileLine(c) + '</p>'
-    + '<p class="qa-note">리포트에 다 담지 못한 것 중 하나를 골라 물으시오. 질문마다 ' + PAID_Q_PRICE + '이고, 지혜는 이 사주의 일간·오행·십신·대운·세운을 근거로 적어 드리리다.</p>'
+    + '<p class="qa-note">리포트에 다 담지 못한 것 중 하나를 골라 물으시오. 질문마다 정가 ' + PAID_Q_PRICE + ' · 오픈 기념 무료 열람 기간이며, 지혜는 이 사주의 일간·오행·십신·대운·세운을 근거로 적어 드리리다.</p>'
     + '</div><div class="qa-list">';
   list.forEach(function (q, i) {
     var id = q.id;
@@ -5662,7 +5681,7 @@ function paidQuestionsHtml(c, key, open) {
       + '<span class="qa-no">Q' + (i + 1) + '</span>'
       + '<span class="qa-t">' + q.q + '</span>'
       + '<span class="qa-meta">'
-      + (got ? '<em class="qa-done">열람</em>' : '<span class="price-badge">' + PAID_Q_PRICE + '</span>')
+      + (got ? '<em class="qa-done">열람</em>' : '<span class="qa-price"><span class="free-badge sm">오픈 기념 무료</span><s class="price-was sm">' + PAID_Q_PRICE + '</s></span>')
       + '<span class="qa-caret" aria-hidden="true">' + (isOpen ? '▴' : '▾') + '</span>'
       + '</span></button>';
     if (isOpen) {
@@ -5674,14 +5693,11 @@ function paidQuestionsHtml(c, key, open) {
           + '<div class="qa-row"><span class="qa-k">지혜</span><p class="qa-v">' + a.a + '</p></div>'
           + '<div class="qa-row"><span class="qa-k">시기</span><p class="qa-v">' + a.t + '</p></div>'
           + '</div>'
-          + '<div class="qa-foot"><span class="note">테스트로 열린 상태 · 이 브라우저에만 저장됩니다</span>'
-          + '<button type="button" class="test-link" data-qrelock="' + id + '">잠금으로 되돌리기</button></div>';
+          + '<div class="qa-foot"><span class="note">오픈 기념 무료 열람 기간 · 이 브라우저에 열람 상태가 저장됩니다</span></div>';
       } else {
         h += '<div class="qa-lock">'
-          + '<p class="qa-lock-t">이 질문의 지혜는 ' + PAID_Q_PRICE + '입니다. 결제 기능은 준비 중이라, 지금은 테스트로 열어 보실 수 있습니다.</p>'
-          + '<button type="button" class="pay-btn" data-qpay="' + id + '">결제하고 지혜 보기 (준비 중)</button>'
-          + '<p class="pay-note" data-qnote="' + id + '"></p>'
-          + '<button type="button" class="test-link" data-qunlock="' + id + '">테스트용으로 열어보기</button>'
+          + '<p class="qa-lock-t">정가 ' + PAID_Q_PRICE + ' · 오픈 기념 무료 열람 기간입니다. 지금 바로 이 질문의 지혜를 확인해 보시구려.</p>'
+          + '<button type="button" class="pay-btn" data-qpay="' + id + '">오픈 기념 무료로 지혜 보기</button>'
           + '</div>';
       }
       h += '</div>';
@@ -7019,8 +7035,10 @@ function renderPaidDetail(c, key) {
       if (!t || !t.closest) return;
       var pay = t.closest("[data-pay]");
       if (pay) {
-        var note = pdBody.querySelector('[data-note="' + pay.getAttribute("data-pay") + '"]');
-        if (note) note.textContent = "결제 기능은 준비 중입니다. 곧 열립니다.";
+        var k0 = pay.getAttribute("data-pay");
+        paidSet(k0, true);
+        renderPaidDetail(state.chart, k0);
+        renderPaid(state.chart);
         return;
       }
       var un = t.closest("[data-unlock]");
@@ -7042,8 +7060,9 @@ function renderPaidDetail(c, key) {
       }
       var qpay = t.closest("[data-qpay]");
       if (qpay) {
-        var qnote = pdBody.querySelector('[data-qnote="' + qpay.getAttribute("data-qpay") + '"]');
-        if (qnote) qnote.textContent = "결제 기능은 준비 중입니다. 곧 열립니다.";
+        var idp = qpay.getAttribute("data-qpay").split(":");
+        qaSet(state.chart, idp[0], Number(idp[1]), true);
+        renderPaidDetail(state.chart, state.paidKey);
         return;
       }
       var qun = t.closest("[data-qunlock]");
