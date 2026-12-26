@@ -6,8 +6,8 @@
 <title>천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합</title>
 <meta name="description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료). 매일 밤 12시에 새로 바뀌고, 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이, 재물·연애·건강 등 주제별 리포트와 사랑궁합까지. 절기·60갑자·대운·세운을 직접 계산하는 만세력 엔진." />
 <link rel="canonical" href="https://ujoomia79-beep.github.io/cheonbok-saju/" />
-<link rel="icon" href="favicon.ico?v=54" sizes="any" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=54" />
+<link rel="icon" href="favicon.ico?v=55" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=55" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합" />
 <meta property="og:description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료), 매일 자정 갱신. 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이와 재물·연애·건강 등 주제별 리포트, 2026년 신년운세까지." />
@@ -139,7 +139,7 @@
   .tnav-login {
     flex: 0 0 auto;
     align-self: center; display: inline-flex; align-items: center; justify-content: center;
-    height: 32px; margin: 0; padding: 0 13px;
+    height: 32px; margin: 0 0 0 auto; padding: 0 13px;
     border: 1px solid rgba(201,166,107,0.45); border-radius: 3px;
     background: rgba(201,166,107,0.08); color: var(--gold-bright);
     font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap; cursor: pointer;
@@ -187,7 +187,7 @@
     .tnav-login { height: 30px; padding: 0 10px; font-size: 12px; letter-spacing: 0.05em; }
     .tnav-brand { gap: 7px; font-size: 16px; letter-spacing: 0.1em; }
     .tnav-links { display: none; }
-    .tnav-burger { display: inline-flex; }
+    .tnav-burger { display: inline-flex; margin-left: 0; }
   }
   @media (min-width: 768px) {
     .tnav-drawer { display: none !important; }
@@ -1416,7 +1416,6 @@
 <body>
 <nav class="tnav" id="tnav" aria-label="주 메뉴">
   <div class="tnav-in">
-    <button type="button" class="tnav-login" data-login>로그인</button>
     <button type="button" class="tnav-brand" data-nav-brand="home" aria-label="천복동자 첫 화면">
       <img src="dongja.png" alt="" />
       <span>천복동자</span>
@@ -1428,6 +1427,7 @@
       <button type="button" class="tnav-link" data-nav="saju">사주팔자</button>
       <button type="button" class="tnav-link" data-nav="compat">사랑궁합</button>
     </div>
+    <button type="button" class="tnav-login" data-login>로그인</button>
     <button type="button" class="tnav-burger" id="tnav-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="tnav-drawer">☰</button>
   </div>
   <div class="tnav-drawer" id="tnav-drawer" hidden>
