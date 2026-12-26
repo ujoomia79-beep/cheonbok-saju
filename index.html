@@ -6,8 +6,8 @@
 <title>천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합</title>
 <meta name="description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료). 매일 밤 12시에 새로 바뀌고, 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이, 재물·연애·건강 등 주제별 리포트와 사랑궁합까지. 절기·60갑자·대운·세운을 직접 계산하는 만세력 엔진." />
 <link rel="canonical" href="https://ujoomia79-beep.github.io/cheonbok-saju/" />
-<link rel="icon" href="favicon.ico?v=52" sizes="any" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=52" />
+<link rel="icon" href="favicon.ico?v=53" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=53" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합" />
 <meta property="og:description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료), 매일 자정 갱신. 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이와 재물·연애·건강 등 주제별 리포트, 2026년 신년운세까지." />
@@ -109,6 +109,159 @@
     width: 5px; height: 5px; transform: translate(-50%,-50%) rotate(45deg);
     background: var(--gold); box-shadow: 0 0 8px rgba(201,166,107,0.5);
   }
+
+  /* ---------- 상단 고정 내비게이션 ---------- */
+  .tnav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(29, 21, 16, 0.86);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,166,107,0.26);
+    box-shadow: 0 10px 24px -20px rgba(0,0,0,0.85);
+  }
+  .tnav-in {
+    max-width: 720px; margin: 0 auto; padding: 0 16px;
+    height: 54px; display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+  }
+  .tnav-brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: none; border: 0; padding: 4px 2px 4px 0; cursor: pointer;
+    font-family: Hahmlet, serif; font-size: 17px; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--gold-bright); white-space: nowrap;
+    transition: color .2s ease;
+  }
+  .tnav-brand:hover { color: #f3e2c0; }
+  .tnav-brand img {
+    width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; flex: 0 0 auto;
+    border: 1px solid rgba(201,166,107,0.55);
+    box-shadow: 0 0 0 2px rgba(201,166,107,0.10);
+  }
+  .tnav-links { display: flex; align-items: stretch; height: 100%; gap: 2px; margin-left: 10px; }
+  .tnav-login {
+    align-self: center; display: inline-flex; align-items: center; justify-content: center;
+    height: 32px; margin-right: 8px; padding: 0 13px;
+    border: 1px solid rgba(201,166,107,0.45); border-radius: 3px;
+    background: rgba(201,166,107,0.08); color: var(--gold-bright);
+    font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap; cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .tnav-login:hover { background: rgba(201,166,107,0.16); border-color: rgba(226,194,134,0.7); color: #f3e2c0; }
+  .tnav-link {
+    position: relative; display: inline-flex; align-items: center;
+    background: none; border: 0; padding: 0 11px; cursor: pointer;
+    color: var(--ink-soft); font-size: 13px; letter-spacing: 0.05em; white-space: nowrap;
+    transition: color .2s ease;
+  }
+  .tnav-link:hover { color: var(--gold-bright); }
+  .tnav-link::after {
+    content: ""; position: absolute; left: 11px; right: 11px; bottom: 10px; height: 2px;
+    border-radius: 1px; background: var(--gold-bright);
+    box-shadow: 0 0 8px rgba(201,166,107,0.55);
+    transform: scaleX(0); transform-origin: 50% 50%; transition: transform .2s ease;
+  }
+  .tnav-link.active { color: var(--gold-bright); font-weight: 600; }
+  .tnav-link.active::after { transform: scaleX(1); }
+  .tnav-burger {
+    display: none; align-items: center; justify-content: center;
+    width: 40px; height: 40px; margin-left: auto; margin-right: -4px;
+    background: none; border: 1px solid rgba(201,166,107,0.26); border-radius: 3px;
+    color: var(--gold-bright); font-size: 19px; line-height: 1; cursor: pointer;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .tnav-burger:hover, .tnav-burger[aria-expanded="true"] { border-color: rgba(226,194,134,0.6); background: rgba(201,166,107,0.10); }
+  .tnav-drawer {
+    position: absolute; left: 0; right: 0; top: 100%;
+    display: flex; flex-direction: column;
+    background: #1d1510;
+    border-bottom: 1px solid rgba(201,166,107,0.30);
+    box-shadow: 0 18px 34px -16px rgba(0,0,0,0.7);
+    padding: 6px 0 10px;
+  }
+  .tnav-drawer .tnav-link {
+    height: 46px; padding: 0 20px; font-size: 14.5px; letter-spacing: 0.08em;
+  }
+  .tnav-drawer .tnav-link::after { left: 20px; right: auto; width: 22px; bottom: 8px; }
+  .tnav-drawer .tnav-link.active { background: rgba(201,166,107,0.06); }
+  .tnav-drawer .tnav-login {
+    align-self: stretch; justify-content: flex-start; height: 46px; margin: 0; padding: 0 20px;
+    border: 0; border-bottom: 1px solid rgba(201,166,107,0.20); border-radius: 0;
+    background: rgba(201,166,107,0.07);
+    font-family: Hahmlet, serif; font-size: 14.5px; font-weight: 700; letter-spacing: 0.1em;
+  }
+  .tnav-drawer .tnav-login:hover { background: rgba(201,166,107,0.14); }
+  @media (max-width: 767px) {
+    .tnav-in { height: 50px; }
+    .tnav-links { display: none; }
+    .tnav-burger { display: inline-flex; }
+  }
+  @media (min-width: 768px) {
+    .tnav-drawer { display: none !important; }
+  }
+
+  /* ---------- 로그인 화면 (소셜 로그인 디자인 시안) ---------- */
+  .login {
+    position: fixed; inset: 0; z-index: 60; overflow-y: auto;
+    background:
+      radial-gradient(ellipse 120% 46% at 50% -6%, rgba(226,194,134,0.16), rgba(226,194,134,0.05) 36%, transparent 64%),
+      linear-gradient(180deg, #2a2219 0%, #221a14 40%, #1c1612 100%);
+  }
+  .login-in {
+    width: 100%; max-width: 430px; margin: 0 auto;
+    min-height: 100vh; min-height: 100dvh;
+    padding: 10px 20px 28px;
+    display: flex; flex-direction: column;
+  }
+  .login-top { position: relative; display: flex; align-items: center; justify-content: center; height: 46px; }
+  .login-back {
+    position: absolute; left: -8px; top: 50%; transform: translateY(-50%);
+    width: 42px; height: 42px; display: grid; place-items: center;
+    background: none; border: 0; border-radius: 50%; cursor: pointer;
+    color: var(--ink-soft); font-size: 28px; line-height: 1; font-family: Pretendard, sans-serif;
+    transition: color .2s ease, background .2s ease;
+  }
+  .login-back:hover { color: var(--gold-bright); background: rgba(201,166,107,0.08); }
+  .login-mark { display: inline-flex; align-items: center; gap: 7px; }
+  .login-mark img {
+    width: 24px; height: 24px; border-radius: 50%; object-fit: cover; object-position: 50% 30%;
+    border: 1px solid rgba(201,166,107,0.55);
+  }
+  .login-mark b {
+    font-family: Hahmlet, serif; font-size: 15px; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--gold-bright);
+  }
+  .login-head {
+    margin: 30px 0 0; font-family: Hahmlet, serif; font-size: 24px; font-weight: 700;
+    line-height: 1.5; letter-spacing: 0.02em; color: #f5ead6; word-break: keep-all;
+  }
+  .login-sp { flex: 1 1 auto; min-height: 28px; }
+  .login-btns { display: flex; flex-direction: column; gap: 10px; }
+  .sbtn {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; height: 52px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; white-space: nowrap;
+    transition: filter .15s ease, transform .12s ease;
+  }
+  .sbtn:hover { filter: brightness(1.04); }
+  .sbtn:active { transform: translateY(1px); }
+  .sbtn svg { flex: 0 0 auto; display: block; }
+  .sbtn.kakao { background: #FEE500; color: #191919; }
+  .sbtn.naver { background: #03C75A; color: #ffffff; }
+  .sbtn.google { background: #FFFFFF; color: #1F1F1F; border-color: rgba(255,255,255,0.55); }
+  .sbtn.apple { background: #000000; color: #ffffff; border-color: rgba(255,255,255,0.26); }
+  .login-notice {
+    margin-top: 12px; padding: 13px 14px;
+    border: 1px solid rgba(201,166,107,0.38); border-radius: 6px;
+    background: rgba(201,166,107,0.08);
+  }
+  .login-notice p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+  .login-save {
+    margin-top: 11px; width: 100%; height: 42px; border-radius: 4px; border: 1px solid #d8b878;
+    background: linear-gradient(180deg, #efd7a4 0%, #d9b676 44%, #bf9a58 100%);
+    color: #22180c; font-family: Hahmlet, serif; font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+    cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,248,228,0.45), 0 12px 26px -14px rgba(201,166,107,0.55);
+  }
+  .login-save:hover { filter: brightness(1.05); }
+  .login-note { margin: 14px 0 0; text-align: center; font-size: 11.5px; line-height: 1.6; color: #a99b85; word-break: keep-all; }
 
   /* ---------- 첫 화면: 두 개의 큰 버튼 ---------- */
   .home { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
@@ -274,32 +427,6 @@
   }
   .again:hover { background: rgba(201,166,107,0.13); border-color: rgba(226,194,134,0.6); color: #f3e2c0; }
   .again:active { transform: translateY(1px); }
-  #app[data-view="result"] .tabs { margin-top: 6px; }
-
-  /* ---------- 탭 ---------- */
-  .tabs {
-    position: sticky; top: 0; z-index: 6;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
-    padding: 8px 0;
-    background: linear-gradient(180deg, rgba(34,26,20,0.97) 74%, rgba(34,26,20,0.80));
-  }
-  .tab {
-    position: relative; height: 46px;
-    border: 1px solid rgba(201,166,107,0.24);
-    background: linear-gradient(180deg, #352b20, #2c2418);
-    color: var(--ink-soft); border-radius: 3px;
-    font-family: Hahmlet, serif; font-size: 13px; letter-spacing: 0.1em;
-    cursor: pointer; padding: 0 4px; white-space: nowrap;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
-    transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
-  }
-  .tab:hover { color: var(--gold-bright); border-color: rgba(201,166,107,0.5); }
-  .tab.active {
-    border-color: #d8b878; color: #22180c; font-weight: 700;
-    background: linear-gradient(180deg, #ecd6a6 0%, #cda969 62%, #b78f4e 100%);
-    box-shadow: inset 0 0 0 1px rgba(255,248,228,0.4), 0 8px 20px -10px rgba(201,166,107,0.55);
-    text-shadow: 0 1px 0 rgba(255,255,255,0.2);
-  }
   .panel { display: flex; flex-direction: column; gap: 14px; }
   .stack { display: flex; flex-direction: column; gap: 10px; }
   .hint {
@@ -1134,7 +1261,6 @@
     .big .bd { font-size: 12px; }
     .big .bd .l { display: block; }
     .big .stamp { width: 38px; height: 38px; font-size: 18px; right: 16px; }
-    .tab { font-size: 11.5px; }
 
     .wk { padding: 11px 6px 10px; }
     .wk-head b { font-size: 14px; }
@@ -1220,6 +1346,71 @@
 </style>
 </head>
 <body>
+<nav class="tnav" id="tnav" aria-label="주 메뉴">
+  <div class="tnav-in">
+    <button type="button" class="tnav-brand" data-nav-brand="home" aria-label="천복동자 첫 화면">
+      <img src="dongja.png" alt="" />
+      <span>천복동자</span>
+    </button>
+    <div class="tnav-links">
+      <button type="button" class="tnav-login" data-login>로그인</button>
+      <button type="button" class="tnav-link" data-nav="home">홈</button>
+      <button type="button" class="tnav-link" data-nav="zodiac">띠별</button>
+      <button type="button" class="tnav-link" data-nav="today">오늘의 운세</button>
+      <button type="button" class="tnav-link" data-nav="saju">사주팔자</button>
+      <button type="button" class="tnav-link" data-nav="compat">사랑궁합</button>
+    </div>
+    <button type="button" class="tnav-burger" id="tnav-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="tnav-drawer">☰</button>
+  </div>
+  <div class="tnav-drawer" id="tnav-drawer" hidden>
+    <button type="button" class="tnav-login" data-login>로그인</button>
+    <button type="button" class="tnav-link" data-nav="home">홈</button>
+    <button type="button" class="tnav-link" data-nav="zodiac">띠별</button>
+    <button type="button" class="tnav-link" data-nav="today">오늘의 운세</button>
+    <button type="button" class="tnav-link" data-nav="saju">사주팔자</button>
+    <button type="button" class="tnav-link" data-nav="compat">사랑궁합</button>
+  </div>
+</nav>
+
+<!-- ===== 로그인 화면 (소셜 로그인 디자인 시안 · 연결은 추후) ===== -->
+<div class="login" id="login-screen" hidden role="dialog" aria-modal="true" aria-labelledby="login-head">
+  <div class="login-in">
+    <div class="login-top">
+      <button type="button" class="login-back" id="login-back" aria-label="뒤로">‹</button>
+      <span class="login-mark"><img src="dongja.png" alt="" /><b>천복동자</b></span>
+    </div>
+    <h2 class="login-head" id="login-head">로그인하면<br />사주와 만세력을<br />저장할 수 있어요</h2>
+    <div class="login-sp"></div>
+    <div class="login-btns">
+      <button type="button" class="sbtn kakao" data-social="kakao">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4C6.9 4 2.8 7.1 2.8 11c0 2.5 1.7 4.7 4.2 6-.2.7-.7 2.4-.8 2.8-.1.5.2.5.4.4.2-.1 2.6-1.8 3.1-2.1.7.2 1.5.3 2.3.3 5.1 0 9.2-3.1 9.2-7S17.1 4 12 4z"/></svg>
+        <span>카카오로 시작하기</span>
+      </button>
+      <button type="button" class="sbtn naver" data-social="naver">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.5 4h4.9l5.2 7.7V4h4.9v16h-4.9l-5.2-7.7V20H4.5z"/></svg>
+        <span>네이버로 시작하기</span>
+      </button>
+      <button type="button" class="sbtn google" data-social="google">
+        <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
+          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+          <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+          <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.4 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+        </svg>
+        <span>Google로 시작하기</span>
+      </button>
+      <button type="button" class="sbtn apple" data-social="apple">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.7-3.9zM14.3 5.6c.7-.8 1.1-1.9 1-3-1 0-2.3.7-3 1.5-.7.8-1.2 1.9-1 3 1.1.1 2.3-.6 3-1.5z"/></svg>
+        <span>Apple로 시작하기</span>
+      </button>
+    </div>
+    <div class="login-notice" id="login-notice" role="status" aria-live="polite" hidden>
+      <p>소셜 로그인 연동은 준비 중입니다. 지금은 이 기기(브라우저)에 사주를 저장해 1월까지 무료로 바로 보실 수 있습니다.</p>
+      <button type="button" class="login-save" id="login-save">내 사주 저장하러 가기</button>
+    </div>
+    <p class="login-note">※ 현재 디자인 시안이며 소셜 로그인 연결은 준비 중입니다.</p>
+  </div>
+</div>
 <div class="wrap">
   <header>
     <img class="mascot" src="dongja.png" alt="천복동자" />
@@ -1287,12 +1478,6 @@
     <div class="againbar" id="againbar" hidden>
       <button type="button" class="again" id="again">← 생년월일 다시 입력</button>
     </div>
-
-    <nav class="tabs" id="tabs" hidden>
-      <button class="tab" data-tab="saju">사주팔자</button>
-      <button class="tab" data-tab="today">오늘의 운세</button>
-      <button class="tab" data-tab="compat">사랑궁합</button>
-    </nav>
 
     <form id="form" class="box">
       <div class="row name-row">
@@ -6406,14 +6591,11 @@ function renderPaidDetail(c, key) {
   /* ----- 화면/탭 ----- */
   /* view:
        "input"  = 내 생년월일 입력 화면(사랑궁합이면 내 사주 + 상대 사주 + 관계를 한 화면에)
-       "cinput" = 사주 결과에서 `사랑궁합` 탭으로 들어온 통합 입력 화면(탭은 그대로 보임)
-       "result" = 결과 전용 화면(앱바 + 다시 입력 바 + 탭 + 결과) */
+       "cinput" = 사랑궁합 통합 입력 화면(내 사주 + 상대 사주 + 관계)
+       화면 안 전환용 탭 줄은 없고, 오늘의 운세·사주팔자·사랑궁합은 첫 화면 버튼으로만 들어온다.
+       "result" = 결과 전용 화면(앱바 + 다시 입력 바 + 결과) */
   function applyTab(tab) {
     state.tab = tab;
-    var btns = document.querySelectorAll(".tab");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tab);
-    }
     var show = state.view === "result";
     var compatInput = !show && tab === "compat";
     ["saju", "today", "compat"].forEach(function (t) {
@@ -6425,9 +6607,9 @@ function renderPaidDetail(c, key) {
     $("go").hidden = compatInput;
     $("againbar").hidden = !show;
     $("again").textContent = tab === "compat" ? "← 다시 입력하기" : "← 생년월일 다시 입력";
-    $("tabs").hidden = !(state.chart && (show || state.view === "cinput"));
     $("appbar-title").textContent = TAB_NAME[tab];
     $("go").textContent = GO_LABEL[tab];
+    syncNav();
   }
 
   function setView(mode) {
@@ -6442,11 +6624,16 @@ function renderPaidDetail(c, key) {
       if (el) el.hidden = (k !== name);
     });
     window.scrollTo({ top: 0, behavior: "auto" });
+    syncNav();
   }
 
-  /* 화면 상단(앱바)이 화면 맨 위에 오도록 — 입력·결과 전환 시 머리말을 지나 바로 결과를 보여 준다 */
+  /* 화면 상단(앱바)이 고정 내비게이션 아래 맨 위에 오도록 — 입력·결과 전환 시 머리말을 지나 바로 결과를 보여 준다 */
   function sy() {
     return window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+  }
+  function navH() {
+    var n = $("tnav");
+    return (n && n.offsetHeight) ? n.offsetHeight : 0;
   }
   function appTopY() {
     var el = $("app");
@@ -6455,14 +6642,12 @@ function renderPaidDetail(c, key) {
     return y > 0 ? y : 0;
   }
   function scrollAppTop() {
-    window.scrollTo({ top: Math.max(0, appTopY() - 8), behavior: "auto" });
+    window.scrollTo({ top: Math.max(0, appTopY() - navH() - 8), behavior: "auto" });
   }
-  /* 요소 윗변을 화면 위쪽에 맞춘다(붙어 있는 탭 높이만큼은 띄운다) */
+  /* 요소 윗변을 고정 내비게이션 바로 아래에 맞춘다 */
   function scrollToElTop(el) {
     if (!el || !el.getBoundingClientRect) return;
-    var tabsEl = $("tabs");
-    var gap = (tabsEl && !tabsEl.hidden && tabsEl.offsetHeight) ? tabsEl.offsetHeight : 0;
-    var y = sy() + el.getBoundingClientRect().top - gap - 8;
+    var y = sy() + el.getBoundingClientRect().top - navH() - 8;
     window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
   }
 
@@ -7068,7 +7253,7 @@ function renderPaidDetail(c, key) {
     state.view = "result";
     state.paidKey = null;
     applyTab("compat");
-    /* 다시 입력하기 바 → 탭 → 점수 순서가 한 화면에 들어오게 앱 상단으로 */
+    /* 다시 입력하기 바 → 점수 순서가 한 화면에 들어오게 앱 상단으로 */
     scrollAppTop();
     return true;
   }
@@ -7413,6 +7598,73 @@ function renderPaidDetail(c, key) {
     }
   }
 
+  /* ----- 상단 고정 내비게이션 ----- */
+  function navTarget() {
+    if (state.screen === "zodiac-home" || state.screen === "zodiac-detail") return "zodiac";
+    if (state.screen === "app" || state.screen === "paid-detail") return TAB_NAME[state.tab] ? state.tab : "saju";
+    return "home";
+  }
+  function syncNav() {
+    var cur = navTarget();
+    var links = document.querySelectorAll(".tnav-link[data-nav]");
+    for (var i = 0; i < links.length; i++) {
+      var on = links[i].getAttribute("data-nav") === cur;
+      links[i].classList.toggle("active", on);
+      if (on) links[i].setAttribute("aria-current", "page");
+      else links[i].removeAttribute("aria-current");
+    }
+  }
+  function closeNavMenu() {
+    var d = $("tnav-drawer"), b = $("tnav-burger");
+    if (d) d.hidden = true;
+    if (b) b.setAttribute("aria-expanded", "false");
+  }
+  /* 내비의 '홈' — 첫 화면으로 */
+  function navHome() {
+    closeNavMenu();
+    if (state.screen === "home") {
+      if (sy() > 0) window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    state.view = "input";
+    state.paidKey = null;
+    renderMyToday();
+    showScreen("home");
+    pushRoute();
+    syncNav();
+  }
+  /* 첫 화면 버튼과 같은 길로 들어간다: 띠별 · 오늘의 운세(저장 사주 있으면 바로 결과) · 사주팔자 · 사랑궁합 */
+  function navGo(key) {
+    closeNavMenu();
+    if (key === "home") { navHome(); return; }
+    if (key === "zodiac") { openZodiacHome(); pushRoute(); syncNav(); return; }
+    if (key === "today") { openMyToday(); syncNav(); return; }
+    if (key === "saju" || key === "compat") { openApp(key); pushRoute(); syncNav(); return; }
+  }
+
+  /* ----- 로그인 화면 (소셜 로그인 디자인 시안 · 실제 인증은 추후 Supabase Auth 연결 자리) ----- */
+  function openLogin() {
+    closeNavMenu();
+    var scr = $("login-screen"), notice = $("login-notice");
+    if (!scr) return;
+    if (notice) notice.hidden = true;
+    scr.hidden = false;
+    if (scr.scrollTo) scr.scrollTo({ top: 0, behavior: "auto" });
+  }
+  function closeLogin() {
+    var scr = $("login-screen");
+    if (scr) scr.hidden = true;
+  }
+  /* 소셜 버튼: 지금은 연결 전이므로 정직한 안내만 띄운다(가짜 로그인 없음) */
+  function startSocial(provider) {
+    var notice = $("login-notice");
+    if (!notice) return;
+    notice.hidden = false;
+    if (notice.scrollIntoView) {
+      try { notice.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { }
+    }
+  }
+
   /* ----- 이벤트 ----- */
   $("form").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -7507,26 +7759,6 @@ function renderPaidDetail(c, key) {
       pushRoute();
     });
   }
-  var tabs = document.querySelectorAll(".tab");
-  for (var j = 0; j < tabs.length; j++) {
-    tabs[j].addEventListener("click", function () {
-      var t = this.getAttribute("data-tab");
-      if (state.view === "input") return;
-      /* 사랑궁합 결과가 아직 없으면 통합 입력 화면으로 (탭은 그대로 보임) */
-      if (t === "compat" && !state.compat) {
-        state.view = "cinput";
-        state.paidKey = null;
-        applyTab("compat");
-        replaceRoute();
-        scrollAppTop();
-        return;
-      }
-      state.view = "result";
-      applyTab(t);
-      replaceRoute();
-      scrollAppTop();
-    });
-  }
   $("back").addEventListener("click", function () {
     state.view = "input";
     state.paidKey = null;
@@ -7535,6 +7767,59 @@ function renderPaidDetail(c, key) {
     showScreen("home");
     pushRoute();
   });
+
+  var navLinks = document.querySelectorAll(".tnav-link[data-nav]");
+  for (var nl = 0; nl < navLinks.length; nl++) {
+    navLinks[nl].addEventListener("click", function () { navGo(this.getAttribute("data-nav")); });
+  }
+  var brandBtn = document.querySelector(".tnav-brand");
+  if (brandBtn && brandBtn.addEventListener) brandBtn.addEventListener("click", function () { navGo("home"); });
+  if ($("tnav-burger") && $("tnav-burger").addEventListener) {
+    $("tnav-burger").addEventListener("click", function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      var d = $("tnav-drawer");
+      if (!d) return;
+      d.hidden = !d.hidden;
+      this.setAttribute("aria-expanded", d.hidden ? "false" : "true");
+      this.setAttribute("aria-label", d.hidden ? "메뉴 열기" : "메뉴 닫기");
+    });
+  }
+  var loginBtns = document.querySelectorAll("[data-login]");
+  for (var lb = 0; lb < loginBtns.length; lb++) {
+    loginBtns[lb].addEventListener("click", function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      openLogin();
+    });
+  }
+  var socialBtns = document.querySelectorAll(".sbtn[data-social]");
+  for (var sb = 0; sb < socialBtns.length; sb++) {
+    socialBtns[sb].addEventListener("click", function () { startSocial(this.getAttribute("data-social")); });
+  }
+  if ($("login-back") && $("login-back").addEventListener) $("login-back").addEventListener("click", closeLogin);
+  if ($("login-save") && $("login-save").addEventListener) {
+    $("login-save").addEventListener("click", function () {
+      closeLogin();
+      openMyToday();
+      syncNav();
+    });
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", function (e) {
+      var d = $("tnav-drawer");
+      if (!d || d.hidden) return;
+      var nav = $("tnav");
+      if (nav && e && e.target && e.target.closest && e.target.closest("#tnav")) return;
+      closeNavMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!e) return;
+      if (e.key === "Escape") {
+        var scr = $("login-screen");
+        if (scr && !scr.hidden) { closeLogin(); return; }
+        closeNavMenu();
+      }
+    });
+  }
 
   $("copy-summary").addEventListener("click", function () { doCopy(summaryText(), "copybox-saju", "share-msg"); });
   $("copy-link").addEventListener("click", function () { doCopy(shareUrl("saju"), "copybox-saju", "share-msg"); });
@@ -7694,6 +7979,7 @@ function renderPaidDetail(c, key) {
   renderSaved();
   renderMyToday();
   readQuery();
+  syncNav();
   rstack[0] = currentRoute();
   if (HAS_HIST) { try { history.replaceState({ i: 0, r: rstack[0] }, ""); } catch (e) { } }
 })();
