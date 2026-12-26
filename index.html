@@ -649,7 +649,7 @@
     background: linear-gradient(180deg, #ecd6a6 0%, #cda969 62%, #b78f4e 100%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
   }
-  /* 오픈 기념 무료: 정가(취소선) 옆에 붙이는 낙관빛 배지 */
+  /* 1월까지 무료: 정가(취소선) 옆에 붙이는 낙관빛 배지 */
   .free-badge {
     display: inline-block; white-space: nowrap;
     font-family: Pretendard, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
@@ -1060,7 +1060,7 @@
       <span class="bt">사랑궁합</span>
       <span class="bd"><span class="l">두 사람의 생년월일을 나란히 놓으시오.</span> <span class="l">기운의 어울림과 오래 갈 결을 짚어 드리리다.</span></span>
     </button>
-    <div class="fine" id="home-fine">띠별 운세는 누구나 무료입니다. 내 오늘의 운세는 이 기기에 저장한 사주로 1월까지 무료로 봅니다.<br />사주는 서버가 아니라 이 기기(브라우저)에만 보관됩니다.</div>
+    <div class="fine" id="home-fine">띠별 운세는 누구나 무료입니다. 내 오늘의 운세는 이 기기에 저장한 사주로 <span style="white-space:nowrap">1월까지 무료로 봅니다.</span><br />사주는 서버가 아니라 이 기기(브라우저)에만 보관됩니다.</div>
   </section>
 
   <!-- ===== 띠별 오늘의 운세: 12띠 선택 ===== -->
@@ -1226,7 +1226,7 @@
         </div>
         <div class="paid-h">
           <div class="sec-title">깊은 풀이 · 정밀 리포트<span>항목을 고르면 전용 페이지로</span></div>
-          <p class="paid-h-note">무료 풀이에서 다루지 않은 내용을 주제별 전문 리포트로 나눴습니다. 보고 싶은 항목을 누르면 전용 페이지에서 사주 근거 → 지금 할 일 → 시기별 타이밍 순서로 자세히 풀어 드립니다. 오픈 기념 기간에는 별도 결제 없이 모두 무료로 여실 수 있으리다.</p>
+          <p class="paid-h-note">무료 풀이에서 다루지 않은 내용을 주제별 전문 리포트로 나눴습니다. 보고 싶은 항목을 누르면 전용 페이지에서 사주 근거 → 지금 할 일 → 시기별 타이밍 순서로 자세히 풀어 드립니다. 1월까지는 별도 결제 없이 모두 무료로 여실 수 있으리다.</p>
         </div>
         <div id="paid-sections" class="paid-menu"></div>
         <div class="share">
@@ -4397,7 +4397,7 @@ function renderPaid(c) {
       + '<span class="pmenu-body">'
       + '<span class="pmenu-row"><span class="pmenu-t">' + t.title + '</span>'
       + (st[t.key] ? '<em class="pmenu-state">열람함</em>' : '')
-      + '<span class="pmenu-price"><span class="free-badge">오픈 기념 무료</span><s class="price-was">' + t.price + '</s></span>'
+      + '<span class="pmenu-price"><span class="free-badge">1월까지 무료</span><s class="price-was">' + t.price + '</s></span>'
       + '<span class="pmenu-go" aria-hidden="true">→</span></span>'
       + '<span class="pmenu-sub">' + t.sub + '</span>'
       + '</span></button>';
@@ -4414,7 +4414,7 @@ function paidDetailHtml(c, key) {
   var h = '<section class="paid rep">';
   h += '<div class="rep-head">'
     + '<div class="rep-kicker">천복동자 전문 리포트 · ' + t.no + '</div>'
-    + '<div class="rep-title">' + t.title + '<span class="rep-price"><span class="free-badge">오픈 기념 무료</span><s class="price-was">' + t.price + '</s></span></div>'
+    + '<div class="rep-title">' + t.title + '<span class="rep-price"><span class="free-badge">1월까지 무료</span><s class="price-was">' + t.price + '</s></span></div>'
     + '<p class="rep-lede">' + t.sub + '</p>'
     + '<div class="rep-facts"><span class="rep-facts-t">이 리포트의 기준</span>' + paidFactLine(c) + '</div>'
     + '</div>';
@@ -4436,7 +4436,7 @@ function paidDetailHtml(c, key) {
 
   if (open) {
     h += '<div class="paid-body rep-body">' + paidBlocksHtml(d.blocks) + '</div>'
-      + '<div class="paid-foot"><span class="note">오픈 기념 무료 열람 기간 · 이 브라우저에 열람 상태가 저장됩니다</span></div>';
+      + '<div class="paid-foot"><span class="note">1월까지 무료 열람 기간 · 이 브라우저에 열람 상태가 저장됩니다</span></div>';
   } else {
     h += '<p class="paid-teaser">미리보기 — ' + d.teaser + '</p>'
       + '<div class="paid-lock">'
@@ -4444,9 +4444,9 @@ function paidDetailHtml(c, key) {
       + '<div class="lock-veil">'
       + '<div class="lock-ico" aria-hidden="true"></div>'
       + '<p class="lock-txt">전체 리포트가 잠겨 있습니다</p>'
-      + '<button type="button" class="pay-btn" data-pay="' + key + '">오픈 기념 무료로 전체 보기</button>'
+      + '<button type="button" class="pay-btn" data-pay="' + key + '">1월까지 무료로 전체 보기</button>'
       + '</div></div>'
-      + '<div class="paid-foot"><span class="note">오픈 기념 무료 열람 기간 · 별도 결제 없이 바로 확인</span></div>';
+      + '<div class="paid-foot"><span class="note">1월까지 무료 열람 기간 · 별도 결제 없이 바로 확인</span></div>';
   }
   h += paidQuestionsHtml(c, key, open);
   return h + '</section>';
@@ -5670,7 +5670,7 @@ function paidQuestionsHtml(c, key, open) {
     + '<div class="qa-head">'
     + '<div class="qa-title">천복동자에게 더 물어보기 · 추가 질문<span>ADDITIONAL QUESTION</span></div>'
     + '<p class="qa-note">' + qaProfileLine(c) + '</p>'
-    + '<p class="qa-note">리포트에 다 담지 못한 것 중 하나를 골라 물으시오. 질문마다 정가 ' + PAID_Q_PRICE + ' · 오픈 기념 무료 열람 기간이며, 지혜는 이 사주의 일간·오행·십신·대운·세운을 근거로 적어 드리리다.</p>'
+    + '<p class="qa-note">리포트에 다 담지 못한 것 중 하나를 골라 물으시오. 질문마다 정가 ' + PAID_Q_PRICE + ' · 1월까지 무료 열람 기간이며, 지혜는 이 사주의 일간·오행·십신·대운·세운을 근거로 적어 드리리다.</p>'
     + '</div><div class="qa-list">';
   list.forEach(function (q, i) {
     var id = q.id;
@@ -5681,7 +5681,7 @@ function paidQuestionsHtml(c, key, open) {
       + '<span class="qa-no">Q' + (i + 1) + '</span>'
       + '<span class="qa-t">' + q.q + '</span>'
       + '<span class="qa-meta">'
-      + (got ? '<em class="qa-done">열람</em>' : '<span class="qa-price"><span class="free-badge sm">오픈 기념 무료</span><s class="price-was sm">' + PAID_Q_PRICE + '</s></span>')
+      + (got ? '<em class="qa-done">열람</em>' : '<span class="qa-price"><span class="free-badge sm">1월까지 무료</span><s class="price-was sm">' + PAID_Q_PRICE + '</s></span>')
       + '<span class="qa-caret" aria-hidden="true">' + (isOpen ? '▴' : '▾') + '</span>'
       + '</span></button>';
     if (isOpen) {
@@ -5693,11 +5693,11 @@ function paidQuestionsHtml(c, key, open) {
           + '<div class="qa-row"><span class="qa-k">지혜</span><p class="qa-v">' + a.a + '</p></div>'
           + '<div class="qa-row"><span class="qa-k">시기</span><p class="qa-v">' + a.t + '</p></div>'
           + '</div>'
-          + '<div class="qa-foot"><span class="note">오픈 기념 무료 열람 기간 · 이 브라우저에 열람 상태가 저장됩니다</span></div>';
+          + '<div class="qa-foot"><span class="note">1월까지 무료 열람 기간 · 이 브라우저에 열람 상태가 저장됩니다</span></div>';
       } else {
         h += '<div class="qa-lock">'
-          + '<p class="qa-lock-t">정가 ' + PAID_Q_PRICE + ' · 오픈 기념 무료 열람 기간입니다. 지금 바로 이 질문의 지혜를 확인해 보시구려.</p>'
-          + '<button type="button" class="pay-btn" data-qpay="' + id + '">오픈 기념 무료로 지혜 보기</button>'
+          + '<p class="qa-lock-t">정가 ' + PAID_Q_PRICE + ' · 1월까지 무료 열람 기간입니다. 지금 바로 이 질문의 지혜를 확인해 보시구려.</p>'
+          + '<button type="button" class="pay-btn" data-qpay="' + id + '">1월까지 무료로 지혜 보기</button>'
           + '</div>';
       }
       h += '</div>';
