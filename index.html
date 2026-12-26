@@ -6,8 +6,8 @@
 <title>천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합</title>
 <meta name="description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료). 매일 밤 12시에 새로 바뀌고, 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이, 재물·연애·건강 등 주제별 리포트와 사랑궁합까지. 절기·60갑자·대운·세운을 직접 계산하는 만세력 엔진." />
 <link rel="canonical" href="https://ujoomia79-beep.github.io/cheonbok-saju/" />
-<link rel="icon" href="favicon.ico?v=53" sizes="any" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=53" />
+<link rel="icon" href="favicon.ico?v=54" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=54" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합" />
 <meta property="og:description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료), 매일 자정 갱신. 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이와 재물·연애·건강 등 주제별 리포트, 2026년 신년운세까지." />
@@ -137,8 +137,9 @@
   }
   .tnav-links { display: flex; align-items: stretch; height: 100%; gap: 2px; margin-left: 10px; }
   .tnav-login {
+    flex: 0 0 auto;
     align-self: center; display: inline-flex; align-items: center; justify-content: center;
-    height: 32px; margin-right: 8px; padding: 0 13px;
+    height: 32px; margin: 0; padding: 0 13px;
     border: 1px solid rgba(201,166,107,0.45); border-radius: 3px;
     background: rgba(201,166,107,0.08); color: var(--gold-bright);
     font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap; cursor: pointer;
@@ -181,15 +182,10 @@
   }
   .tnav-drawer .tnav-link::after { left: 20px; right: auto; width: 22px; bottom: 8px; }
   .tnav-drawer .tnav-link.active { background: rgba(201,166,107,0.06); }
-  .tnav-drawer .tnav-login {
-    align-self: stretch; justify-content: flex-start; height: 46px; margin: 0; padding: 0 20px;
-    border: 0; border-bottom: 1px solid rgba(201,166,107,0.20); border-radius: 0;
-    background: rgba(201,166,107,0.07);
-    font-family: Hahmlet, serif; font-size: 14.5px; font-weight: 700; letter-spacing: 0.1em;
-  }
-  .tnav-drawer .tnav-login:hover { background: rgba(201,166,107,0.14); }
   @media (max-width: 767px) {
-    .tnav-in { height: 50px; }
+    .tnav-in { height: 50px; gap: 8px; }
+    .tnav-login { height: 30px; padding: 0 10px; font-size: 12px; letter-spacing: 0.05em; }
+    .tnav-brand { gap: 7px; font-size: 16px; letter-spacing: 0.1em; }
     .tnav-links { display: none; }
     .tnav-burger { display: inline-flex; }
   }
@@ -597,6 +593,72 @@
   .wk-rel .k.chung { color: #eda48e; border-color: rgba(224,123,100,0.5); }
   .wk-rel .v { font-family: Hahmlet, serif; font-size: 13px; letter-spacing: 0.02em; color: var(--ink); }
   .wk-relnone { text-align: center; font-size: 12.5px; color: var(--ink-soft); padding: 3px 0 6px; }
+
+  /* ---------- 내 신살 풀이 (원국표 아래) ---------- */
+  .sal-sec {
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(226,194,134,0.07), transparent 62%),
+      linear-gradient(165deg, #2f261b 0%, #292017 55%, #241c14 100%);
+    border: 1px solid rgba(201,166,107,0.34);
+    border-radius: 8px;
+    padding: 13px 11px 12px;
+    display: flex; flex-direction: column; gap: 9px;
+    box-shadow: 0 10px 24px -18px rgba(0,0,0,0.85), inset 0 1px 0 rgba(226,194,134,0.10);
+  }
+  .sal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 3px; }
+  .sal-head b {
+    font-family: Hahmlet, serif; font-size: 15px; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--gold-bright); display: inline-flex; align-items: center; gap: 7px;
+  }
+  .sal-head b::before { content: ""; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); opacity: .9; flex: 0 0 auto; }
+  .sal-head span { font-size: 10.5px; color: var(--ink-soft); letter-spacing: 0.02em; }
+  .sal-lead { margin: 0; padding: 0 3px; font-size: 11.5px; line-height: 1.65; color: var(--ink-soft); word-break: keep-all; }
+  .sal-list { display: flex; flex-direction: column; gap: 8px; }
+  .sal-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+    border: 1px solid rgba(201,166,107,0.20);
+    border-left: 2px solid rgba(201,166,107,0.55);
+    border-radius: 6px;
+    padding: 10px 11px 11px;
+    display: flex; flex-direction: column; gap: 5px;
+    min-width: 0;
+  }
+  .sal-card.good { border-left-color: var(--gold-bright); }
+  .sal-card.mid { border-left-color: #b9a27a; }
+  .sal-card.warn { border-left-color: #d98a73; }
+  .sal-top { display: flex; align-items: center; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; }
+  .sal-name { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .sal-name b { font-family: Hahmlet, serif; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); }
+  .sal-card.good .sal-name b { color: var(--gold-bright); }
+  .sal-hz { font-family: Hahmlet, serif; font-size: 11.5px; color: var(--ink-soft); letter-spacing: 0.06em; }
+  .sal-kind {
+    flex: 0 0 auto; font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em;
+    border-radius: 999px; padding: 2px 8px; border: 1px solid transparent; white-space: nowrap;
+  }
+  .sal-kind.good { color: #f0d79f; background: rgba(226,194,134,0.12); border-color: rgba(226,194,134,0.40); }
+  .sal-kind.mid { color: #ddd0b8; background: rgba(193,180,157,0.10); border-color: rgba(193,180,157,0.32); }
+  .sal-kind.warn { color: #f1b6a3; background: rgba(224,123,100,0.12); border-color: rgba(224,123,100,0.42); }
+  .sal-meta { display: flex; align-items: center; gap: 4px 5px; flex-wrap: wrap; }
+  .sal-pos-chip {
+    font-size: 11px; line-height: 1.5; color: var(--ink); font-weight: 600; letter-spacing: 0.02em;
+    background: rgba(201,166,107,0.10); border: 1px solid rgba(201,166,107,0.34); border-radius: 3px;
+    padding: 1px 6px; white-space: nowrap;
+  }
+  .sal-origin { font-size: 10.5px; color: var(--ink-soft); letter-spacing: 0.01em; line-height: 1.5; }
+  .sal-key {
+    margin: 1px 0 0; font-size: 13px; font-weight: 600; line-height: 1.55; color: var(--ink); letter-spacing: 0.01em;
+    padding-left: 9px; border-left: 2px solid rgba(201,166,107,0.35); word-break: keep-all;
+  }
+  .sal-desc { margin: 0; font-size: 12.5px; line-height: 1.78; color: var(--ink-soft); word-break: keep-all; }
+  .sal-none { font-size: 12.5px; color: var(--ink-soft); padding: 4px 3px 2px; line-height: 1.7; }
+  @media (min-width: 560px) {
+    .sal-sec { padding: 16px 16px 14px; }
+    .sal-head b { font-size: 16px; }
+    .sal-lead { font-size: 12px; }
+    .sal-name b { font-size: 17px; }
+    .sal-key { font-size: 13.5px; }
+    .sal-desc { font-size: 13px; }
+  }
   @media (min-width: 560px) {
     .wk { padding: 16px 16px 14px; }
     .wk-tile { width: 66px; font-size: 35px; border-radius: 11px; }
@@ -1282,6 +1344,12 @@
     .wk-sal.good { padding: 0 3px; }
     .wk-stage { font-size: 15px; }
     .wk-rel .v { font-size: 12.5px; }
+    .sal-sec { padding: 11px 8px 10px; }
+    .sal-head b { font-size: 14px; }
+    .sal-card { padding: 9px 9px 10px; }
+    .sal-name b { font-size: 15px; }
+    .sal-key { font-size: 12.5px; }
+    .sal-desc { font-size: 12px; }
     .pillar .hz { font-size: 23px; }
     .pillar.unknown .hz { font-size: 17px; }
     .card p { font-size: 13.5px; }
@@ -1348,12 +1416,12 @@
 <body>
 <nav class="tnav" id="tnav" aria-label="주 메뉴">
   <div class="tnav-in">
+    <button type="button" class="tnav-login" data-login>로그인</button>
     <button type="button" class="tnav-brand" data-nav-brand="home" aria-label="천복동자 첫 화면">
       <img src="dongja.png" alt="" />
       <span>천복동자</span>
     </button>
     <div class="tnav-links">
-      <button type="button" class="tnav-login" data-login>로그인</button>
       <button type="button" class="tnav-link" data-nav="home">홈</button>
       <button type="button" class="tnav-link" data-nav="zodiac">띠별</button>
       <button type="button" class="tnav-link" data-nav="today">오늘의 운세</button>
@@ -1363,7 +1431,6 @@
     <button type="button" class="tnav-burger" id="tnav-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="tnav-drawer">☰</button>
   </div>
   <div class="tnav-drawer" id="tnav-drawer" hidden>
-    <button type="button" class="tnav-login" data-login>로그인</button>
     <button type="button" class="tnav-link" data-nav="home">홈</button>
     <button type="button" class="tnav-link" data-nav="zodiac">띠별</button>
     <button type="button" class="tnav-link" data-nav="today">오늘의 운세</button>
@@ -1405,8 +1472,8 @@
       </button>
     </div>
     <div class="login-notice" id="login-notice" role="status" aria-live="polite" hidden>
-      <p>소셜 로그인 연동은 준비 중입니다. 지금은 이 기기(브라우저)에 사주를 저장해 1월까지 무료로 바로 보실 수 있습니다.</p>
-      <button type="button" class="login-save" id="login-save">내 사주 저장하러 가기</button>
+      <p>소셜 로그인 연동은 준비 중입니다. 로그인 전에는 사이트에 다시 들어오면 입력한 정보가 초기화됩니다. 지금은 입력 후 바로 1월까지 무료로 보실 수 있습니다.</p>
+      <button type="button" class="login-save" id="login-save">오늘의 운세 보러 가기</button>
     </div>
     <p class="login-note">※ 현재 디자인 시안이며 소셜 로그인 연결은 준비 중입니다.</p>
   </div>
@@ -1430,7 +1497,7 @@
       <span class="stamp" aria-hidden="true">氣</span>
       <span class="bt">내 오늘의 운세<span class="badge member">1월까지 무료</span></span>
       <span class="myline" id="mt-line" hidden></span>
-      <span class="bd"><span class="l">사주를 한 번 저장해 두시면 오늘의 기운과</span> <span class="l">좋은 시간·방향을 매일 짚어 드리리다.</span></span>
+      <span class="bd"><span class="l">생년월일을 한 번 넣으시면 오늘의 기운과</span> <span class="l">좋은 시간·방향을 바로 짚어 드리리다.</span></span>
     </button>
     <button class="big saju" data-go="saju">
       <span class="stamp" aria-hidden="true">命</span>
@@ -1442,7 +1509,7 @@
       <span class="bt">사랑궁합</span>
       <span class="bd"><span class="l">두 사람의 생년월일을 나란히 놓으시오.</span> <span class="l">기운의 어울림과 오래 갈 결을 짚어 드리리다.</span></span>
     </button>
-    <div class="fine" id="home-fine">띠별 운세는 누구나 무료입니다. 내 오늘의 운세는 이 기기에 저장한 사주로 <span style="white-space:nowrap">1월까지 무료로 봅니다.</span><br />사주는 서버가 아니라 이 기기(브라우저)에만 보관됩니다.</div>
+    <div class="fine" id="home-fine">띠별 운세는 누구나 무료입니다. 내 오늘의 운세는 생년월일을 넣고 <span style="white-space:nowrap">1월까지 무료로 봅니다.</span><br />로그인 전에는 사이트에 다시 들어올 때마다 입력 정보가 초기화됩니다.</div>
   </section>
 
   <!-- ===== 띠별 오늘의 운세: 12띠 선택 ===== -->
@@ -1486,7 +1553,7 @@
           <input id="b-name" type="text" maxlength="12" placeholder="예: 내 사주, 홍길동 (비우면 생년월일로)" autocomplete="off" />
           <button type="button" class="savebtn" id="b-save">저장</button>
         </div>
-        <p class="cal-help">저장해 두면 다음에 생년월일 없이 바로 불러옵니다.</p>
+        <p class="cal-help">이 화면을 보는 동안 저장해 두면 생년월일 없이 바로 불러옵니다.</p>
       </div>
       <div class="saved" id="saved-b" hidden></div>
       <div class="fh"><b>① 내 사주</b><span>내 생년월일 · 태어난 시간 · 성별</span></div>
@@ -1586,6 +1653,11 @@
       <div id="saju-result" class="stack" hidden>
         <p class="birth-note" id="birth-note"></p>
         <div class="wk" id="pillars"></div>
+        <section class="sal-sec" id="sinsal-box" aria-labelledby="sinsal-title">
+          <div class="sal-head"><b id="sinsal-title">내 신살 풀이</b><span>원국표에 드러난 신살 · 귀인</span></div>
+          <p class="sal-lead">원국표에 실제로 드러난 신살만 모았습니다. 같은 신살이 여러 기둥에 있으면 한 줄로 묶고 위치를 함께 표시하니, 타고난 결을 한눈에 살펴보세요.</p>
+          <div class="sal-list" id="sinsal-list"></div>
+        </section>
         <div class="elements" id="elements"></div>
         <div class="yun-box" id="daeun-box"></div>
         <div class="yun-box" id="seun-box"></div>
@@ -2409,6 +2481,140 @@ function wonkukHtml(c, opt) {
   }
   if (det.length) h.push('<div class="wk-detail">' + det.join("") + '</div>');
   return h.join("");
+}
+
+/* ---------- 내 신살 풀이: 원국표에 드러난 신살을 하나씩 쉽게 ---------- */
+/* 종류: good=길신, mid=중성·특성, warn=주의살 */
+var SINSAL_KIND = { good: "길신", mid: "중성·특성", warn: "주의살" };
+/* 원국표 계산기(sinsalOfPillar · SINSAL12_NAMES · 공망)가 내놓는 이름을 100% 덮는다 */
+var SINSAL_INFO = {
+  "천을귀인": { hz: "天乙貴人", kind: "good",
+    key: "막힐 때마다 나서 주는 귀인이 따르는 자리",
+    desc: "사람 복이 두터워 어려운 순간에 도와주는 손이 나타납니다. 일에서는 윗사람·선배·고객의 신뢰를 얻기 쉽고, 연애에서도 상대를 안심시키는 태도로 두터운 인연을 만납니다. 다만 귀인을 기다리기만 하지 말고 먼저 손을 내밀 때 그 복이 오래 이어집니다." },
+  "복성귀인": { hz: "福星貴人", kind: "good",
+    key: "먹고사는 복과 여유가 따라붙는 자리",
+    desc: "생활의 복이 넉넉해 굶을 일 없고 위기에서도 길이 열리는 편입니다. 일에서는 꾸준한 성과로 안정적인 자리를 만들고, 연애에서는 다정하고 편안한 상대로 기억됩니다. 다만 복에 기대어 준비를 미루면 기회를 흘릴 수 있으니 저축과 계획을 함께 챙기세요." },
+  "천복귀인": { hz: "天福貴人", kind: "good",
+    key: "하늘이 내려 준 복이 사람과 일에 모이는 자리",
+    desc: "노력보다 좋은 소식이 먼저 찾아오는 복을 타고났습니다. 일에서는 뜻밖의 제의나 귀한 연결을 통해 기회를 잡고, 연애에서는 상대에게 기대고 싶은 안정감을 줍니다. 다만 좋은 운을 당연하게 여기지 말고 감사와 성실함으로 지켜 가세요." },
+  "천덕귀인": { hz: "天德貴人", kind: "good",
+    key: "흉함을 덜어 주는 하늘의 덕이 함께하는 자리",
+    desc: "성품이 선하고 너그러워 주변의 어려움을 덜어 주는 힘이 있습니다. 일에서는 신뢰와 명예를 얻고, 연애에서는 상처를 감싸 주는 따뜻함으로 깊은 정을 나눕니다. 다만 남을 챙기다 제 몫을 놓치지 않도록 자기 돌봄을 챙기세요." },
+  "월덕귀인": { hz: "月德貴人", kind: "good",
+    key: "달빛처럼 은근히 덮어 주는 덕이 따르는 자리",
+    desc: "말과 행동에 덕이 있어 위기를 지혜롭게 넘기는 힘이 있습니다. 일에서는 주변의 도움과 좋은 평판이 따르고, 연애에서는 오래 익어 가는 편안한 인연을 만듭니다. 다만 소극적으로 물러앉지 말고 맡은 자리를 분명히 밝히세요." },
+  "비인살": { hz: "飛刃煞", kind: "warn",
+    key: "날카로운 감각과 추진력, 다만 속도 조절이 관건",
+    desc: "결단이 빠르고 밀어붙이는 힘이 세지만 감정이 앞서면 자칫 과격해 보일 수 있습니다. 일에서는 추진력이 강점이니 결정을 내리기 전 한 번 더 점검하는 습관이 힘을 보태 줍니다. 연애에서는 직설적인 말이 상처가 되지 않도록 한 박자 쉬어 말하고, 급한 이동·무리한 일정은 삼가세요." },
+  "양인살": { hz: "羊刃煞", kind: "warn",
+    key: "칼처럼 강한 추진력, 잘 쓰면 지휘력이 됩니다",
+    desc: "고집과 승부욕이 강해 쉽게 굽히지 않고 자존심이 단단합니다. 일에서는 전문성과 리더십으로 인정받기 좋은 자리이며, 연애에서는 주도권을 다투기 쉬우니 양보를 배우면 관계가 깊어집니다. 다만 꺾이는 순간 상처를 크게 받으니 평소에 마음의 여지를 남겨 두세요." },
+  "현침살": { hz: "懸針煞", kind: "mid",
+    key: "바늘처럼 예리한 관찰력과 표현력",
+    desc: "말과 글이 날카롭고 핵심을 찌르는 재주가 있습니다. 일에서는 기획·교육·글쓰기처럼 정확함이 필요한 분야에서 빛나고, 연애에서는 섬세한 눈치로 상대의 마음을 잘 알아챕니다. 다만 한마디가 바늘처럼 꽂히지 않도록 부드러운 표현을 함께 익히세요." },
+  "도화살": { hz: "桃花煞", kind: "mid",
+    key: "사람을 끄는 매력과 감각이 빛나는 자리",
+    desc: "타고난 매력과 분위기로 시선을 끄는 힘이 있습니다. 일에서는 홍보·영업·예술처럼 사람의 마음을 움직이는 분야에서 재능을 발휘하고, 연애에서는 인기가 많아 선택의 폭이 넓습니다. 다만 이성 관계가 복잡해지지 않도록 선을 분명히 그어 두세요." },
+  "역마살": { hz: "驛馬煞", kind: "mid",
+    key: "멈춰 있지 않고 떠도는 기운, 이동에서 기회를 찾는 자리",
+    desc: "한곳에 머물기보다 움직일 때 운이 트이는 사람입니다. 일에서는 출장·이사·해외·유통처럼 활동 범위가 넓은 분야와 잘 맞고, 연애에서는 멀리서도 이어지는 인연이나 새로운 곳에서의 만남이 잦습니다. 다만 바쁘게 움직이느라 몸과 마음의 쉼을 잊지 않도록 주의하세요." },
+  "화개살": { hz: "華蓋煞", kind: "mid",
+    key: "혼자만의 깊이와 예술·영성의 감각이 피는 자리",
+    desc: "혼자 생각을 정리하는 시간을 좋아하고 남들이 잘 보지 않는 깊이를 느낍니다. 일에서는 연구·예술·상담·종교처럼 내면의 힘을 쓰는 분야에서 능력을 발휘하고, 연애에서는 마음을 여는 데 시간이 걸리지만 한번 정하면 깊이 있습니다. 다만 혼자를 너무 오래 즐기면 고립감이 커지니 가끔은 밖으로 나와 사람을 만나세요." },
+  "백호대살": { hz: "白虎大煞", kind: "warn",
+    key: "강한 기운과 폭발력, 쓰임을 알면 큰 힘이 됩니다",
+    desc: "기세가 강하고 돌발적인 기운이 커 평소와 다른 과감한 결단이 나올 때가 있습니다. 일에서는 위기 대응·전문 기술처럼 힘과 담대함이 필요한 분야에서 능력을 발휘하고, 연애에서는 감정 기복을 살피며 차분히 대화하는 것이 좋습니다. 다만 무리한 운전·격한 운동·급한 투자 결정은 삼가세요." },
+  "괴강살": { hz: "魁罡煞", kind: "mid",
+    key: "강단과 카리스마, 원칙을 지키는 지도자의 기상",
+    desc: "옳고 그름이 분명하고 한번 정한 원칙을 끝까지 지키는 힘이 있습니다. 일에서는 책임 있는 자리나 전문직에서 두각을 나타내고, 연애에서는 속이 깊고 의리가 있어 믿음직한 상대가 됩니다. 다만 단호함이 고집으로 보이지 않도록 남의 말을 듣는 여유를 챙기세요." },
+  "귀문관살": { hz: "鬼門關煞", kind: "warn",
+    key: "남다른 직감과 집중력, 생각의 문을 잘 여닫는 것이 관건",
+    desc: "눈치와 직감이 예민해 남이 놓친 것을 먼저 감지합니다. 일에서는 기획·분석·예술처럼 섬세한 감각이 필요한 일에 재능을 보이고, 연애에서는 혼자 생각이 깊어져 상대를 오해하기 쉬우니 말로 확인하는 습관이 필요합니다. 다만 불안한 상상에 오래 잠기지 말고 몸을 움직여 생각의 문을 닫아 주세요." },
+  "원진살": { hz: "怨嗔煞", kind: "warn",
+    key: "가까울수록 서운함이 쌓이기 쉬운 자리",
+    desc: "가까운 사이일수록 기대가 커져 작은 일에 서운해하기 쉽습니다. 일에서는 동료와 역할을 분명히 나누면 오해가 줄고, 연애에서는 속마음을 미루어 짐작하기보다 직접 확인하고 표현하는 것이 관계를 지킵니다. 다만 감정이 올라올 때는 바로 대답하지 말고 한 템포 쉬어 가세요." },
+  "공망": { hz: "空亡", kind: "mid",
+    key: "비어 있어 오히려 유연한 자리, 집착을 내려놓을 때 채워집니다",
+    desc: "그 기둥에 기대던 기운이 비어 있어 결과보다 과정에서 배움을 얻는 자리입니다. 일에서는 한 가지에 집착하기보다 여러 가능성을 열어 둘 때 길이 보이고, 연애에서는 상대에게 모든 것을 맞추기보다 자기 중심을 지켜야 오래 갑니다. 다만 비었다고 해서 나쁜 것만은 아니니 여백을 채우는 새로운 습관을 들이세요." },
+  "겁살": { hz: "劫煞", kind: "warn",
+    key: "갑작스러운 변화와 시험을 통해 단단해지는 자리",
+    desc: "예상치 못한 일로 흐름이 한 번 끊기는 순간이 있지만, 그때마다 다시 일어서는 힘이 붙습니다. 일에서는 위기 관리와 계획의 여유를 챙기면 오히려 기회가 되고, 연애에서는 감정의 파도가 올 때 서로의 속도를 맞추는 것이 좋습니다. 다만 큰돈이 오가는 일과 보증·계약은 서두르지 말고 확인하세요." },
+  "재살": { hz: "災煞", kind: "warn",
+    key: "작은 위험을 미리 살피는 감각이 필요한 자리",
+    desc: "주변의 눈치가 빠르고 위험을 감지하는 능력이 좋은 대신, 마음이 쉽게 놀라거나 걱정이 앞서기 쉽습니다. 일에서는 안전 점검과 꼼꼼한 확인으로 신뢰를 얻고, 연애에서는 불안을 숨기지 말고 솔직하게 나누면 관계가 단단해집니다. 다만 지나친 염려로 기회를 놓치지 않도록 준비된 일은 과감히 해 보세요." },
+  "천살": { hz: "天煞", kind: "warn",
+    key: "하늘의 뜻을 거스르지 않는 겸손함이 힘이 되는 자리",
+    desc: "혼자 모든 것을 밀어붙이기보다 때를 기다릴 줄 아는 사람입니다. 일에서는 큰 흐름을 읽고 순서를 지키면 오히려 남보다 앞서고, 연애에서는 감정을 조급하게 재촉하지 않을 때 인연이 자연스럽게 깊어집니다. 다만 지나친 체념으로 흐르지 않도록 할 수 있는 일부터 차근차근 해 보세요." },
+  "지살": { hz: "地煞", kind: "mid",
+    key: "땅을 딛고 옮겨 다니며 터를 잡는 자리",
+    desc: "발이 넓고 새로운 곳에 적응하는 힘이 좋습니다. 일에서는 영업·기획·현장처럼 발로 뛰는 자리에서 성과를 내고, 연애에서는 이동이 잦아도 마음을 잘 챙기는 상대를 만납니다. 다만 옮김에만 익숙해져 한곳에 뿌리내리는 것을 미루지 마세요." },
+  "년살": { hz: "年煞", kind: "mid",
+    key: "은근한 매력과 사람을 끌어들이는 힘이 있는 자리",
+    desc: "부드러운 분위기로 사람을 편하게 만드는 재주가 있습니다. 일에서는 대인 관계가 넓어 도움을 주고받기 좋고, 연애에서는 인기가 따르지만 진심을 가려내는 눈이 필요합니다. 다만 감정에 휩쓸리지 않도록 기준을 분명히 해 두세요." },
+  "월살": { hz: "月煞", kind: "warn",
+    key: "기대와 어긋나는 순간을 지혜로 넘기는 자리",
+    desc: "마음대로 되지 않는 일이 생겨도 유연하게 돌아가는 힘이 있습니다. 일에서는 계획이 틀어질 때를 대비해 대안을 함께 준비하면 안정적이고, 연애에서는 상대의 서운함을 미리 살피는 배려가 관계를 지킵니다. 다만 힘든 일을 혼자 삼키지 말고 신뢰하는 사람과 나눠 보세요." },
+  "망신살": { hz: "亡身煞", kind: "warn",
+    key: "말과 행동이 곧 평판이 되니 품격을 챙기는 자리",
+    desc: "표현이 풍부하고 존재감이 커서 사람들의 시선을 끄는 힘이 있습니다. 일에서는 발표·홍보에 강점이 있지만 말이 앞서 오해를 살 수 있으니 한 번 더 다듬어 말하고, 연애에서는 감정적인 말이 관계를 흔들지 않도록 조심하세요. 다만 실수 한 번으로 기죽지 말고 당당하게 수습하면 오히려 신뢰가 쌓입니다." },
+  "장성살": { hz: "將星煞", kind: "good",
+    key: "장수의 별, 맡으면 끝까지 이끄는 지도력",
+    desc: "책임감이 강하고 앞장서서 판을 정리하는 힘이 있습니다. 일에서는 관리자·책임자 자리에 올라 주변을 이끌기 좋고, 연애에서는 든든한 기둥 같은 상대로 기억됩니다. 다만 모든 것을 혼자 짊어지려 하지 말고 주변에 나눠 맡기세요." },
+  "반안살": { hz: "攀鞍煞", kind: "good",
+    key: "말안장에 오르듯 한 단계씩 올라서는 자리",
+    desc: "차근차근 자리를 높여 가며 주변의 인정을 받는 복이 있습니다. 일에서는 승진·승급·명예처럼 단계가 있는 목표에서 성과를 내고, 연애에서는 믿고 의지할 수 있는 상대를 만납니다. 다만 오름세에 취해 작은 것들을 소홀히 하지 마세요." },
+  "육해살": { hz: "六害煞", kind: "warn",
+    key: "작은 마찰을 살피고 관계를 다독이는 자리",
+    desc: "사람과의 사이에서 생기는 작은 오해에 예민하고 이를 먼저 눈치채는 편입니다. 일에서는 계약·약속·역할을 문서로 분명히 해 두면 마찰이 줄고, 연애에서는 서운한 감정을 쌓아 두지 말고 바로 풀어 주세요. 다만 걱정이 많은 만큼 규칙적인 생활과 건강 관리에 신경 쓰면 큰 탈이 없습니다." }
+};
+/* 원국표 데이터에서 실제로 드러난 신살만 모아(중복은 위치를 합쳐) 목록으로 만든다 */
+function sinsalSummary(c) {
+  var W = wonkukData(c);
+  var map = {}, found = [];
+  function add(nm, label, src) {
+    if (!nm) return;
+    if (!map[nm]) { map[nm] = { name: nm, pos: {}, src: {} }; found.push(nm); }
+    if (label) map[nm].pos[label] = 1;
+    if (src) map[nm].src[src] = 1;
+  }
+  W.cols.forEach(function (p) {
+    (W.sinsal[p.label] || []).forEach(function (nm) { add(nm, p.label, "main"); });
+    if (W.ss12Year[p.label]) add(W.ss12Year[p.label], p.label, "y");
+    if (W.ss12Month[p.label]) add(W.ss12Month[p.label], p.label, "m");
+    if (W.yearGap.indexOf(p.branch) >= 0) add("공망", p.label, "gmY");
+    if (W.dayGap.indexOf(p.branch) >= 0) add("공망", p.label, "gmD");
+  });
+  var seq = SAL_ORDER.slice();
+  SINSAL12_NAMES.forEach(function (n) { if (seq.indexOf(n) < 0) seq.push(n); });
+  if (seq.indexOf("공망") < 0) seq.push("공망");
+  found.forEach(function (n) { if (seq.indexOf(n) < 0) seq.push(n); });
+  var colOrder = W.cols.map(function (p) { return p.label; });
+  var SRC_TXT = { main: "주요 신살", y: "12신살 · 년지 기준", m: "12신살 · 월지 기준", gmY: "공망 · 년주 기준", gmD: "공망 · 일주 기준" };
+  var SRC_ORDER = ["main", "y", "m", "gmY", "gmD"];
+  return seq.filter(function (n) { return !!map[n]; }).map(function (n) {
+    var it = map[n];
+    return {
+      name: n,
+      pos: colOrder.filter(function (l) { return it.pos[l]; }).map(function (l) { return WK_COL_LABEL[l]; }),
+      src: SRC_ORDER.filter(function (s) { return it.src[s]; }).map(function (s) { return SRC_TXT[s]; })
+    };
+  });
+}
+function sinsalHtml(c) {
+  var items = sinsalSummary(c);
+  if (!items.length) return '<div class="sal-none">원국표에 드러난 신살이 없습니다.</div>';
+  return items.map(function (it) {
+    var info = SINSAL_INFO[it.name] || { hz: "", kind: "mid", key: it.name + "의 기운", desc: "원국표에 " + it.name + "이 자리하고 있습니다. 이 기운을 살려 좋은 방향으로 써 보세요." };
+    var k = SINSAL_KIND[info.kind] ? info.kind : "mid";
+    return '<article class="sal-card ' + k + '" data-sinsal="' + escHtml(it.name) + '">'
+      + '<div class="sal-top"><div class="sal-name"><b>' + escHtml(it.name) + '</b>' + (info.hz ? '<span class="sal-hz">' + escHtml(info.hz) + '</span>' : '') + '</div>'
+      + '<span class="sal-kind ' + k + '">' + SINSAL_KIND[k] + '</span></div>'
+      + '<div class="sal-meta">' + it.pos.map(function (p) { return '<span class="sal-pos-chip">' + escHtml(p) + '</span>'; }).join("")
+      + it.src.map(function (s) { return '<span class="sal-origin">' + escHtml(s) + '</span>'; }).join("") + '</div>'
+      + '<p class="sal-key">' + escHtml(info.key || "") + '</p>'
+      + '<p class="sal-desc">' + escHtml(info.desc || "") + '</p>'
+      + '</article>';
+  }).join("");
 }
 
 function currentDaeun(c) {
@@ -4953,10 +5159,23 @@ function paidSet(key, on) {
     if (!on && key !== "full") localStorage.setItem(PAID_LS + "full", "0");
   } catch (err) { }
 }
-/* ---------- 저장한 사주 (비회원 · 이 브라우저에 저장) ----------
-   cheonbok.profiles.v1 : [{ id, name, cal, y, m, d, h, min, g, isPrimary, updatedAt }]
-   서버에 올리지 않고 localStorage 에만 남긴다. */
+/* ---------- 저장한 사주 (비회원 · 이번 방문 동안만 기억) ----------
+   [{ id, name, cal, y, m, d, h, min, g, isPrimary, updatedAt }]
+   로그인 연동 전에는 사이트에 새로 들어올 때마다 기본정보를 리셋한다.
+   화면을 보는 동안에는 메모리(profMem)에만 두고 localStorage 에는 남기지 않는다.
+   (로그인(세션)을 붙이면 profResetGuest 대신 세션 여부로 판단하도록 바꾸면 된다.) */
 var PROF_KEY = "cheonbok.profiles.v1";
+var profMem = [];
+function profResetGuest() {
+  profMem = [];
+  try {
+    for (var pi = localStorage.length - 1; pi >= 0; pi--) {
+      var pk = localStorage.key(pi);
+      if (pk && pk.indexOf("cheonbok.profiles") === 0) localStorage.removeItem(pk);
+    }
+    localStorage.removeItem(PROF_KEY);
+  } catch (err) { }
+}
 function profNorm(p) {
   if (!p || !p.y || !p.m || !p.d) return null;
   var h = (p.h === null || p.h === undefined || p.h === "" || p.h === "none") ? null : Number(p.h);
@@ -4980,8 +5199,7 @@ function profSig(p) {
 function profLoad() {
   var out = [];
   try {
-    var raw = localStorage.getItem(PROF_KEY);
-    var arr = raw ? JSON.parse(raw) : [];
+    var arr = profMem || [];
     if (arr && arr.length) {
       for (var i = 0; i < arr.length; i++) {
         var n = profNorm(arr[i]);
@@ -4994,8 +5212,8 @@ function profLoad() {
   return out;
 }
 function profSave(list) {
-  try { localStorage.setItem(PROF_KEY, JSON.stringify(list)); } catch (err) { }
-  return list;
+  profMem = (list || []).slice();
+  return profMem;
 }
 function profSort(list) {
   return list.slice().sort(function (a, b) {
@@ -6574,6 +6792,22 @@ function renderPaidDetail(c, key) {
     }
     return { ok: true, solar: r };
   }
+  /* 로그인 전(비회원) 기본값: 사이트에 새로 들어올 때마다 입력 칸을 비운다 */
+  function resetGuestForm(prefix, gender) {
+    var cal = $(prefix + "-cal"); if (cal) cal.value = "solar";
+    ["year", "month", "day"].forEach(function (k) { var el = $(prefix + "-" + k); if (el) el.value = ""; });
+    fillDays(prefix);
+    var h = $(prefix + "-hour"); if (h) h.value = "none";
+    var mn = $(prefix + "-minute"); if (mn) mn.value = "0";
+    var g = $(prefix + "-gender"); if (g) g.value = gender;
+    var nm = $(prefix + "-name"); if (nm) nm.value = "";
+    var msg = $(prefix === "b" ? "msg" : "pmsg"); if (msg) { msg.textContent = ""; msg.className = "msg"; }
+    if (prefix === "p") {
+      var mar = $("p-marital"); if (mar) mar.value = "single";
+      var yrs = $("p-years"); if (yrs) yrs.value = "y1to3";
+    }
+    updateCalHelp(prefix);
+  }
   function setBirth(prefix, y, m, d, hour, minute, gender, cal) {
     var calSet = $(prefix + "-cal");
     if (calSet) calSet.value = (cal === "lunar" || cal === "lunarLeap") ? cal : "solar";
@@ -6742,6 +6976,16 @@ function renderPaidDetail(c, key) {
     var box = $("pillars");
     if (!box) return;
     box.innerHTML = wonkukHtml(c, state.wk);
+    renderSinsal(c);
+  }
+  /* 원국표 '신살' 체크에 맞춰 아래 신살 풀이 목록도 함께 보이고 숨는다 */
+  function renderSinsal(c) {
+    var sec = $("sinsal-box"), list = $("sinsal-list");
+    if (!sec || !list) return;
+    var on = state.wk.sal !== false;
+    sec.hidden = !on;
+    if (!on || !c) { list.innerHTML = ""; return; }
+    list.innerHTML = sinsalHtml(c);
   }
   (function () {
     var box = $("pillars");
@@ -7397,7 +7641,7 @@ function renderPaidDetail(c, key) {
     renderSaved();
     renderMyToday();
     $("msg").className = "msg ok";
-    $("msg").textContent = (p ? profLabel(p) + " 사주를 저장했습니다. 다음에는 이 칸에서 불러오세요." : "저장했습니다.");
+    $("msg").textContent = (p ? profLabel(p) + " 사주를 저장했습니다. 이 화면에서는 바로 불러올 수 있습니다." : "저장했습니다.");
     return p;
   }
   function partnerFromForm() {
@@ -7820,6 +8064,12 @@ function renderPaidDetail(c, key) {
       }
     });
   }
+  /* 뒤로 가기로 페이지가 되살아난(bfcache) 경우에도 새로 들어온 것으로 보고 기본정보를 리셋한다 */
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("pageshow", function (e) {
+      if (e && e.persisted) window.location.reload();
+    });
+  }
 
   $("copy-summary").addEventListener("click", function () { doCopy(summaryText(), "copybox-saju", "share-msg"); });
   $("copy-link").addEventListener("click", function () { doCopy(shareUrl("saju"), "copybox-saju", "share-msg"); });
@@ -7973,6 +8223,10 @@ function renderPaidDetail(c, key) {
   }
 
   /* ----- 시작 ----- */
+  /* 로그인 전(비회원): 사이트에 새로 들어올 때마다 기본정보(저장한 사주·입력 칸)를 리셋 */
+  profResetGuest();
+  resetGuestForm("b", "male");
+  resetGuestForm("p", "female");
   applyTab("saju");
   updateCalHelp("b");
   updateCalHelp("p");
