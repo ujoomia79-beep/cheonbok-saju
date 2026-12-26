@@ -6,8 +6,8 @@
 <title>천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합</title>
 <meta name="description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료). 매일 밤 12시에 새로 바뀌고, 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이, 재물·연애·건강 등 주제별 리포트와 사랑궁합까지. 절기·60갑자·대운·세운을 직접 계산하는 만세력 엔진." />
 <link rel="canonical" href="https://ujoomia79-beep.github.io/cheonbok-saju/" />
-<link rel="icon" href="favicon.ico?v=50" sizes="any" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=50" />
+<link rel="icon" href="favicon.ico?v=51" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=51" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합" />
 <meta property="og:description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료), 매일 자정 갱신. 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이와 재물·연애·건강 등 주제별 리포트, 2026년 신년운세까지." />
@@ -341,6 +341,152 @@
   .el-cell .t { font-size: 10px; color: var(--ink-soft); }
   .bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
   .bar i { display: block; height: 100%; }
+
+  /* ---------- 원국표 (시·일·월·년) ---------- */
+  .wk {
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(226,194,134,0.08), transparent 62%),
+      linear-gradient(165deg, #30271b 0%, #2a2118 55%, #251d15 100%);
+    border: 1px solid rgba(201,166,107,0.34);
+    border-radius: 8px;
+    padding: 13px 9px 11px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 10px 24px -18px rgba(0,0,0,0.85), inset 0 1px 0 rgba(226,194,134,0.10);
+  }
+  .wk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 4px 9px; }
+  .wk-head b {
+    font-family: Hahmlet, serif; font-size: 15px; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--gold-bright); display: inline-flex; align-items: center; gap: 7px;
+  }
+  .wk-head b::before { content: ""; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); opacity: .9; }
+  .wk-head span { font-size: 10.5px; color: var(--ink-soft); letter-spacing: 0.02em; white-space: nowrap; }
+  .wk-rows { display: flex; flex-direction: column; }
+  .wk-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2px; align-items: stretch; }
+  .wk-row.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wk-row > .wk-cell {
+    min-width: 0; text-align: center; padding: 6px 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .wk-hdr { border-top: 1px solid rgba(201,166,107,0.18); }
+  .wk-hdr .wk-cell { padding: 7px 0 6px; gap: 1px; }
+  .wk-hdr b { font-family: Hahmlet, serif; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: var(--ink); line-height: 1.2; }
+  .wk-hdr span { font-size: 11.5px; color: var(--ink-soft); letter-spacing: 0.02em; }
+  .wk-hdr .wk-cell.is-me b { color: var(--gold-bright); }
+  .wk-sip .wk-cell { font-size: 12.5px; color: var(--ink); letter-spacing: 0.01em; white-space: nowrap; }
+  .wk-sip.top { border-top: 1px solid rgba(201,166,107,0.18); }
+  .wk-sip.top .wk-cell { padding: 8px 0 5px; }
+  .wk-sip.bot .wk-cell { padding: 5px 0 8px; }
+  .wk-sip .wk-me { color: var(--gold-bright); font-weight: 700; font-size: 12px; letter-spacing: -0.02em; }
+  .wk-tiles .wk-cell { padding: 4px 0; }
+  .wk-tile {
+    display: inline-grid; place-items: center;
+    width: 56px; max-width: 100%; aspect-ratio: 1 / 1;
+    border-radius: 9px;
+    font-family: Hahmlet, serif; font-weight: 700; font-size: 30px; line-height: 1;
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 5px 12px -6px rgba(0,0,0,0.7);
+  }
+  .wk-tile.t-목 { background: linear-gradient(155deg, #4d9c66 0%, #2e7245 100%); color: #f9f5e6; }
+  .wk-tile.t-화 { background: linear-gradient(155deg, #c94e36 0%, #9a3120 100%); color: #fff3e4; }
+  .wk-tile.t-토 { background: linear-gradient(155deg, #e0b048 0%, #b7862c 100%); color: #2a1b09; border-color: rgba(255,236,190,0.45); }
+  .wk-tile.t-금 { background: linear-gradient(155deg, #f3eee0 0%, #cbc3ad 100%); color: #2a2119; border-color: rgba(255,255,255,0.6); }
+  .wk-tile.t-수 { background: linear-gradient(155deg, #465060 0%, #232831 100%); color: #e3ecf7; border-color: rgba(131,179,221,0.5); }
+  .wk-tile.me { box-shadow: 0 0 0 2px #e2c286, inset 0 1px 0 rgba(255,255,255,0.25), 0 5px 12px -6px rgba(0,0,0,0.7); }
+  .wk-hid { border-top: 1px solid rgba(201,166,107,0.18); }
+  .wk-hid .wk-cell { padding: 8px 0; gap: 3px; line-height: 1.25; }
+  .wk-hid .hs { white-space: nowrap; display: inline-flex; align-items: baseline; gap: 3px; }
+  .wk-hid .hs b { font-family: Hahmlet, serif; font-size: 14px; font-weight: 700; }
+  .wk-hid .hs em { font-style: normal; font-size: 11.5px; color: var(--ink-soft); }
+  .wk-hid .hs.none { color: rgba(193,180,157,0.55); letter-spacing: 0.08em; }
+  .wk-naeeum { border-top: 1px solid rgba(201,166,107,0.18); }
+  .wk-naeeum .wk-cell { padding: 8px 0; font-family: Hahmlet, serif; font-size: 13px; letter-spacing: 0.05em; color: var(--ink); }
+  .wk-sum {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    padding: 8px 4px; border-top: 1px solid rgba(201,166,107,0.18);
+    font-size: 12.5px; line-height: 1.5; color: var(--ink); text-align: center;
+  }
+  .wk-elems { gap: 0; font-family: Hahmlet, serif; font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em; }
+  .wk-elems .eke { padding: 0 4px; white-space: nowrap; }
+  .wk-elems .eke.zero { opacity: 0.55; }
+  .wk-elems .sep { color: rgba(193,180,157,0.5); font-weight: 400; }
+  .wk-meta { gap: 2px 12px; font-size: 12px; color: var(--ink-soft); padding: 8px 4px; }
+  .wk-meta span { white-space: nowrap; }
+  .wk-meta b { color: var(--ink); font-weight: 600; }
+  .wk-tog {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 6px;
+    padding: 9px 4px 3px; border-top: 1px solid rgba(201,166,107,0.24);
+  }
+  .wk-chk {
+    position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    font-size: 12.5px; color: var(--ink-soft); padding: 4px 2px;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .wk-chk input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; }
+  .wk-chk i {
+    width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid rgba(201,166,107,0.55);
+    background: rgba(255,255,255,0.03); display: inline-grid; place-items: center; flex: 0 0 auto;
+    transition: background .12s, border-color .12s;
+  }
+  .wk-chk input:checked + i { background: linear-gradient(180deg, #ecd19b 0%, #c9a166 100%); border-color: #e2c286; }
+  .wk-chk input:checked + i::after {
+    content: ""; width: 8px; height: 4px;
+    border-left: 2px solid #2b1d0d; border-bottom: 2px solid #2b1d0d;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+  .wk-chk input:focus-visible + i { outline: 1px solid var(--gold-bright); outline-offset: 2px; }
+  .wk-chk input:checked ~ span { color: var(--ink); }
+  .wk-detail { border-top: 1px dashed rgba(201,166,107,0.22); margin-top: 7px; padding-top: 2px; display: flex; flex-direction: column; }
+  .wk-det { padding: 5px 0 3px; }
+  .wk-det + .wk-det { border-top: 1px dashed rgba(201,166,107,0.16); margin-top: 3px; }
+  .wk-det-cap {
+    display: flex; align-items: baseline; justify-content: center; gap: 6px; flex-wrap: wrap;
+    padding: 3px 4px 5px; font-family: Hahmlet, serif; font-size: 12.5px; font-weight: 700;
+    letter-spacing: 0.1em; color: var(--gold-bright);
+  }
+  .wk-det-cap span { font-family: Pretendard, sans-serif; font-size: 10.5px; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); }
+  .wk-gm .wk-cell { font-size: 12px; padding: 5px 0; color: var(--ink); white-space: nowrap; }
+  .wk-gm .wk-cell.none { color: rgba(193,180,157,0.55); }
+  .wk-gm .wk-cell b { color: var(--gold-bright); font-weight: 700; }
+  .wk-ss12 .wk-cell { font-size: 12.5px; padding: 3px 0; color: var(--ink); white-space: nowrap; }
+  .wk-sals .wk-cell { padding: 5px 0 3px; justify-content: flex-start; gap: 4px; min-height: 30px; }
+  .wk-sal { font-size: 12px; line-height: 1.3; white-space: nowrap; }
+  .wk-sal.good {
+    color: var(--gold-bright); font-weight: 600;
+    background: rgba(226,194,134,0.10); border: 1px solid rgba(226,194,134,0.22);
+    border-radius: 4px; padding: 0 4px;
+  }
+  .wk-sal.sal { color: #e9d5ba; }
+  .wk-sal.none { color: rgba(193,180,157,0.55); }
+  .wk-un .wk-cell { padding: 4px 0 7px; }
+  .wk-stage { font-family: Hahmlet, serif; font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .wk-stage { white-space: nowrap; }
+  .wk-stage.hi { color: var(--gold-bright); }
+  .wk-rels { display: flex; flex-direction: column; gap: 5px; padding: 2px 2px 5px; }
+  .wk-rel { display: flex; align-items: baseline; justify-content: center; gap: 8px; flex-wrap: wrap; text-align: center; }
+  .wk-rel .k {
+    flex: 0 0 auto; font-size: 10.5px; letter-spacing: 0.04em; color: var(--gold-bright);
+    border: 1px solid rgba(201,166,107,0.42); border-radius: 3px; padding: 0 5px; line-height: 1.55;
+  }
+  .wk-rel .k.chung { color: #eda48e; border-color: rgba(224,123,100,0.5); }
+  .wk-rel .v { font-family: Hahmlet, serif; font-size: 13px; letter-spacing: 0.02em; color: var(--ink); }
+  .wk-relnone { text-align: center; font-size: 12.5px; color: var(--ink-soft); padding: 3px 0 6px; }
+  @media (min-width: 560px) {
+    .wk { padding: 16px 16px 14px; }
+    .wk-tile { width: 66px; font-size: 35px; border-radius: 11px; }
+    .wk-hdr b { font-size: 16px; }
+    .wk-sip .wk-cell { font-size: 13.5px; }
+    .wk-sip .wk-me { font-size: 13px; }
+    .wk-hid .hs b { font-size: 16px; }
+    .wk-hid .hs em { font-size: 12.5px; }
+    .wk-naeeum .wk-cell { font-size: 14.5px; }
+    .wk-gm .wk-cell, .wk-ss12 .wk-cell { font-size: 13.5px; }
+    .wk-sal { font-size: 13px; }
+    .wk-stage { font-size: 18px; }
+    .wk-rel .v { font-size: 14px; }
+    .wk-sum { font-size: 13.5px; }
+    .wk-elems { font-size: 15px; }
+    .wk-chk { font-size: 13px; }
+  }
 
   .yun-box {
     background: var(--paper-2);
@@ -989,6 +1135,27 @@
     .big .bd .l { display: block; }
     .big .stamp { width: 38px; height: 38px; font-size: 18px; right: 16px; }
     .tab { font-size: 11.5px; }
+
+    .wk { padding: 11px 6px 10px; }
+    .wk-head b { font-size: 14px; }
+    .wk-tile { width: 50px; font-size: 27px; border-radius: 8px; }
+    .wk-hdr b { font-size: 14px; }
+    .wk-sip .wk-cell { font-size: 12px; }
+    .wk-sip .wk-me { font-size: 11.5px; }
+    .wk-hid .hs b { font-size: 13px; }
+    .wk-hid .hs em { font-size: 11px; }
+    .wk-naeeum .wk-cell { font-size: 12px; letter-spacing: 0.02em; }
+    .wk-elems { font-size: 12.5px; }
+    .wk-meta { font-size: 11.5px; gap: 2px 9px; padding: 7px 2px; }
+    .wk-chk { font-size: 12px; gap: 5px; }
+    .wk-chk i { width: 16px; height: 16px; }
+    .wk-det-cap { font-size: 12px; }
+    .wk-gm .wk-cell { font-size: 11.5px; }
+    .wk-ss12 .wk-cell { font-size: 12px; }
+    .wk-sal { font-size: 11.5px; }
+    .wk-sal.good { padding: 0 3px; }
+    .wk-stage { font-size: 15px; }
+    .wk-rel .v { font-size: 12.5px; }
     .pillar .hz { font-size: 23px; }
     .pillar.unknown .hz { font-size: 17px; }
     .card p { font-size: 13.5px; }
@@ -1209,7 +1376,7 @@
       <div class="hint" id="hint-saju">생년월일을 고르고 풀이를 누르면 원국과 상세 풀이가 나옵니다.</div>
       <div id="saju-result" class="stack" hidden>
         <p class="birth-note" id="birth-note"></p>
-        <div class="pillars" id="pillars"></div>
+        <div class="wk" id="pillars"></div>
         <div class="elements" id="elements"></div>
         <div class="yun-box" id="daeun-box"></div>
         <div class="yun-box" id="seun-box"></div>
@@ -1603,7 +1770,8 @@ function analyze(y, m, d, hour, minute, gender) {
     day_master: { stem: STEMS[dStem], kor: STEM_KOR[dStem], element: dayElem, yang: dayYang },
     elements: elements, ten_gods: tenGods, strength: strength,
     daeun: { forward: forward, daeun_num: daeunNum, items: daeunItems },
-    seun: seun, wolun: wolun, centerYear: centerYear
+    seun: seun, wolun: wolun, centerYear: centerYear,
+    kst_ms: kstMs, month_start_ms: bestMs
   };
 }
 
@@ -1689,6 +1857,349 @@ function crossRelations(A, B) {
     }
   });
   return { hap: hap, chung: chung, hyeong: hyeong, sam: sam };
+}
+
+/* ---------- 원국표: 지장간·월령·납음·공망·신살·12운성·형충회합 ---------- */
+/* 지지별 지장간(여기 → 중기 → 정기)과 월률분야 일수 */
+var HIDDEN_DAYS = {
+  "子": [["壬", 10], ["癸", 20]],
+  "丑": [["癸", 9], ["辛", 3], ["己", 18]],
+  "寅": [["戊", 7], ["丙", 7], ["甲", 16]],
+  "卯": [["甲", 10], ["乙", 20]],
+  "辰": [["乙", 9], ["癸", 3], ["戊", 18]],
+  "巳": [["戊", 5], ["庚", 9], ["丙", 16]],
+  "午": [["丙", 10], ["己", 9], ["丁", 11]],
+  "未": [["丁", 9], ["乙", 3], ["己", 18]],
+  "申": [["戊", 7], ["壬", 7], ["庚", 16]],
+  "酉": [["庚", 10], ["辛", 20]],
+  "戌": [["辛", 9], ["丁", 3], ["戊", 18]],
+  "亥": [["戊", 7], ["甲", 5], ["壬", 18]]
+};
+var NAEEUM_NAMES = [
+  "해중금", "노중화", "대림목", "노방토", "검봉금", "산두화", "간하수", "성두토", "백랍금", "양류목",
+  "천중수", "옥상토", "벽력화", "송백목", "장류수", "사중금", "산하화", "평지목", "벽상토", "금박금",
+  "복등화", "천하수", "대역토", "차천금", "상자목", "대계수", "사중토", "천상화", "석류목", "대해수"
+];
+var WK_COL_LABEL = { "시": "시주", "일": "일주", "월": "월주", "년": "년주" };
+
+function hiddenStems(branch) {
+  var l = HIDDEN_DAYS[branch];
+  if (!l) return [null, null, null];
+  if (l.length === 2) return [l[0][0], null, l[1][0]];
+  return [l[0][0], l[1][0], l[2][0]];
+}
+function hiddenMainStem(branch) {
+  var l = HIDDEN_DAYS[branch];
+  return l ? l[l.length - 1][0] : "";
+}
+/* 월령(월률분야): 월지 절입 뒤 지난 날수가 어느 지장간 구간에 드는지 */
+function monthRyeongStem(branch, daysInMonth) {
+  var l = HIDDEN_DAYS[branch];
+  if (!l) return "";
+  if (typeof daysInMonth !== "number" || !isFinite(daysInMonth) || daysInMonth < 0) return l[l.length - 1][0];
+  var acc = 0;
+  for (var i = 0; i < l.length; i++) {
+    acc += l[i][1];
+    if (daysInMonth < acc) return l[i][0];
+  }
+  return l[l.length - 1][0];
+}
+function ganjiIndex(s, b) {
+  if ((b - s) % 2 === 0) return s + 10 * mod(5 * ((b - s) / 2), 6);
+  for (var i = 0; i < 60; i++) if (i % 10 === s && i % 12 === b) return i;
+  return 0;
+}
+function naeeumOf(s, b) { return NAEEUM_NAMES[Math.floor(ganjiIndex(s, b) / 2)]; }
+function gongmangOf(s, b) {
+  var idx = ganjiIndex(s, b);
+  var xunBranch = (idx - (idx % 10)) % 12;
+  return [BRANCHES[(xunBranch + 10) % 12], BRANCHES[(xunBranch + 11) % 12]];
+}
+
+/* 신살 조견표 (한국 만세력 통용표) */
+var CHEONEUL_GWIIN = { "甲": ["丑","未"], "乙": ["子","申"], "丙": ["亥","酉"], "丁": ["亥","酉"], "戊": ["丑","未"], "己": ["子","申"], "庚": ["丑","未"], "辛": ["寅","午"], "壬": ["卯","巳"], "癸": ["卯","巳"] };
+var BOKSEONG_GWIIN = { "甲": "寅", "乙": "丑", "丙": "子", "丁": "酉", "戊": "申", "己": "未", "庚": "午", "辛": "巳", "壬": "辰", "癸": "卯" };
+var CHEONBOK_GWIIN = { "甲": "酉", "乙": "申", "丙": "子", "丁": "亥", "戊": "卯", "己": "寅", "庚": "午", "辛": "巳", "壬": "午", "癸": "巳" };
+var BIIN_SAL = { "甲": "酉", "乙": "戌", "丙": "子", "丁": "丑", "戊": "子", "己": "丑", "庚": "卯", "辛": "辰", "壬": "午", "癸": "未" };
+var YANGIN_SAL = { "甲": "卯", "乙": "辰", "丙": "午", "丁": "未", "戊": "午", "己": "未", "庚": "酉", "辛": "戌", "壬": "子", "癸": "丑" };
+var CHEONDEOK_GWIIN = { "寅": "丁", "卯": "申", "辰": "壬", "巳": "辛", "午": "亥", "未": "甲", "申": "癸", "酉": "寅", "戌": "丙", "亥": "乙", "子": "巳", "丑": "庚" };
+var WOLDE_GWIIN = { "寅": "丙", "午": "丙", "戌": "丙", "申": "壬", "子": "壬", "辰": "壬", "亥": "甲", "卯": "甲", "未": "甲", "巳": "庚", "酉": "庚", "丑": "庚" };
+var HYEONCHIM_STEMS = "甲辛", HYEONCHIM_BRANCHES = "卯午申";
+var GWI_MUN_PAIR = { "子": "酉", "酉": "子", "丑": "午", "午": "丑", "寅": "未", "未": "寅", "卯": "申", "申": "卯", "辰": "亥", "亥": "辰", "巳": "戌", "戌": "巳" };
+var WONJIN_PAIR = { "子": "未", "未": "子", "丑": "午", "午": "丑", "寅": "酉", "酉": "寅", "卯": "申", "申": "卯", "辰": "亥", "亥": "辰", "巳": "戌", "戌": "巳" };
+var BAEKHO_GANJI = ["甲辰", "乙未", "丙戌", "丁丑", "戊辰", "己未", "庚戌", "辛丑", "壬辰", "癸未"];
+var GOEGANG_GANJI = ["庚辰", "庚戌", "壬辰", "戊戌"];
+var SAMHAP_SAL = {
+  "申子辰": { "도화살": "酉", "역마살": "寅", "화개살": "辰" },
+  "寅午戌": { "도화살": "卯", "역마살": "申", "화개살": "戌" },
+  "巳酉丑": { "도화살": "午", "역마살": "亥", "화개살": "丑" },
+  "亥卯未": { "도화살": "子", "역마살": "巳", "화개살": "未" }
+};
+var SAL_GOOD = ["천을귀인", "천덕귀인", "월덕귀인", "복성귀인", "천복귀인"];
+var SAL_ORDER = ["천을귀인", "복성귀인", "천복귀인", "비인살", "양인살", "현침살", "도화살", "역마살", "화개살", "백호대살", "괴강살", "귀문관살", "원진살", "천덕귀인", "월덕귀인"];
+
+function samhapKeyOf(branch) {
+  for (var i = 0; i < SAMHAP.length; i++) if (SAMHAP[i].br.indexOf(branch) >= 0) return SAMHAP[i].br.join("");
+  return "";
+}
+var SINSAL12_NAMES = ["겁살", "재살", "천살", "지살", "년살", "월살", "망신살", "장성살", "반안살", "역마살", "육해살", "화개살"];
+var SAMHAP_WANGJI = { "申子辰": "子", "寅午戌": "午", "亥卯未": "卯", "巳酉丑": "酉" };
+/* 12신살: 기준 지지(삼합)로 겁살 자리를 잡고 지지를 차례로 대입 */
+function sinsal12Of(anchorBranch, branch) {
+  var wang = SAMHAP_WANGJI[samhapKeyOf(anchorBranch)];
+  if (!wang) return "";
+  var start = (BRANCHES.indexOf(wang) + 5) % 12;
+  return SINSAL12_NAMES[mod(BRANCHES.indexOf(branch) - start, 12)];
+}
+/* 한 기둥에 붙는 주요 신살 목록 */
+function sinsalOfPillar(pillars, idx) {
+  var by = {};
+  pillars.forEach(function (x) { by[x.label] = x; });
+  var p = pillars[idx], yearP = by["년"], monthP = by["월"], dayP = by["일"];
+  var dm = dayP.stem, hits = {};
+  if ((CHEONEUL_GWIIN[dm] || []).indexOf(p.branch) >= 0) hits["천을귀인"] = 1;
+  if (BOKSEONG_GWIIN[dm] === p.branch) hits["복성귀인"] = 1;
+  if (CHEONBOK_GWIIN[dm] === p.branch) hits["천복귀인"] = 1;
+  if (BIIN_SAL[dm] === p.branch) hits["비인살"] = 1;
+  if (YANGIN_SAL[dm] === p.branch) hits["양인살"] = 1;
+  if (HYEONCHIM_STEMS.indexOf(p.stem) >= 0 || HYEONCHIM_BRANCHES.indexOf(p.branch) >= 0) hits["현침살"] = 1;
+  var cd = CHEONDEOK_GWIIN[monthP.branch];
+  if (cd) {
+    if (STEMS.indexOf(cd) >= 0 ? p.stem === cd : p.branch === cd) hits["천덕귀인"] = 1;
+  }
+  if (WOLDE_GWIIN[monthP.branch] === p.stem) hits["월덕귀인"] = 1;
+  [yearP.branch, dayP.branch].forEach(function (ab) {
+    var g = SAMHAP_SAL[samhapKeyOf(ab)];
+    if (!g) return;
+    Object.keys(g).forEach(function (k) { if (g[k] === p.branch) hits[k] = 1; });
+  });
+  var gj = STEMS[p.s] + p.branch;
+  if (BAEKHO_GANJI.indexOf(gj) >= 0) hits["백호대살"] = 1;
+  if (GOEGANG_GANJI.indexOf(gj) >= 0) hits["괴강살"] = 1;
+  [yearP.label, dayP.label].forEach(function (al) {
+    if (al === p.label) return;
+    var a = by[al].branch;
+    if (GWI_MUN_PAIR[a] === p.branch) hits["귀문관살"] = 1;
+    if (WONJIN_PAIR[a] === p.branch) hits["원진살"] = 1;
+  });
+  return SAL_ORDER.filter(function (n) { return !!hits[n]; });
+}
+
+/* 12운성: 일간 기준 지지의 기운 단계 */
+var STAGE12_NAMES = ["장생", "목욕", "관대", "건록", "제왕", "쇠", "병", "사", "묘", "절", "태", "양"];
+var STAGE12_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3]; /* 甲亥 乙午 丙寅 丁酉 戊寅 己酉 庚巳 辛子 壬申 癸卯 */
+function stage12Of(stemIdx, branchIdx) {
+  var start = STAGE12_START[stemIdx], fwd = stemIdx % 2 === 0;
+  var k = fwd ? mod(branchIdx - start, 12) : mod(start - branchIdx, 12);
+  return STAGE12_NAMES[k];
+}
+
+/* 형충회합: 원국 안 천간·지지 관계 */
+var STEM_HAP_PAIRS = [["甲", "己", "土"], ["乙", "庚", "金"], ["丙", "辛", "水"], ["丁", "壬", "木"], ["戊", "癸", "火"]];
+var STEM_CHUNG_PAIRS = [["甲", "庚"], ["乙", "辛"], ["丙", "壬"], ["丁", "癸"]];
+var YUKHAP_ELEM = [["子", "丑", "土"], ["寅", "亥", "木"], ["卯", "戌", "火"], ["辰", "酉", "金"], ["巳", "申", "水"], ["午", "未", "土"]];
+var BANGHAP_GROUPS = [
+  { br: ["寅", "卯", "辰"], el: "木" }, { br: ["巳", "午", "未"], el: "火" },
+  { br: ["申", "酉", "戌"], el: "金" }, { br: ["亥", "子", "丑"], el: "水" }
+];
+var HYEONG_ALL = [["寅", "巳"], ["巳", "申"], ["寅", "申"], ["丑", "戌"], ["戌", "未"], ["丑", "未"], ["子", "卯"]];
+var SELF_HYEONG = "辰午酉亥";
+var PA_PAIRS = [["子", "酉"], ["卯", "午"], ["辰", "丑"], ["未", "戌"], ["寅", "亥"], ["巳", "申"]];
+var HAE_PAIRS = [["子", "未"], ["丑", "午"], ["寅", "巳"], ["卯", "辰"], ["申", "亥"], ["酉", "戌"]];
+var SAMHAP_ELEM_HZ = { "수": "水", "목": "木", "화": "火", "금": "金" };
+
+function innerRelationsFull(pillars) {
+  var out = [];
+  function add(kind, tone, text) { out.push({ k: kind, tone: tone, v: text }); }
+  var i, j;
+  for (i = 0; i < pillars.length; i++) {
+    for (j = i + 1; j < pillars.length; j++) {
+      var a = pillars[i], b = pillars[j];
+      STEM_HAP_PAIRS.forEach(function (h) {
+        if ((a.stem === h[0] && b.stem === h[1]) || (a.stem === h[1] && b.stem === h[0]))
+          add("천간합", "hap", a.stem + "(" + a.label + ")·" + b.stem + "(" + b.label + ") → " + h[2]);
+      });
+      STEM_CHUNG_PAIRS.forEach(function (h) {
+        if ((a.stem === h[0] && b.stem === h[1]) || (a.stem === h[1] && b.stem === h[0]))
+          add("천간충", "chung", a.stem + "(" + a.label + ")·" + b.stem + "(" + b.label + ")");
+      });
+      YUKHAP_ELEM.forEach(function (h) {
+        if ((a.branch === h[0] && b.branch === h[1]) || (a.branch === h[1] && b.branch === h[0]))
+          add("육합", "hap", a.branch + "(" + a.label + ")·" + b.branch + "(" + b.label + ") → " + h[2]);
+      });
+      if (hasPair(CHUNG, a.branch, b.branch)) add("충", "chung", a.branch + "(" + a.label + ")·" + b.branch + "(" + b.label + ")");
+      if (hasPair(HYEONG_ALL, a.branch, b.branch)) add("형", "chung", a.branch + "(" + a.label + ")·" + b.branch + "(" + b.label + ")");
+      if (a.branch === b.branch && SELF_HYEONG.indexOf(a.branch) >= 0) add("자형", "chung", a.branch + "(" + a.label + ")·" + b.branch + "(" + b.label + ")");
+      if (hasPair(PA_PAIRS, a.branch, b.branch)) add("파", "chung", a.branch + "(" + a.label + ")·" + b.branch + "(" + b.label + ")");
+      if (hasPair(HAE_PAIRS, a.branch, b.branch)) add("해", "chung", a.branch + "(" + a.label + ")·" + b.branch + "(" + b.label + ")");
+    }
+  }
+  var uniq = [];
+  pillars.forEach(function (p) { if (uniq.indexOf(p.branch) < 0) uniq.push(p.branch); });
+  SAMHAP.forEach(function (sp) {
+    var wang = sp.br.filter(function (x) { return WANGJI.indexOf(x) >= 0; })[0];
+    var have = sp.br.filter(function (x) { return uniq.indexOf(x) >= 0; });
+    if (have.length === 3) add("삼합", "hap", sp.br.join("") + " → " + (SAMHAP_ELEM_HZ[sp.el] || sp.el) + "局");
+    else if (have.length === 2 && have.indexOf(wang) >= 0) add("반합", "hap", have.join("") + " → " + (SAMHAP_ELEM_HZ[sp.el] || sp.el) + "局");
+  });
+  BANGHAP_GROUPS.forEach(function (bp) {
+    var have = bp.br.filter(function (x) { return uniq.indexOf(x) >= 0; });
+    if (have.length === 3) add("방합", "hap", bp.br.join("") + " → " + bp.el + "局");
+  });
+  return out;
+}
+
+/* 원국표 한 벌 계산 (표시 순서: 시 → 일 → 월 → 년) */
+function wonkukData(c) {
+  var by = {};
+  c.pillars.forEach(function (p) { by[p.label] = p; });
+  var cols = ["시", "일", "월", "년"].filter(function (l) { return !!by[l]; }).map(function (l) { return by[l]; });
+  var yearP = by["년"], monthP = by["월"], dayP = by["일"];
+  var daysIn = (typeof c.kst_ms === "number" && typeof c.month_start_ms === "number")
+    ? (c.kst_ms - c.month_start_ms) / 86400000 : null;
+  var ryeong = monthRyeongStem(monthP.branch, daysIn);
+  var ty = (CHEONEUL_GWIIN[dayP.stem] || []).slice().sort(function (a, b) { return BRANCHES.indexOf(a) - BRANCHES.indexOf(b); });
+  var data = {
+    cols: cols, dayP: dayP, yearGap: gongmangOf(yearP.s, yearP.b), dayGap: gongmangOf(dayP.s, dayP.b),
+    tianyi: ty, ryeong: ryeong, ss12Year: {}, ss12Month: {}, sinsal: {}, stage12: {}, rels: []
+  };
+  cols.forEach(function (p) {
+    data.ss12Year[p.label] = sinsal12Of(yearP.branch, p.branch);
+    data.ss12Month[p.label] = sinsal12Of(monthP.branch, p.branch);
+    data.sinsal[p.label] = sinsalOfPillar(c.pillars, c.pillars.indexOf(p));
+    data.stage12[p.label] = stage12Of(dayP.s, p.b);
+  });
+  data.rels = innerRelationsFull(c.pillars);
+  return data;
+}
+
+/* 원국표 HTML */
+function wkChk(k, label, on) {
+  return '<label class="wk-chk"><input type="checkbox" data-wk="' + k + '"' + (on ? ' checked' : '') + ' /><i aria-hidden="true"></i><span>' + label + '</span></label>';
+}
+function wonkukHtml(c, opt) {
+  opt = opt || {};
+  var sip = opt.sip !== false, sal = opt.sal !== false, un = !!opt.un, hch = !!opt.hch;
+  var W = wonkukData(c);
+  var cols = W.cols, n = cols.length;
+  var rowCls = n === 3 ? " c3" : "";
+  var dayP = W.dayP, dElem = STEM_ELEM[dayP.s], dYang = STEM_YANG[dayP.s];
+  var tileCls = { "목": "t-목", "화": "t-화", "토": "t-토", "금": "t-금", "수": "t-수" };
+  var h = [];
+  h.push('<div class="wk-head"><b>원국표</b><span>' + (n === 4 ? '四柱 · 시·일·월·년' : '三柱 · 시주 미입력(시간 모름)') + '</span></div>');
+  h.push('<div class="wk-rows">');
+  /* 머리글: 시주 · 일주 · 월주 · 년주 */
+  h.push('<div class="wk-row wk-hdr' + rowCls + '">' + cols.map(function (p) {
+    return '<div class="wk-cell' + (p.label === "일" ? ' is-me' : '') + '"><b>' + WK_COL_LABEL[p.label] + '</b><span>(' + p.kor + ')</span></div>';
+  }).join("") + '</div>');
+  /* 천간 십성 */
+  if (sip) {
+    h.push('<div class="wk-row wk-sip top' + rowCls + '">' + cols.map(function (p) {
+      if (p.label === "일") return '<div class="wk-cell wk-me">일간(나)</div>';
+      return '<div class="wk-cell">' + tenGod(dElem, dYang, STEM_ELEM[p.s], STEM_YANG[p.s]) + '</div>';
+    }).join("") + '</div>');
+  }
+  /* 천간 타일 */
+  h.push('<div class="wk-row wk-tiles' + rowCls + '">' + cols.map(function (p) {
+    return '<div class="wk-cell"><span class="wk-tile ' + tileCls[p.stem_elem] + (p.label === "일" ? ' me' : '') + '" title="' + p.label + '간 ' + p.stem + ' · ' + p.stem_elem + '">' + p.stem + '</span></div>';
+  }).join("") + '</div>');
+  /* 지지 타일 */
+  h.push('<div class="wk-row wk-tiles' + rowCls + '">' + cols.map(function (p) {
+    return '<div class="wk-cell"><span class="wk-tile ' + tileCls[p.branch_elem] + '" title="' + p.label + '지 ' + p.branch + ' · ' + p.branch_elem + '">' + p.branch + '</span></div>';
+  }).join("") + '</div>');
+  /* 지지 십성 (정기 기준) */
+  if (sip) {
+    h.push('<div class="wk-row wk-sip bot' + rowCls + '">' + cols.map(function (p) {
+      var main = hiddenMainStem(p.branch);
+      var mi = STEMS.indexOf(main);
+      return '<div class="wk-cell">' + tenGod(dElem, dYang, STEM_ELEM[mi], STEM_YANG[mi]) + '</div>';
+    }).join("") + '</div>');
+  }
+  /* 지장간 3행 */
+  h.push('<div class="wk-row wk-hid' + rowCls + '">' + cols.map(function (p) {
+    var hs = hiddenStems(p.branch);
+    return '<div class="wk-cell">' + hs.map(function (s) {
+      if (!s) return '<span class="hs none">--</span>';
+      var si = STEMS.indexOf(s), el = STEM_ELEM[si];
+      var tg = sip ? '<em>' + tenGod(dElem, dYang, el, STEM_YANG[si]) + '</em>' : '';
+      return '<span class="hs"><b class="e-' + el + '">' + s + '</b>' + tg + '</span>';
+    }).join("") + '</div>';
+  }).join("") + '</div>');
+  /* 납음오행 */
+  h.push('<div class="wk-row wk-naeeum' + rowCls + '">' + cols.map(function (p) {
+    return '<div class="wk-cell">' + naeeumOf(p.s, p.b) + '</div>';
+  }).join("") + '</div>');
+  h.push('</div>');
+  /* 오행 합계 */
+  var hz = { "목": "木", "화": "火", "토": "土", "금": "金", "수": "水" };
+  var total = 0;
+  ELEM_CYCLE.forEach(function (e) { total += (c.elements[e] || 0); });
+  h.push('<div class="wk-sum wk-elems">' + ELEM_CYCLE.map(function (e, i) {
+    var cnt = c.elements[e] || 0;
+    return (i ? '<span class="sep">,</span>' : '') + '<span class="eke e-' + e + (cnt === 0 ? ' zero' : '') + '">' + hz[e] + ' ' + cnt + '</span>';
+  }).join("") + '</div>');
+  /* 공망 · 천을귀인 · 월령 */
+  var ryeongEl = STEM_ELEM[STEMS.indexOf(W.ryeong)];
+  h.push('<div class="wk-sum wk-meta">'
+    + '<span>空亡: <b>[年]' + W.yearGap.join("") + '</b> <b>[日]' + W.dayGap.join("") + '</b></span>'
+    + '<span>天乙貴人: <b>' + W.tianyi.join("") + '</b></span>'
+    + '<span>월령: <b class="e-' + ryeongEl + '">' + W.ryeong + '</b></span>'
+    + '</div>');
+  /* 표시 항목 */
+  h.push('<div class="wk-tog" role="group" aria-label="원국표 표시 항목">'
+    + wkChk("sip", "십성", sip) + wkChk("sal", "신살", sal) + wkChk("un", "12운성", un) + wkChk("hch", "형충회합", hch)
+    + '</div>');
+  /* 아래 상세 */
+  var det = [];
+  if (sal) {
+    det.push('<div class="wk-det wk-det-sal">');
+    det.push('<div class="wk-det-cap">신살<span>공망 · 12신살 · 길신과 살</span></div>');
+    det.push('<div class="wk-row wk-gm' + rowCls + '">' + cols.map(function (p) {
+      var tag = "";
+      if (W.yearGap.indexOf(p.branch) >= 0) tag = "年";
+      else if (W.dayGap.indexOf(p.branch) >= 0) tag = "日";
+      return '<div class="wk-cell' + (tag ? '' : ' none') + '"><span>' + (tag ? '<b>[' + tag + ']</b>공망' : '-') + '</span></div>';
+    }).join("") + '</div>');
+    det.push('<div class="wk-det-cap sub">12신살<span>년지 기준 · 월지 기준</span></div>');
+    det.push('<div class="wk-row wk-ss12' + rowCls + '">' + cols.map(function (p) {
+      return '<div class="wk-cell">' + W.ss12Year[p.label] + '</div>';
+    }).join("") + '</div>');
+    det.push('<div class="wk-row wk-ss12' + rowCls + '">' + cols.map(function (p) {
+      return '<div class="wk-cell">' + W.ss12Month[p.label] + '</div>';
+    }).join("") + '</div>');
+    det.push('<div class="wk-row wk-sals' + rowCls + '">' + cols.map(function (p) {
+      var list = W.sinsal[p.label] || [];
+      if (!list.length) return '<div class="wk-cell"><span class="wk-sal none">-</span></div>';
+      return '<div class="wk-cell">' + list.map(function (nm) {
+        return '<span class="wk-sal ' + (SAL_GOOD.indexOf(nm) >= 0 ? 'good' : 'sal') + '">' + nm + '</span>';
+      }).join("") + '</div>';
+    }).join("") + '</div>');
+    det.push('</div>');
+  }
+  if (un) {
+    det.push('<div class="wk-det wk-det-un">');
+    det.push('<div class="wk-det-cap">12운성<span>일간 ' + dayP.stem + ' 기준 · 지지의 기운 단계</span></div>');
+    det.push('<div class="wk-row wk-un' + rowCls + '">' + cols.map(function (p) {
+      var st = W.stage12[p.label];
+      var lucky = ["장생", "건록", "제왕"].indexOf(st) >= 0;
+      return '<div class="wk-cell"><span class="wk-stage' + (lucky ? ' hi' : '') + '">' + st + '</span></div>';
+    }).join("") + '</div>');
+    det.push('</div>');
+  }
+  if (hch) {
+    det.push('<div class="wk-det wk-det-hch">');
+    det.push('<div class="wk-det-cap">형충회합<span>원국 안의 천간·지지 관계</span></div>');
+    if (W.rels.length) {
+      det.push('<div class="wk-rels">' + W.rels.map(function (r) {
+        return '<div class="wk-rel"><span class="k ' + r.tone + '">' + r.k + '</span><span class="v">' + r.v + '</span></div>';
+      }).join("") + '</div>');
+    } else {
+      det.push('<div class="wk-relnone">원국 안에 합·충·형·파·해가 드러나지 않았습니다.</div>');
+    }
+    det.push('</div>');
+  }
+  if (det.length) h.push('<div class="wk-detail">' + det.join("") + '</div>');
+  return h.join("");
 }
 
 function currentDaeun(c) {
@@ -5723,7 +6234,8 @@ function renderPaidDetail(c, key) {
   var state = {
     screen: "home", view: "input", tab: "saju", chart: null, birth: null,
     partnerChart: null, partnerBirth: null, paidKey: null,
-    today: null, compat: null, zodiac: null, zodiacData: null
+    today: null, compat: null, zodiac: null, zodiacData: null,
+    wk: { sip: true, sal: true, un: false, hch: false }
   };
   var TAB_NAME = { saju: "사주팔자", today: "오늘의 운세", compat: "사랑궁합" };
   var GO_LABEL = { saju: "사주팔자 풀이 보기", today: "오늘의 운세 보기", compat: "사랑궁합 보기" };
@@ -6016,19 +6528,27 @@ function renderPaidDetail(c, key) {
     });
   }
 
+  /* ----- 렌더: 원국표 (시·일·월·년) ----- */
+  function renderWonkuk(c) {
+    var box = $("pillars");
+    if (!box) return;
+    box.innerHTML = wonkukHtml(c, state.wk);
+  }
+  (function () {
+    var box = $("pillars");
+    if (!box || !box.addEventListener) return;
+    box.addEventListener("change", function (e) {
+      var t = e && e.target;
+      var k = t && t.getAttribute ? t.getAttribute("data-wk") : null;
+      if (!k) return;
+      state.wk[k] = !!t.checked;
+      if (state.chart) renderWonkuk(state.chart);
+    });
+  })();
+
   /* ----- 렌더: 사주 ----- */
   function renderSaju(c) {
-    var order = { "년": 0, "월": 1, "일": 2, "시": 3 };
-    var list = c.pillars.slice().sort(function (a, b) { return order[a.label] - order[b.label]; });
-    if (list.length === 3) list.push({ label: "시", unknown: true });
-    $("pillars").innerHTML = list.map(function (p) {
-      if (p.unknown) return '<div class="pillar unknown"><div class="lbl">시</div><div class="hz">모름</div><div class="el">시간 미입력</div></div>';
-      return '<div class="pillar">'
-        + '<div class="lbl">' + p.label + '</div>'
-        + '<div class="hz"><span class="' + elemClass(p.stem_elem) + '">' + p.stem + '</span><br><span class="' + elemClass(p.branch_elem) + '">' + p.branch + '</span></div>'
-        + '<div class="el">' + p.stem_elem + '·' + p.branch_elem + '</div>'
-        + '</div>';
-    }).join("");
+    renderWonkuk(c);
 
     var max = Math.max(1, ...Object.keys(c.elements).map(function (k) { return c.elements[k]; }));
     $("elements").innerHTML = ELEM_CYCLE.map(function (e) {
