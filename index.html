@@ -6,8 +6,8 @@
 <title>천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합</title>
 <meta name="description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료). 매일 밤 12시에 새로 바뀌고, 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이, 재물·연애·건강 등 주제별 리포트와 사랑궁합까지. 절기·60갑자·대운·세운을 직접 계산하는 만세력 엔진." />
 <link rel="canonical" href="https://ujoomia79-beep.github.io/cheonbok-saju/" />
-<link rel="icon" href="favicon.ico?v=55" sizes="any" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=55" />
+<link rel="icon" href="favicon.ico?v=58" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=58" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="천복동자 — 무료 띠별 오늘의 운세 · 사주팔자 · 사랑궁합" />
 <meta property="og:description" content="생년월일 없이 바로 보는 12띠·나이별 오늘의 운세(무료), 매일 자정 갱신. 성격과 과거·현재·미래 흐름을 짚는 사주팔자 풀이와 재물·연애·건강 등 주제별 리포트, 2026년 신년운세까지." />
@@ -1411,6 +1411,144 @@
     .home { gap: 10px; }
     .big { padding: 15px 76px 13px 22px; }
   }
+
+  /* ---------- 2027 정미년 신년운세 한 줄 (오늘의 운세 화면 맨 위) ---------- */
+  .seun27 {
+    display: flex; flex-direction: column; gap: 3px;
+    padding: 11px 13px; border-radius: 6px;
+    border: 1px solid rgba(201,166,107,0.34);
+    background: linear-gradient(135deg, rgba(226,194,134,0.13) 0%, rgba(226,194,134,0.03) 60%, rgba(226,194,134,0.06) 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .seun27 b {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: Hahmlet, serif; font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-bright);
+  }
+  .seun27 b::before { content: ""; flex: 0 0 auto; width: 5px; height: 5px; background: var(--gold-bright); transform: rotate(45deg); opacity: .9; }
+  .seun27 span { font-size: 12.5px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+
+  /* ---------- 방명록 ---------- */
+  .gb-lead {
+    margin: 0; padding: 12px 14px;
+    border: 1px dashed rgba(201,166,107,0.26); border-radius: 4px;
+    background: rgba(201,166,107,0.05);
+    font-size: 13px; line-height: 1.65; color: var(--ink); word-break: keep-all;
+  }
+  .gb-warn { display: inline-block; margin-top: 3px; font-size: 12px; color: #e9b7a5; }
+  .gb-label { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.04em; }
+  .gb-opt { font-size: 11px; color: #a59880; letter-spacing: 0; }
+  .gb-form textarea.gb-text {
+    width: 100%; min-height: 96px; resize: vertical;
+    background: var(--paper-4); border: 1px solid rgba(201,166,107,0.28);
+    border-radius: 3px; color: var(--ink);
+    font-family: inherit; font-size: 14.5px; line-height: 1.65; padding: 10px 12px;
+  }
+  .gb-form textarea.gb-text:focus { outline: none; border-color: rgba(226,194,134,0.65); box-shadow: 0 0 0 3px rgba(201,166,107,0.09); }
+  .gb-form textarea.gb-text::placeholder { color: #8d8270; }
+  .gb-count { align-self: flex-end; margin-top: -4px; font-size: 11.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .gb-count.near { color: var(--gold-bright); }
+  .gb-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .gb-chip, .gb-filter {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 34px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid rgba(201,166,107,0.32); background: rgba(201,166,107,0.05);
+    color: var(--ink-soft); font-size: 12.5px; letter-spacing: 0.02em;
+    cursor: pointer; white-space: nowrap;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .gb-chip:hover, .gb-filter:hover { color: var(--gold-bright); border-color: rgba(226,194,134,0.55); }
+  .gb-chip.on, .gb-filter.on {
+    color: #22180c; border-color: #d8b878; font-weight: 700;
+    background: linear-gradient(180deg, #efd7a4 0%, #d9b676 44%, #bf9a58 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,248,228,0.45), 0 8px 18px -12px rgba(201,166,107,0.6);
+  }
+  .gb-listhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 4px; }
+  .gb-listhead h2 {
+    margin: 0; display: inline-flex; align-items: center; gap: 7px;
+    font-family: Hahmlet, serif; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink);
+  }
+  .gb-listhead h2::before { content: ""; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); opacity: .9; }
+  .gb-listhead span { font-size: 11.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .gb-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .gb-filter { height: 32px; padding: 0 11px; font-size: 12px; }
+  .gb-fc { font-size: 10.5px; opacity: .8; font-variant-numeric: tabular-nums; }
+  .gb-list { display: flex; flex-direction: column; gap: 9px; }
+  .gb-item {
+    background: linear-gradient(180deg, #342a1e, #2c2418);
+    border: 1px solid rgba(201,166,107,0.24);
+    border-left: 2px solid rgba(201,166,107,0.55);
+    border-radius: 6px; padding: 12px 13px 13px;
+    display: flex; flex-direction: column; gap: 7px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 30px -24px rgba(0,0,0,0.5);
+  }
+  .gb-item.admin { border-left-color: var(--gold-bright); background: linear-gradient(180deg, #382d20, #2e2519); }
+  .gb-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .gb-who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .gb-nick { font-family: Hahmlet, serif; font-size: 14.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--ink); word-break: break-all; }
+  .gb-role {
+    flex: 0 0 auto; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--gold-bright);
+    border: 1px solid rgba(201,166,107,0.5); border-radius: 2px; padding: 1px 5px;
+  }
+  .gb-time { flex: 0 0 auto; font-size: 11px; color: #a59880; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gb-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; }
+  .gb-badge {
+    display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em;
+    border-radius: 999px; padding: 2px 9px; border: 1px solid transparent; white-space: nowrap;
+  }
+  .gb-badge.q { color: #f0d79f; background: rgba(226,194,134,0.12); border-color: rgba(226,194,134,0.40); }
+  .gb-badge.s { color: #f1b6a3; background: rgba(224,123,100,0.12); border-color: rgba(224,123,100,0.42); }
+  .gb-badge.p { color: #a9d7b3; background: rgba(127,189,140,0.12); border-color: rgba(127,189,140,0.40); }
+  .gb-body { margin: 0; font-size: 13.5px; line-height: 1.72; color: var(--ink); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+  .gb-del { background: none; border: 0; padding: 2px 4px; font-size: 11.5px; color: #a59880; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .gb-del:hover { color: var(--seal); }
+  .gb-del.yes { color: #f1b6a3; font-weight: 600; }
+  .gb-delbox { display: inline-flex; align-items: center; gap: 6px; }
+  .gb-delask { font-size: 11.5px; color: var(--ink-soft); }
+  .gb-empty {
+    margin: 0; padding: 22px 12px; text-align: center; font-size: 12.5px; color: var(--ink-soft);
+    border: 1px dashed rgba(201,166,107,0.22); border-radius: 6px;
+  }
+  #gb-note { word-break: keep-all; }
+
+  /* ---------- v58: 첫 화면 오픈 이벤트 한 줄 배너 ---------- */
+  .openban {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; min-height: 42px; padding: 8px 12px 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(201,166,107,0.46);
+    background: linear-gradient(90deg, rgba(226,194,134,0.045) 0%, rgba(226,194,134,0.15) 50%, rgba(226,194,134,0.045) 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 14px 28px -24px rgba(0,0,0,0.6);
+    color: var(--gold-bright);
+    font-family: Hahmlet, serif; font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+    line-height: 1.2; white-space: nowrap; cursor: pointer;
+    transition: border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+  .openban .ob-star { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 14px; line-height: 1; }
+  .openban .ob-sep { color: var(--gold); opacity: .65; }
+  .openban:hover { border-color: rgba(226,194,134,0.74); color: #f6e8c8; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 24px -10px rgba(201,166,107,0.4); }
+  .openban:active { transform: translateY(1px); }
+
+  /* ---------- v58: 원국표 이미지 저장 버튼 ---------- */
+  .wk-save { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: -2px; }
+  .savecard {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 42px; padding: 0 16px; border-radius: 3px;
+    border: 1px solid rgba(201,166,107,0.48);
+    background: linear-gradient(180deg, rgba(226,194,134,0.16), rgba(201,166,107,0.05));
+    color: var(--gold-bright); font-family: Hahmlet, serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+    cursor: pointer; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+  .savecard::before { content: ""; width: 5px; height: 5px; background: var(--gold-bright); transform: rotate(45deg); opacity: .9; }
+  .savecard:hover { border-color: rgba(226,194,134,0.78); color: #f4e5c3; box-shadow: 0 0 22px -8px rgba(201,166,107,0.35); }
+  .savecard:active { transform: translateY(1px); }
+  .savecard-note { font-size: 11.5px; color: #a59880; letter-spacing: 0.02em; }
+  @media (max-width: 400px) {
+    .openban { font-size: 11.5px; letter-spacing: 0.02em; gap: 5px; padding: 8px 8px 7px; }
+    .openban .ob-star { font-size: 12px; }
+    .wk-save .savecard { flex: 1 1 100%; justify-content: center; }
+  }
 </style>
 </head>
 <body>
@@ -1426,6 +1564,7 @@
       <button type="button" class="tnav-link" data-nav="today">오늘의 운세</button>
       <button type="button" class="tnav-link" data-nav="saju">사주팔자</button>
       <button type="button" class="tnav-link" data-nav="compat">사랑궁합</button>
+      <button type="button" class="tnav-link" data-nav="board">방명록</button>
     </div>
     <button type="button" class="tnav-login" data-login>로그인</button>
     <button type="button" class="tnav-burger" id="tnav-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="tnav-drawer">☰</button>
@@ -1436,6 +1575,7 @@
     <button type="button" class="tnav-link" data-nav="today">오늘의 운세</button>
     <button type="button" class="tnav-link" data-nav="saju">사주팔자</button>
     <button type="button" class="tnav-link" data-nav="compat">사랑궁합</button>
+    <button type="button" class="tnav-link" data-nav="board">방명록</button>
   </div>
 </nav>
 
@@ -1488,6 +1628,12 @@
 
   <!-- ===== 첫 화면 ===== -->
   <section id="home" class="home">
+    <button type="button" class="openban" id="open-event-banner" aria-label="2027 정미년 오픈 기념 — 1월까지 전 메뉴 무료 공개 중, 2027 정미년 신년운세 보기">
+      <span class="ob-star" aria-hidden="true">🎊</span>
+      <span>2027 정미년 오픈 기념</span>
+      <span class="ob-sep" aria-hidden="true">·</span>
+      <span>1월까지 전 메뉴 무료 공개 중</span>
+    </button>
     <button class="big today" data-go="zodiac">
       <span class="stamp" aria-hidden="true">運</span>
       <span class="bt">띠별 오늘의 운세<span class="badge">무료</span></span>
@@ -1495,9 +1641,9 @@
     </button>
     <button class="big mine" id="my-today" type="button">
       <span class="stamp" aria-hidden="true">氣</span>
-      <span class="bt">내 오늘의 운세<span class="badge member">1월까지 무료</span></span>
+      <span class="bt">2027 정미년 신년운세<span class="badge member">1월까지 무료</span></span>
       <span class="myline" id="mt-line" hidden></span>
-      <span class="bd"><span class="l">생년월일을 한 번 넣으시면 오늘의 기운과</span> <span class="l">좋은 시간·방향을 바로 짚어 드리리다.</span></span>
+      <span class="bd"><span class="l">내 사주로 보는 2027년 새해 흐름과</span> <span class="l">오늘의 운세를 함께 짚어 드리리다.</span></span>
     </button>
     <button class="big saju" data-go="saju">
       <span class="stamp" aria-hidden="true">命</span>
@@ -1509,7 +1655,7 @@
       <span class="bt">사랑궁합</span>
       <span class="bd"><span class="l">두 사람의 생년월일을 나란히 놓으시오.</span> <span class="l">기운의 어울림과 오래 갈 결을 짚어 드리리다.</span></span>
     </button>
-    <div class="fine" id="home-fine">띠별 운세는 누구나 무료입니다. 내 오늘의 운세는 생년월일을 넣고 <span style="white-space:nowrap">1월까지 무료로 봅니다.</span><br />로그인 전에는 사이트에 다시 들어올 때마다 입력 정보가 초기화됩니다.</div>
+    <div class="fine" id="home-fine">띠별 운세는 누구나 무료입니다. 2027 정미년 신년운세는 생년월일을 넣고 <span style="white-space:nowrap">1월까지 무료로 봅니다.</span><br />로그인 전에는 사이트에 다시 들어올 때마다 입력 정보가 초기화됩니다.</div>
   </section>
 
   <!-- ===== 띠별 오늘의 운세: 12띠 선택 ===== -->
@@ -1653,6 +1799,10 @@
       <div id="saju-result" class="stack" hidden>
         <p class="birth-note" id="birth-note"></p>
         <div class="wk" id="pillars"></div>
+        <div class="wk-save">
+          <button type="button" id="save-wonguk-card" class="savecard">원국표 이미지 저장</button>
+          <span class="savecard-note" id="wonguk-card-msg" role="status" aria-live="polite">1080×1350 PNG · 카톡·인스타 공유용</span>
+        </div>
         <section class="sal-sec" id="sinsal-box" aria-labelledby="sinsal-title">
           <div class="sal-head"><b id="sinsal-title">내 신살 풀이</b><span>원국표에 드러난 신살 · 귀인</span></div>
           <p class="sal-lead">원국표에 실제로 드러난 신살만 모았습니다. 같은 신살이 여러 기둥에 있으면 한 줄로 묶고 위치를 함께 표시하니, 타고난 결을 한눈에 살펴보세요.</p>
@@ -1691,6 +1841,10 @@
     <section class="panel" id="panel-today" hidden>
       <div class="hint" id="hint-today">내 생년월일로 사주를 보면 오늘의 기운과 견줘 드립니다.</div>
       <div id="today-result" class="stack" hidden>
+        <div class="seun27" id="today-seun27" hidden>
+          <b id="today-seun27-title">2027년 정미년(丁未) 새해 흐름</b>
+          <span id="today-seun27-text"></span>
+        </div>
         <div class="card">
           <h2>오늘의 일진<span id="today-date"></span></h2>
           <div class="pillars" id="today-pillars"></div>
@@ -1769,8 +1923,9 @@
           <div id="cmp-stage-body" class="stage-body"></div>
         </div>
         <div class="share">
-          <button id="copy-compat" class="primary">사랑궁합 요약 복사</button>
-          <button id="copy-link-compat">링크 공유</button>
+          <button id="copy-compat" class="primary" type="button">사랑궁합 요약 복사</button>
+          <button id="save-compat-card" type="button">궁합 카드 이미지 저장</button>
+          <button id="copy-link-compat" type="button">링크 공유</button>
         </div>
         <div class="sharemsg" id="share-msg-compat"></div>
         <textarea class="copybox" id="copybox-compat" readonly></textarea>
@@ -1786,6 +1941,47 @@
       <span class="appbar-title" id="pd-title">정밀 리포트</span>
     </div>
     <div id="paid-detail-body" class="stack" style="margin-top:12px;"></div>
+  </section>
+
+  <!-- ===== 방명록 ===== -->
+  <section id="board" hidden>
+    <div class="appbar">
+      <button class="back" data-bback="home">← 첫 화면으로</button>
+      <span class="appbar-title">방명록</span>
+    </div>
+    <div class="stack" style="margin-top:12px;">
+      <p class="gb-lead">궁금한 점이나 바라는 기능, 응원의 한마디를 편하게 남겨 주세요.<br /><span class="gb-warn">※ 생년월일·연락처 같은 개인정보는 적지 마세요.</span></p>
+      <form class="box gb-form" id="gb-form" novalidate>
+        <div class="row">
+          <label for="gb-nick">닉네임 <span class="gb-opt">선택 · 비우면 ‘익명’</span></label>
+          <input id="gb-nick" type="text" maxlength="20" placeholder="예: 띠별 운세 보는 사람" autocomplete="off" />
+        </div>
+        <div class="row">
+          <span class="gb-label" id="gb-cat-label">분류</span>
+          <div class="gb-chips" id="gb-cats" role="radiogroup" aria-labelledby="gb-cat-label">
+            <button type="button" class="gb-chip on" data-gbcat="궁금한 점" role="radio" aria-checked="true">궁금한 점</button>
+            <button type="button" class="gb-chip" data-gbcat="기능 건의" role="radio" aria-checked="false">기능 건의</button>
+            <button type="button" class="gb-chip" data-gbcat="후기·응원" role="radio" aria-checked="false">후기·응원</button>
+          </div>
+        </div>
+        <div class="row">
+          <label for="gb-text">내용 <span class="gb-opt">최대 300자</span></label>
+          <textarea id="gb-text" class="gb-text" rows="4" maxlength="300" placeholder="궁금한 점이나 바라는 기능, 응원의 한마디를 적어 주세요."></textarea>
+          <div class="gb-count"><span id="gb-count">0</span> / 300</div>
+        </div>
+        <p class="msg" id="gb-msg" role="status" aria-live="polite"></p>
+        <button type="submit" class="go" id="gb-submit">남기기</button>
+      </form>
+      <div class="gb-listhead"><h2>방명록</h2><span id="gb-total"></span></div>
+      <div class="gb-filters" id="gb-filters" role="tablist" aria-label="방명록 분류 필터">
+        <button type="button" class="gb-filter on" data-gbfilter="전체" role="tab" aria-selected="true">전체<span class="gb-fc"></span></button>
+        <button type="button" class="gb-filter" data-gbfilter="궁금한 점" role="tab" aria-selected="false">궁금한 점<span class="gb-fc"></span></button>
+        <button type="button" class="gb-filter" data-gbfilter="기능 건의" role="tab" aria-selected="false">기능 건의<span class="gb-fc"></span></button>
+        <button type="button" class="gb-filter" data-gbfilter="후기·응원" role="tab" aria-selected="false">후기·응원<span class="gb-fc"></span></button>
+      </div>
+      <div class="gb-list" id="gb-list"></div>
+      <p class="fine" id="gb-note">※ 현재는 이 기기에만 저장되는 시안이며, 정식 연동 후 다른 방문자와 함께 보입니다.</p>
+    </div>
   </section>
 </div>
 
@@ -2834,58 +3030,58 @@ var TG_FLAVOR = {
   "편인": "상대는 나와 다른 시선을 가진, 신비로운 매력의 사람입니다.",
   "정인": "상대는 나를 아껴 주고 배우게 하는 사람입니다."
 };
-/* 오늘의 십신별 톤 */
+/* 오늘의 십신별 톤 (현실적·구체적 풀이, 결합 시 200자 이내) */
 var TODAY_TG = {
   "비견": { adj: 2,
-    total: "내 페이스로 밀고 나가기 좋은 날입니다. 남의 속도에 맞추지 말고 내 일을 정리하세요.",
-    money: "동료·친구와의 비용은 미리 나눠 두면 탈이 없습니다.",
-    love: "친구처럼 편하게 말하는 태도가 매력으로 보입니다.",
-    health: "무리한 승부욕은 어깨·관절에 부담이 됩니다." },
+    total: "남의 눈치나 속도에 맞추기보다 내 순서대로 밀고 나가기 좋은 날입니다. 혼자 집중해야 끝나는 업무나 개인 정리를 오전에 먼저 치우면 마음이 가볍고 하루 리듬이 흔들리지 않습니다.",
+    money: "동료나 친구와 같이 쓰는 밥값·모임비는 그 자리에서 바로 나눠 두는 편이 깔끔합니다. 비슷해 보이는 물건을 가격만 보고 비교하면 오히려 불필요한 지출로 이어질 수 있습니다.",
+    love: "꾸며낸 말보다 친구처럼 편하게 건네는 안부 한마디가 더 잘 먹힙니다. 먼저 연락을 기다리기보다 가벼운 근황을 보내면 분위기가 자연스럽게 풀립니다.",
+    health: "남보다 더 버티려다 어깨나 허리, 관절에 무리가 가기 쉽습니다. 운동이나 집안일을 할 때는 강도를 한 단계 낮추고, 중간에 짧게 스트레칭을 끼워 넣으세요." },
   "겁재": { adj: -4,
-    total: "경쟁과 지출이 겹치기 쉬운 날입니다. 큰 결정은 하루 미루세요.",
-    money: "충동지출·보증·빌려주기는 오늘만큼은 피하세요.",
-    love: "자존심 싸움으로 번지지 않게 한 발 물러서세요.",
-    health: "과로와 무리한 운동은 근육·관절을 상하게 합니다." },
+    total: "비교 심리가 올라오고 예상치 못한 지출이나 경쟁 상황이 겹치기 쉬운 날입니다. 급하게 결론을 내리거나 승부를 보려 하지 말고, 큰 결정과 큰돈이 걸린 약속은 하루만 미뤄 보세요.",
+    money: "충동 구매, 지인 보증, 급하게 부탁받은 돈 거래는 오늘만큼은 정중히 넘기는 게 안전합니다. 할인이나 마감 임박 문구에 흔들리지 말고 하루 뒤에 다시 살펴보세요.",
+    love: "사소한 말다툼이 자존심 싸움으로 번지기 쉽습니다. 내가 맞다는 걸 끝까지 증명하려 들지 말고, 한 발 물러서서 상대 이야기를 끝까지 들어 주면 금방 잠잠해집니다.",
+    health: "체력을 과신해 무리하면 근육통이나 피로가 오래 남습니다. 야근이나 고강도 운동은 피하고, 퇴근 후 따뜻한 물로 씻고 일찍 쉬는 쪽이 훨씬 남는 선택입니다." },
   "식신": { adj: 6,
-    total: "먹고 만들고 표현하기 좋은 날입니다. 몸이 가벼운 쪽으로 움직이세요.",
-    money: "아이디어가 그대로 돈이 되는 날이니 떠오른 것을 적어 두세요.",
-    love: "웃는 얼굴이 오늘의 가장 큰 매력입니다.",
-    health: "식사·소화 컨디션이 좋아 몸이 편안합니다." },
+    total: "마음이 한결 여유롭고 표현력도 잘 살아나는 날입니다. 맛있는 걸 챙겨 먹고, 만들고 싶었던 결과물이나 미뤄 둔 정리에 손을 대면 생각보다 훨씬 수월하게 속도가 붙습니다.",
+    money: "일상에서 떠오른 작은 아이디어가 의외의 수입이나 기회로 이어질 수 있습니다. 그럴듯한 생각은 메모해 두고, 기분 좋다고 밥값이나 선물을 과하게 쓰지만 않으면 탄탄합니다.",
+    love: "별다른 말재주보다 웃는 얼굴과 여유 있는 태도가 가장 큰 매력이 됩니다. 좋아하는 사람과 식사나 카페 약속을 잡으면 대화가 끊기지 않고 편안하게 흘러갑니다.",
+    health: "전반적인 식사와 소화 컨디션이 좋은 편이라 몸이 비교적 가볍습니다. 다만 맛있다고 과식하거나 늦은 밤에 간식을 찾으면 다음 날 아침이 무거워질 수 있습니다." },
   "상관": { adj: 3,
-    total: "재주가 눈에 띄는 날입니다. 다만 말이 앞서면 얻은 것도 잃습니다.",
-    money: "부수입 아이디어는 좋지만 과장된 제안은 피하세요.",
-    love: "솔직함은 통하지만 직설은 독이 됩니다.",
-    health: "목·기관지·피부가 예민해질 수 있으니 물을 자주 드세요." },
+    total: "재주와 아이디어가 눈에 띄고 남들보다 한 발 빠르게 핵심을 짚어 내는 날입니다. 다만 흥분해서 말이 앞서면 공들여 얻은 신뢰까지 깎일 수 있으니, 할 말은 한 번 걸러서 전하세요.",
+    money: "부수입이나 새 일거리 아이디어가 잘 떠오르지만, 당장 크게 벌 것처럼 들리는 제안은 한 번 더 따져 보세요. 결제나 계약 전에는 조건과 환불 규정부터 꼼꼼히 확인하는 게 유리합니다.",
+    love: "솔직한 표현은 매력이 되지만, 뼈 있는 직설이나 무심한 농담은 상대 마음에 오래 남습니다. 불만이나 부탁은 따지기보다 내 기분을 차분하게 설명하는 쪽이 훨씬 잘 통합니다.",
+    health: "말을 많이 하거나 신경을 쓰면서 목·기관지·피부가 예민해지기 쉽습니다. 찬 음료나 자극적인 음식은 줄이고, 미지근한 물을 자주 마시며 건조한 곳에서는 휴식을 챙기세요." },
   "편재": { adj: 5,
-    total: "바깥 활동·영업·네트워킹에 유리한 날입니다.",
-    money: "뜻밖의 수입이 생길 수 있지만 크게 쓰면 그대로 나갑니다.",
-    love: "새로운 만남과 소개에 기회가 있습니다.",
-    health: "술자리·야식은 다음날로 미루세요." },
+    total: "가만히 앉아 있기보다 사람을 만나고 움직일수록 기회가 생기는 날입니다. 바깥 일정이나 연락, 새로운 일의 제안을 넓게 받아 보되, 체력과 시간이 새지 않게 우선순위는 분명히 두세요.",
+    money: "뜻밖의 보너스, 환급, 할인처럼 생각지 못한 돈이 들어올 여지가 있습니다. 다만 기분이 들떠 크게 쓰면 들어온 만큼 금방 빠져나가니, 남는 돈은 바로 따로 묶어 두세요.",
+    love: "새로운 모임이나 지인 소개, 우연한 자리에서 좋은 인연과 연결되기 쉽습니다. 처음 보는 사람에게도 밝게 먼저 말을 건네면 의외로 대화가 빠르게 가까워집니다.",
+    health: "일정이 길어지며 술자리나 늦은 야식으로 이어지기 쉽습니다. 몸이 괜찮아 보여도 다음 날 컨디션이 확 떨어질 수 있으니, 밤늦은 음식과 음주는 적당한 선에서 끊으세요." },
   "정재": { adj: 5,
-    total: "차분하게 실속을 챙기기 좋은 날입니다.",
-    money: "저축·정산·청구·계약 확인에 좋습니다.",
-    love: "한결같은 태도가 신뢰를 쌓습니다.",
-    health: "규칙적인 식사가 오늘의 보약입니다." },
+    total: "요란한 한 방보다 차분하게 실속을 챙기기 딱 좋은 날입니다. 밀려 있던 업무 정리, 영수증·정산 확인, 생활 루틴 점검처럼 눈에 보이는 마무리에 힘을 쓰면 하루가 아주 든든해집니다.",
+    money: "저축 계획 점검, 카드값·공과금 정산, 받을 돈 청구, 계약 조건 확인에 유리한 흐름입니다. 작은 금액이라도 새는 고정지출을 하나 찾아 정리하면 체감 효과가 큽니다.",
+    love: "화려한 이벤트보다 약속 시간을 지키고 작은 일을 기억해 주는 한결같음이 신뢰를 쌓습니다. 연인이나 가족에게 고맙다는 말을 구체적으로 전해 보세요.",
+    health: "컨디션의 큰 기복 없이 안정적인 흐름입니다. 끼니를 거르거나 불규칙하게 먹지 말고 정해진 시간에 가볍게 챙겨 먹는 규칙적인 식사가 오늘의 가장 확실한 보약입니다." },
   "편관": { adj: -2,
-    total: "압박과 책임이 몰리는 날입니다. 하나씩 처리하세요.",
-    money: "지출을 통제하고 계약서는 한 번 더 읽으세요.",
-    love: "상대의 기분을 먼저 살피면 부딪힘이 줄어듭니다.",
-    health: "긴장으로 두통·혈압이 오를 수 있으니 중간중간 숨을 고르세요." },
+    total: "주변의 기대나 급한 업무, 책임져야 할 일이 한꺼번에 몰리기 쉬운 날입니다. 다 한 번에 해결하려 애쓰지 말고 가장 급한 것부터 하나씩 체크하며 속도를 조절해야 실수가 없습니다.",
+    money: "갑자기 나가는 수리비·경조사비·약속 비용이 생길 수 있습니다. 오늘은 불필요한 지출을 줄이고, 결제 버튼이나 계약서 서명 전에는 금액과 기간을 한 번 더 눈으로 확인하세요.",
+    love: "내 일에 신경 쓰다 보니 말투가 무뚝뚝해져 상대가 서운해할 수 있습니다. 대화 시작 전에 상대 기분과 컨디션을 먼저 물어보면 불필요한 부딪힘을 크게 줄일 수 있습니다.",
+    health: "긴장이 쌓이며 두통, 눈 피로, 혈압 상승 같은 신호가 오기 쉽습니다. 중간중간 자리에서 일어나 깊게 숨을 고르고, 카페인은 오후 늦게까지 늘리지 않는 편이 좋습니다." },
   "정관": { adj: 4,
-    total: "규칙과 신뢰로 인정받는 날입니다. 공적인 일을 처리하기 좋습니다.",
-    money: "급여·계약·관공서 업무가 잘 풀립니다.",
-    love: "예의와 약속을 지키는 모습이 매력으로 보입니다.",
-    health: "자세와 허리를 바르게 하면 피로가 덜합니다." },
+    total: "약속과 원칙을 지키는 태도가 자연스럽게 인정받는 날입니다. 보고서 제출, 관공서·은행 업무, 공식적인 문의나 면담처럼 격식과 신뢰가 중요한 일을 오늘 처리하면 매끄럽게 풀립니다.",
+    money: "급여·정산·서류 처리·공적인 지원 신청처럼 정해진 절차로 움직이는 돈 문제가 잘 풀립니다. 무리한 투자보다 지금 가진 자금의 안정성과 만기 일정을 살피는 데 어울립니다.",
+    love: "예의 바른 태도와 책임감 있는 모습이 상대에게 큰 안정감을 줍니다. 애매하게 미뤄 둔 약속이나 답장이 있다면 오늘 안으로 분명하게 정리해 두면 호감이 올라갑니다.",
+    health: "오래 같은 자세로 앉아 있거나 고개를 숙이고 있으면 허리와 목에 피로가 쌓입니다. 의자 등받이를 바르게 맞추고 한 시간에 한 번씩 가볍게 몸을 펴 주세요." },
   "편인": { adj: 1,
-    total: "혼자 파고들기 좋은 날입니다. 다만 큰 결정은 미루세요.",
-    money: "정보를 모으기 좋고, 새 수입보다 정리에 어울립니다.",
-    love: "생각이 많아 오해가 생기기 쉬우니 한마디 더 하세요.",
-    health: "수면이 부족하면 하루가 무너집니다. 일찍 눕는 게 이득입니다." },
+    total: "머릿속 생각이 깊어지고 혼자 파고들기 좋은 날입니다. 공부, 자료 조사, 복잡한 문제 분석에는 강점이 있지만, 생각이 지나치면 결정이 늦어지니 중요한 선택은 하루 미루세요.",
+    money: "당장 새 수입을 쫓기보다 시세·정보를 모으고 조건을 비교하기에 더 알맞은 날입니다. 주변 말만 듣고 성급하게 옮기기보다 직접 숫자를 확인하며 정리하는 쪽이 이득입니다.",
+    love: "혼자 앞서서 상대를 짐작하다 사소한 오해가 생기기 쉽습니다. 속으로만 생각하지 말고 궁금한 점이나 내 마음을 부드럽게 한마디 더 덧붙여 말해 주세요.",
+    health: "밤늦게까지 생각이나 스마트폰을 붙들다 수면이 부족해지기 쉽습니다. 잠을 줄이면 다음 날 하루 전체가 무거워지니, 오늘은 평소보다 일찍 눕는 게 가장 큰 이득입니다." },
   "정인": { adj: 4,
-    total: "배움과 도움을 받는 날입니다. 누군가의 조언이 길을 열어 줍니다.",
-    money: "공부·자격·문서에서 이득이 있습니다.",
-    love: "따뜻한 말 한마디가 관계를 살립니다.",
-    health: "휴식이 오늘의 보약입니다." }
+    total: "배움과 조언, 따뜻한 도움이 자연스럽게 따라오는 날입니다. 혼자 끙끙대던 일도 경험 있는 사람에게 가볍게 물어보면 의외로 빨리 답이 보이니, 도움 요청을 망설이지 마세요.",
+    money: "공부, 자격증, 문서 정리, 정보 확인처럼 실력을 쌓거나 준비하는 데 쓰는 돈이 나중에 돌아옵니다. 무리한 단기 수익보다 믿을 만한 조언과 공식 자료를 기준으로 삼으세요.",
+    love: "계산 없는 따뜻한 말 한마디와 공감이 관계를 부드럽게 살립니다. 바쁜 상대에게 답장을 재촉하기보다 응원 메시지를 가볍게 남기면 마음이 편해집니다.",
+    health: "몸과 마음을 차분히 채워 주기 좋은 흐름입니다. 억지로 에너지를 끌어 쓰기보다 따뜻한 차나 식사로 속을 달래고, 짧은 낮잠이나 이른 취침으로 충분히 쉬어 주세요." }
 };
 
 /* ==================== 띠별·나이별 오늘의 운세 ==================== */
@@ -3415,17 +3611,47 @@ function analyzeToday(chart, now, luckyElem) {
   love = clamp(love, 10, 97);
   health = clamp(health, 10, 97);
 
-  var relParts = [];
-  rel.hap.slice(0, 2).forEach(function (x) { relParts.push("오늘 기운이 내 사주의 " + x + "와 잘 맞물려 일이 부드럽게 풀립니다."); });
-  rel.sam.forEach(function (x) { relParts.push("오늘 기운이 내 사주의 " + x + "와 크게 뭉쳐 힘이 살아납니다."); });
-  rel.chung.slice(0, 2).forEach(function (x) { relParts.push("오늘 기운이 내 사주의 " + x + "와 부딪혀 예상 밖의 변수와 감정 기복이 생기기 쉽습니다."); });
-  rel.hyeong.slice(0, 2).forEach(function (x) { relParts.push("오늘 기운이 내 사주의 " + x + "와 걸려 말이 꼬이거나 잔소리가 오가기 쉽습니다."); });
-  if (!relParts.length) relParts.push("오늘은 내 사주와 특별히 부딪히거나 엮이는 자리가 없어 담백하게 흘러갑니다.");
+  function cap200(text) {
+    var s = String(text || "").replace(/\s+/g, " ").trim();
+    if (s.length <= 200) return s;
+    var cut = s.slice(0, 200);
+    var dot = Math.max(cut.lastIndexOf("."), cut.lastIndexOf("!"), cut.lastIndexOf("?"));
+    if (dot >= 100) return cut.slice(0, dot + 1).trim();
+    return cut.slice(0, 199).trim() + "…";
+  }
 
-  var totalText = tgS.total + " " + relParts.join(" ");
-  var loveText = tgS.love + " " + (hapN ? "오늘은 사람을 만나고 표현하기 좋은 흐름입니다." : (chungN ? "가까운 사람과 말이 엇갈릴 수 있으니 한 박자 늦게 대답하세요." : ""));
-  var healthText = tgS.health + " " + (ctrl ? "오늘 기운이 나를 누르는 날이라 컨디션이 처지기 쉬우니 무리하지 마세요." : (gen ? "오늘 기운이 나를 밀어 줘서 회복이 빠릅니다." : ""));
-  var moneyText = tgS.money + " " + (money >= 75 ? "들어오는 돈이 있는 날이니 미뤄 둔 청구·정산을 처리하세요." : (money <= 42 ? "오늘은 돈이 나가는 쪽이 강합니다. 지갑을 닫아 두는 게 이득입니다." : ""));
+  var relLines = [];
+  if (rel.hap.length) relLines.push("주변과 호흡이 잘 맞아 미뤄 둔 일을 풀기 좋습니다.");
+  if (rel.sam.length) relLines.push("뜻이 맞는 사람이나 흐름이 모여 추진력이 살아납니다.");
+  if (rel.chung.length) relLines.push("예상 밖 일정 변화나 감정 기복이 생길 수 있어 시간 여유를 두세요.");
+  if (rel.hyeong.length) relLines.push("말이 꼬이거나 오해가 생기기 쉬워 중요한 얘기는 한 번 더 확인하세요.");
+  if (!relLines.length) relLines.push("큰 충돌 없이 담백하게 흘러가니 계획한 일을 차근차근 마무리하기 좋습니다.");
+
+  // 총운: 핵심 1~2문장 + 오늘의 관계/흐름(중복 없이)을 200자 이내로 구성
+  var totalBase = tgS.total;
+  var totalText = cap200(totalBase + " " + relLines.slice(0, 2).join(" "));
+  // 총운이 200자를 넘어 관계 문장이 잘리지 않도록 조정
+  if ((totalBase + " " + relLines.slice(0, 2).join(" ")).length > 200) {
+    totalText = cap200(totalBase + " " + relLines[0]);
+  }
+  if ((totalBase + " " + relLines[0]).length > 200) {
+    var baseFirst = totalBase.split(". ")[0].replace(/\.?$/, ".");
+    totalText = cap200(baseFirst + " " + relLines.slice(0, 2).join(" "));
+  }
+
+  var moneyAdd = money >= 75
+    ? "받을 돈이나 정산할 일이 있다면 오늘 챙겨 두세요."
+    : (money <= 54 ? "계획에 없던 결제와 충동 지출은 하루만 미뤄 보세요." : "큰돈보다 자잘한 고정지출을 점검하면 알찬 하루가 됩니다.");
+  var loveAdd = love >= 75
+    ? "먼저 안부를 전하거나 만남을 잡기에 좋은 흐름입니다."
+    : (love <= 54 ? "가까운 사람과 말이 엇갈릴 수 있으니 한 박자 늦게 답하세요." : "사소한 표현이라도 마음을 분명히 전해 두면 편해집니다.");
+  var healthAdd = health >= 75
+    ? "컨디션이 좋은 편이니 가벼운 산책으로 리듬을 살려 보세요."
+    : (health <= 54 ? "피로가 쌓이기 쉬운 날이니 밤늦은 일정은 줄이고 일찍 쉬세요." : "물과 휴식을 틈틈이 챙기면 무난하게 지나갑니다.");
+
+  var moneyText = cap200(tgS.money + " " + moneyAdd);
+  var loveText = cap200(tgS.love + " " + loveAdd);
+  var healthText = cap200(tgS.health + " " + healthAdd);
 
   var weekdays = ["일","월","화","수","목","금","토"];
   var dateLabel = y + "년 " + m + "월 " + d + "일 (" + weekdays[now.getDay()] + ")";
@@ -6853,7 +7079,7 @@ function renderPaidDetail(c, key) {
 
   function showScreen(name) {
     state.screen = name;
-    ["home", "app", "zodiac-home", "zodiac-detail", "paid-detail"].forEach(function (k) {
+    ["home", "app", "zodiac-home", "zodiac-detail", "paid-detail", "board"].forEach(function (k) {
       var el = $(k);
       if (el) el.hidden = (k !== name);
     });
@@ -6935,6 +7161,7 @@ function renderPaidDetail(c, key) {
     if (r.z) state.zodiac = r.z;
     if (r.s === "zodiac-home") { openZodiacHome(); return; }
     if (r.s === "zodiac-detail" && r.z) { openZodiac(r.z); return; }
+    if (r.s === "board") { openBoard(); return; }
     if (r.s === "app" || r.s === "paid-detail") {
       state.view = (r.v === "result" && state.chart) ? "result"
         : (r.v === "cinput" && state.chart ? "cinput" : "input");
@@ -7104,6 +7331,27 @@ function renderPaidDetail(c, key) {
     else advice.push("크게 벌이기보다 하던 일을 마무리하는 데 힘을 쓰면 좋습니다.");
     advice.push("오늘은 " + t.lucky.elem + " 기운(색 " + t.lucky.color + ", 숫자 " + t.lucky.number + ", " + t.lucky.time + ", " + t.lucky.direction + ")을 곁에 두면 기운이 보탬이 됩니다.");
     $("today-advice").textContent = advice.join(" ");
+
+    /* 2027 정미년 신년운세 한 줄 — 만세력 세운(2027년) 값을 그대로 읽어 만든다 */
+    var s27 = null;
+    for (var s27i = 0; s27i < c.seun.length; s27i++) { if (c.seun[s27i].year === 2027) { s27 = c.seun[s27i]; break; } }
+    var box27 = $("today-seun27");
+    if (box27) {
+      if (s27) {
+        var t27 = $("today-seun27-title"), x27 = $("today-seun27-text");
+        if (t27) t27.textContent = s27.year + "년 " + s27.kor + "년(" + s27.hanja + ") 새해 흐름";
+        if (x27) {
+          var a27 = TEN_GOD_INFO[s27.stem_tg][0] + "(" + s27.stem_tg + ")";
+          var b27 = TEN_GOD_INFO[s27.branch_tg][0] + "(" + s27.branch_tg + ")";
+          x27.textContent = s27.stem_tg === s27.branch_tg
+            ? "내 사주로 보면 하늘과 땅 모두 " + a27 + " 기운이 들어오는 해입니다."
+            : "내 사주로 보면 하늘 쪽은 " + a27 + ", 땅 쪽은 " + b27 + " 기운이 들어오는 해입니다.";
+        }
+        box27.hidden = false;
+      } else {
+        box27.hidden = true;
+      }
+    }
 
     $("hint-today").hidden = true;
     $("today-result").hidden = false;
@@ -7785,6 +8033,401 @@ function renderPaidDetail(c, key) {
     ].join("\n");
   }
 
+  /* ---------- v58: 이미지 저장 카드 (1080×1350 · 순수 canvas, 외부 라이브러리 없음) ---------- */
+  var CARD_W = 1080, CARD_H = 1350;
+  var CARD_SERIF = "Hahmlet, 'Nanum Myeongjo', Georgia, serif";
+  var CARD_SANS = "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+  var CARD_EL = { "목": "#8fc79d", "화": "#f09a82", "토": "#dfb972", "금": "#cdc7bc", "수": "#8ec1ea" };
+  var CARD_HZ = { "목": "木", "화": "火", "토": "土", "금": "金", "수": "水" };
+  var cardFontsDone = false;
+
+  function cardRound(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* 먹색 바탕 · 위쪽 금빛 광 · 금박 이중 테두리 · 옅은 종이 결(매번 같은 값) */
+  function cardCanvas() {
+    var cv = document.createElement("canvas");
+    cv.width = CARD_W; cv.height = CARD_H;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = "#221a14";
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+    var g = ctx.createRadialGradient(540, -60, 40, 540, -60, 980);
+    g.addColorStop(0, "rgba(226,194,134,0.24)");
+    g.addColorStop(0.42, "rgba(226,194,134,0.07)");
+    g.addColorStop(1, "rgba(226,194,134,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    var g2 = ctx.createRadialGradient(880, 1260, 30, 880, 1260, 700);
+    g2.addColorStop(0, "rgba(212,101,79,0.13)");
+    g2.addColorStop(1, "rgba(212,101,79,0)");
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    var g3 = ctx.createLinearGradient(0, 0, 0, CARD_H);
+    g3.addColorStop(0, "rgba(0,0,0,0)");
+    g3.addColorStop(1, "rgba(0,0,0,0.26)");
+    ctx.fillStyle = g3; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    var seed = 20261231;
+    function rnd() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
+    for (var i = 0; i < 1400; i++) {
+      ctx.fillStyle = "rgba(236,224,205," + (0.012 + rnd() * 0.03).toFixed(3) + ")";
+      var nx = rnd() * CARD_W, ny = rnd() * CARD_H, ns = rnd() * 2.4 + 0.6;
+      ctx.fillRect(nx, ny, ns, ns);
+    }
+    ctx.strokeStyle = "rgba(201,166,107,0.62)"; ctx.lineWidth = 3;
+    cardRound(ctx, 32, 32, CARD_W - 64, CARD_H - 64, 28); ctx.stroke();
+    ctx.strokeStyle = "rgba(201,166,107,0.24)"; ctx.lineWidth = 1.5;
+    cardRound(ctx, 46, 46, CARD_W - 92, CARD_H - 92, 20); ctx.stroke();
+    return { cv: cv, ctx: ctx };
+  }
+
+  /* 글자 사이를 띄워 가운데 정렬 (자간을 지원하지 않는 브라우저에서도 같게) */
+  function cardSpaced(ctx, text, cx, y, spacing) {
+    var total = 0, i, ws = [];
+    for (i = 0; i < text.length; i++) {
+      ws.push(ctx.measureText(text[i]).width);
+      total += ws[i] + (i < text.length - 1 ? spacing : 0);
+    }
+    var x = cx - total / 2;
+    var al = ctx.textAlign;
+    ctx.textAlign = "left";
+    for (i = 0; i < text.length; i++) { ctx.fillText(text[i], x, y); x += ws[i] + spacing; }
+    ctx.textAlign = al;
+  }
+
+  function cardWrap(ctx, text, maxW) {
+    var out = [], cur = "";
+    String(text || "").split(/\s+/).forEach(function (word) {
+      if (!word) return;
+      var test = cur ? cur + " " + word : word;
+      if (ctx.measureText(test).width <= maxW) { cur = test; return; }
+      if (cur) { out.push(cur); cur = ""; }
+      if (ctx.measureText(word).width <= maxW) { cur = word; return; }
+      var chunk = "";
+      for (var i = 0; i < word.length; i++) {
+        if (chunk && ctx.measureText(chunk + word[i]).width > maxW) { out.push(chunk); chunk = ""; }
+        chunk += word[i];
+      }
+      cur = chunk;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function cardFitFont(ctx, text, weight, family, size, maxW, minSize) {
+    var s = size;
+    while (s > minSize) {
+      ctx.font = weight + " " + s + "px " + family;
+      if (ctx.measureText(text).width <= maxW) break;
+      s -= 2;
+    }
+    return s;
+  }
+
+  function cardHeader(ctx, sub) {
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(201,166,107,0.88)";
+    ctx.font = "500 25px " + CARD_SERIF;
+    cardSpaced(ctx, "天福童子", 540, 112, 12);
+    ctx.fillStyle = "#e6c68c";
+    ctx.font = "700 84px " + CARD_SERIF;
+    cardSpaced(ctx, "천복동자", 540, 214, 16);
+    ctx.fillStyle = "#ece0cd";
+    ctx.font = "500 32px " + CARD_SERIF;
+    cardSpaced(ctx, sub, 540, 272, 7);
+    ctx.strokeStyle = "rgba(201,166,107,0.42)"; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(300, 308); ctx.lineTo(516, 308);
+    ctx.moveTo(564, 308); ctx.lineTo(780, 308);
+    ctx.stroke();
+    ctx.save(); ctx.translate(540, 308); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = "#e2c07a"; ctx.fillRect(-5, -5, 10, 10);
+    ctx.restore();
+  }
+
+  /* 낙관 인장 (運·命·緣) */
+  function cardSeal(ctx, ch, cx, cy, size) {
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(-0.09);
+    ctx.fillStyle = "rgba(188,64,50,0.94)";
+    cardRound(ctx, -size / 2, -size / 2, size, size, 12); ctx.fill();
+    ctx.strokeStyle = "rgba(245,220,172,0.72)"; ctx.lineWidth = 3;
+    cardRound(ctx, -size / 2 + 6, -size / 2 + 6, size - 12, size - 12, 8); ctx.stroke();
+    ctx.fillStyle = "#f4e2c0";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "700 " + Math.round(size * 0.54) + "px " + CARD_SERIF;
+    ctx.fillText(ch, 0, 3);
+    ctx.restore();
+    ctx.textBaseline = "alphabetic";
+  }
+
+  function cardFooter(ctx) {
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.strokeStyle = "rgba(201,166,107,0.36)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(300, 1218); ctx.lineTo(532, 1218);
+    ctx.moveTo(548, 1218); ctx.lineTo(780, 1218); ctx.stroke();
+    ctx.save(); ctx.translate(540, 1218); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = "rgba(226,194,120,0.9)"; ctx.fillRect(-4, -4, 8, 8); ctx.restore();
+    ctx.fillStyle = "#d8b878";
+    ctx.font = "500 30px " + CARD_SERIF;
+    cardSpaced(ctx, "2027 정미년 무료 · 천복동자", 540, 1272, 4);
+  }
+
+  /* 카드에 넣을 생년월일시 한 줄 (이름은 넣지 않는다) */
+  function cardBirthLine(b) {
+    if (!b) return "";
+    var hh = b.hour === null ? "시간 모름" : (b.hour < 10 ? "0" + b.hour : b.hour) + "시" + (b.minute ? " " + b.minute + "분" : "");
+    var g = b.gender === "female" ? "여" : "남";
+    var sy = b.y, sm = b.m, sd = b.d;
+    var lunar = "";
+    if (b.cal && b.cal !== "solar" && b.solar) {
+      sy = b.solar.y; sm = b.solar.m; sd = b.solar.d;
+      lunar = (b.cal === "lunarLeap" ? "음력 윤" : "음력 ") + b.y + ". " + b.m + ". " + b.d + " → ";
+    }
+    return lunar + "양력 " + sy + "년 " + sm + "월 " + sd + "일 " + hh + " · " + g;
+  }
+
+  function drawWongukCard(c, b) {
+    var cc = cardCanvas(), ctx = cc.ctx;
+    cardHeader(ctx, "원국표 · 四柱原局");
+    cardSeal(ctx, "命", 912, 132, 96);
+
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    var birthTxt = cardBirthLine(b);
+    cardFitFont(ctx, birthTxt, "500", CARD_SANS, 34, 860, 22);
+    ctx.fillStyle = "#ece0cd";
+    ctx.fillText(birthTxt, 540, 368);
+
+    var dm = c.day_master;
+    ctx.fillStyle = "#c9a66b";
+    ctx.font = "500 28px " + CARD_SERIF;
+    cardSpaced(ctx, "일간 " + dm.stem + dm.element + " · " + STEM_INFO[dm.stem][0] + " · " + c.strength, 540, 418, 3);
+
+    var W = wonkukData(c);
+    var cols = W.cols, n = cols.length;
+    var gap = 24, cw = 196, x0 = (CARD_W - (n * cw + (n - 1) * gap)) / 2;
+    var panelTop = 520, panelH = 516;
+    var dayElem = STEM_ELEM[W.dayP.s], dayYang = STEM_YANG[W.dayP.s];
+    cols.forEach(function (p, i) {
+      var x = x0 + i * (cw + gap);
+      var isMe = p.label === "일";
+      ctx.fillStyle = isMe ? "rgba(226,194,134,0.10)" : "rgba(201,166,107,0.045)";
+      cardRound(ctx, x, panelTop, cw, panelH, 16); ctx.fill();
+      ctx.strokeStyle = isMe ? "rgba(226,194,134,0.72)" : "rgba(201,166,107,0.28)";
+      ctx.lineWidth = isMe ? 2.5 : 1.5;
+      cardRound(ctx, x, panelTop, cw, panelH, 16); ctx.stroke();
+
+      var cx = x + cw / 2;
+      ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = isMe ? "#f1d79f" : "#e2c07a";
+      ctx.font = "700 32px " + CARD_SERIF;
+      ctx.fillText(WK_COL_LABEL[p.label], cx, panelTop + 46);
+      ctx.fillStyle = "rgba(193,180,157,0.85)";
+      ctx.font = "400 20px " + CARD_SANS;
+      ctx.fillText("(" + p.kor + ")", cx, panelTop + 74);
+
+      ctx.fillStyle = isMe ? "#e2c07a" : "#c1b49d";
+      ctx.font = "600 25px " + CARD_SANS;
+      ctx.fillText(isMe ? "일간 · 나" : tenGod(dayElem, dayYang, STEM_ELEM[p.s], STEM_YANG[p.s]), cx, panelTop + 114);
+
+      var ts = 152, tx = cx - ts / 2, ty = panelTop + 132;
+      ctx.fillStyle = isMe ? "rgba(226,194,134,0.14)" : "rgba(0,0,0,0.18)";
+      cardRound(ctx, tx, ty, ts, ts, 14); ctx.fill();
+      ctx.strokeStyle = isMe ? "rgba(226,194,134,0.55)" : "rgba(201,166,107,0.22)"; ctx.lineWidth = 1.5;
+      cardRound(ctx, tx, ty, ts, ts, 14); ctx.stroke();
+      ctx.fillStyle = CARD_EL[p.stem_elem] || "#ece0cd";
+      ctx.font = "700 108px " + CARD_SERIF;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(p.stem, cx, ty + ts / 2 + 6);
+
+      var by = ty + ts + 16;
+      ctx.fillStyle = "rgba(0,0,0,0.18)";
+      cardRound(ctx, tx, by, ts, ts, 14); ctx.fill();
+      ctx.strokeStyle = "rgba(201,166,107,0.22)"; ctx.lineWidth = 1.5;
+      cardRound(ctx, tx, by, ts, ts, 14); ctx.stroke();
+      ctx.fillStyle = CARD_EL[p.branch_elem] || "#ece0cd";
+      ctx.font = "700 108px " + CARD_SERIF;
+      ctx.fillText(p.branch, cx, by + ts / 2 + 6);
+
+      ctx.textBaseline = "alphabetic";
+      var main = hiddenMainStem(p.branch);
+      var mi = STEMS.indexOf(main);
+      ctx.fillStyle = "#c1b49d";
+      ctx.font = "600 25px " + CARD_SANS;
+      ctx.fillText(tenGod(dayElem, dayYang, STEM_ELEM[mi], STEM_YANG[mi]), cx, by + ts + 44);
+    });
+
+    /* 오행 한 줄 */
+    var parts = [{ t: "오행", c: "#e2c07a" }];
+    ELEM_CYCLE.forEach(function (e) { parts.push({ t: CARD_HZ[e] + " " + (c.elements[e] || 0), c: CARD_EL[e] }); });
+    ctx.font = "700 30px " + CARD_SERIF;
+    ctx.textBaseline = "alphabetic";
+    var sepW = 34;
+    var ws = parts.map(function (it) { return ctx.measureText(it.t).width; });
+    var totalW = ws.reduce(function (a, w) { return a + w; }, 0) + sepW * (parts.length - 1);
+    var px = 540 - totalW / 2;
+    ctx.textAlign = "left";
+    parts.forEach(function (it, i) {
+      ctx.fillStyle = it.c;
+      ctx.fillText(it.t, px, 1098);
+      px += ws[i];
+      if (i < parts.length - 1) {
+        ctx.fillStyle = "rgba(201,166,107,0.55)";
+        ctx.fillText("·", px + 12, 1098);
+        px += sepW;
+      }
+    });
+
+    /* 보완 기운 · 월령 · 천을귀인 한 줄 */
+    var luck = luckyElement(c);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(193,180,157,0.9)";
+    ctx.font = "500 26px " + CARD_SERIF;
+    cardSpaced(ctx, "보완 기운 " + CARD_HZ[luck] + "(" + ELEM_KOR[luck] + ") · 월령 " + W.ryeong + " · 천을귀인 " + W.tianyi.join("·"), 540, 1148, 1.5);
+
+    cardFooter(ctx);
+    return cc.cv;
+  }
+
+  function drawCompatCard(r, bA, bB) {
+    var cc = cardCanvas(), ctx = cc.ctx;
+    cardHeader(ctx, "사랑궁합 · 緣");
+    cardSeal(ctx, "緣", 912, 132, 96);
+
+    var A = r.a.day_master, B = r.b.day_master;
+    var cy1 = 458, rad = 88;
+    function master(x, label, dm) {
+      ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#c9a66b"; ctx.font = "600 26px " + CARD_SERIF;
+      cardSpaced(ctx, label, x, 348, 4);
+      ctx.fillStyle = "rgba(201,166,107,0.07)";
+      ctx.beginPath(); ctx.arc(x, cy1, rad, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(201,166,107,0.55)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, cy1, rad, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(201,166,107,0.22)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(x, cy1, rad - 9, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = CARD_EL[dm.element] || "#ece0cd";
+      ctx.font = "700 112px " + CARD_SERIF;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(dm.stem, x, cy1 + 6);
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#ece0cd"; ctx.font = "500 28px " + CARD_SANS;
+      ctx.fillText(dm.stem + dm.element + " · " + STEM_INFO[dm.stem][0], x, cy1 + rad + 44);
+    }
+    master(290, "나", A);
+    master(790, "상대", B);
+    ctx.fillStyle = "#e2c07a"; ctx.font = "500 64px " + CARD_SERIF;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("×", 540, cy1);
+    ctx.textBaseline = "alphabetic";
+
+    /* 궁합 점수 */
+    ctx.fillStyle = "#e9cd97";
+    ctx.font = "700 206px " + CARD_SERIF;
+    var scoreTxt = String(r.score);
+    var sw = ctx.measureText(scoreTxt).width;
+    ctx.font = "500 54px " + CARD_SERIF;
+    var jw = ctx.measureText("점").width;
+    var sx = 540 - (sw + 14 + jw) / 2;
+    ctx.textAlign = "left";
+    ctx.font = "700 206px " + CARD_SERIF;
+    ctx.fillStyle = "#e9cd97";
+    ctx.fillText(scoreTxt, sx, 782);
+    ctx.font = "500 54px " + CARD_SERIF;
+    ctx.fillStyle = "#e2c07a";
+    ctx.fillText("점", sx + sw + 14, 782);
+
+    /* 등급 */
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f2e6d2";
+    ctx.font = "700 46px " + CARD_SERIF;
+    cardSpaced(ctx, r.grade, 540, 852, 6);
+
+    /* 단계 태그 */
+    var pillTxt = r.stage.label + " · " + r.stage.head;
+    ctx.font = "600 27px " + CARD_SERIF;
+    var pw = ctx.measureText(pillTxt).width + 70;
+    var ph = 54, py = 884;
+    ctx.fillStyle = "rgba(201,166,107,0.10)";
+    cardRound(ctx, 540 - pw / 2, py, pw, ph, ph / 2); ctx.fill();
+    ctx.strokeStyle = "rgba(201,166,107,0.55)"; ctx.lineWidth = 1.5;
+    cardRound(ctx, 540 - pw / 2, py, pw, ph, ph / 2); ctx.stroke();
+    ctx.fillStyle = "#e2c07a";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(pillTxt, 540, py + ph / 2 + 1);
+    ctx.textBaseline = "alphabetic";
+
+    /* 핵심 조언 1~2줄 */
+    ctx.fillStyle = "#e2c07a";
+    ctx.font = "700 27px " + CARD_SERIF;
+    cardSpaced(ctx, "핵심 조언", 540, 1000, 8);
+    ctx.strokeStyle = "rgba(201,166,107,0.36)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(310, 991); ctx.lineTo(432, 991);
+    ctx.moveTo(648, 991); ctx.lineTo(770, 991); ctx.stroke();
+
+    var adv = [r.summary];
+    var dos = (r.stage.cards && r.stage.cards[2] && r.stage.cards[2].list) || [];
+    if (dos.length) adv.push(dos[0]);
+    ctx.font = "500 28px " + CARD_SANS;
+    var allLines = [];
+    adv.forEach(function (t) { cardWrap(ctx, t, 840).forEach(function (ln) { allLines.push(ln); }); });
+    if (allLines.length > 4) {
+      allLines = allLines.slice(0, 4);
+      var last = allLines[3];
+      while (last.length > 1 && ctx.measureText(last + "…").width > 840) last = last.slice(0, -1);
+      allLines[3] = last + "…";
+    }
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ece0cd";
+    allLines.forEach(function (ln, i) { ctx.fillText(ln, 540, 1042 + i * 40); });
+
+    cardFooter(ctx);
+    return cc.cv;
+  }
+
+  function ensureCardFonts(then) {
+    if (cardFontsDone) { then(); return; }
+    if (typeof document !== "undefined" && document.fonts && document.fonts.load) {
+      var faces = ["700 84px Hahmlet", "500 32px Hahmlet", "600 28px Pretendard", "500 28px Pretendard"];
+      try {
+        Promise.all(faces.map(function (f) { return document.fonts.load(f, "천복동자 丙火"); })).then(function () {
+          cardFontsDone = true; then();
+        }, function () { cardFontsDone = true; then(); });
+        return;
+      } catch (err) { }
+    }
+    cardFontsDone = true;
+    then();
+  }
+
+  function saveCanvasPng(cv, filename, msgEl, okText) {
+    function ok() { if (msgEl) msgEl.textContent = okText; }
+    function fail() { if (msgEl) msgEl.textContent = "이미지를 저장하지 못했어요. 다시 눌러 주세요."; }
+    try {
+      if (cv.toBlob) {
+        cv.toBlob(function (blob) {
+          if (!blob) { fail(); return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = filename;
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+          ok();
+        }, "image/png");
+      } else {
+        var a2 = document.createElement("a");
+        a2.href = cv.toDataURL("image/png"); a2.download = filename;
+        document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+        ok();
+      }
+    } catch (err) { fail(); }
+  }
+
   function zodiacShareUrl(slug) {
     var u = new URL(location.href);
     u.hash = "";
@@ -7842,9 +8485,307 @@ function renderPaidDetail(c, key) {
     }
   }
 
+  /* ----- 방명록 ----- */
+  /* Supabase 연결 자리.
+     GUESTBOOK_API.url · key 를 채우면 이 브라우저(localStorage) 대신 공용 DB(guestbook_posts 테이블)를 쓴다.
+     지금은 비어 있어 이 기기에만 저장하는 시안으로 동작한다.
+
+     [Supabase 에서 준비할 것 — 표 구조 예시]
+       create table guestbook_posts (
+         id bigint generated always as identity primary key,
+         created_at timestamptz not null default now(),
+         nickname text not null default '익명',
+         category text not null check (category in ('궁금한 점','기능 건의','후기·응원')),
+         body text not null check (char_length(body) between 1 and 300),
+         owner_token text not null
+       );
+       alter table guestbook_posts enable row level security;
+       create policy "gb_select" on guestbook_posts for select using (true);
+       create policy "gb_insert" on guestbook_posts for insert
+         with check (char_length(body) between 1 and 300 and category in ('궁금한 점','기능 건의','후기·응원'));
+       create policy "gb_delete" on guestbook_posts for delete
+         using (owner_token = ((current_setting('request.headers', true))::json ->> 'x-owner-token'));
+     key 에는 anon 공개 키를 넣는다(비밀 키는 절대 넣지 않는다). */
+  var GUESTBOOK_API = { url: "", key: "", table: "guestbook_posts" };
+  var GB_LS = "cheonbok.guestbook.v1";
+  var GB_CATS = ["궁금한 점", "기능 건의", "후기·응원"];
+  var GB_MAX = 300;
+  var GB_NICK_MAX = 20;
+  /* 기본 안내용 예시 글 2건 — 저장소에는 들어가지 않고 늘 목록에 함께 보인다(삭제 대상 아님). */
+  var GB_SEED = [
+    {
+      id: "seed-hello",
+      createdAt: new Date(2026, 11, 30, 10, 5).getTime(),
+      nickname: "천복동자",
+      category: "후기·응원",
+      body: "천복동자라 하오. 사주와 오늘의 운세를 보다가 궁금한 점이나 바라는 기능이 있으면 이곳에 편히 남겨 주시오. 하나씩 읽고 정성껏 고치겠소.",
+      admin: true
+    },
+    {
+      id: "seed-guide",
+      createdAt: new Date(2026, 11, 30, 10, 0).getTime(),
+      nickname: "천복동자",
+      category: "궁금한 점",
+      body: "Q. 띠별 운세는 언제 바뀌나요? A. 매일 밤 12시(자정)에 새로 바뀝니다.\nQ. 생년월일을 적어도 되나요? A. 이곳은 누구나 볼 수 있는 자리이니 생년월일·연락처 같은 개인정보는 적지 마세요."
+    }
+  ];
+  var gbState = { cat: GB_CATS[0], filter: "전체", confirmDel: null, posts: [], owner: "" };
+
+  function gbRemoteOn() { return !!(GUESTBOOK_API.url && GUESTBOOK_API.key); }
+  function gbNewToken() {
+    try {
+      if (typeof crypto !== "undefined" && crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    } catch (e) { }
+    return "gb-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+  function gbNewId() { return "p-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
+  /* 사용자 입력은 반드시 textContent 로만 넣는다(innerHTML 사용 금지). */
+  function gbEl(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined && text !== null) el.textContent = String(text);
+    return el;
+  }
+  function gbFmtTime(ts) {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return "";
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function gbCatCls(cat) { return cat === "기능 건의" ? "s" : (cat === "후기·응원" ? "p" : "q"); }
+
+  function gbLoadLocal() {
+    var raw = null;
+    try { raw = localStorage.getItem(GB_LS); } catch (e) { raw = null; }
+    var data = null;
+    if (raw) { try { data = JSON.parse(raw); } catch (e) { data = null; } }
+    if (!data || typeof data !== "object") data = {};
+    var dirty = false;
+    if (typeof data.owner !== "string" || !data.owner) { data.owner = gbNewToken(); dirty = true; }
+    if (!Array.isArray(data.posts)) { data.posts = []; dirty = true; }
+    gbState.owner = data.owner;
+    if (dirty) gbSaveLocal(data);
+    return data;
+  }
+  function gbSaveLocal(data) {
+    try { localStorage.setItem(GB_LS, JSON.stringify(data)); return true; } catch (e) { return false; }
+  }
+  function gbFromRow(row) { /* Supabase 행 → 화면용 글 */
+    return {
+      id: row.id,
+      createdAt: row.created_at ? Date.parse(row.created_at) : (Number(row.createdAt) || 0),
+      nickname: row.nickname || "익명",
+      category: row.category || GB_CATS[0],
+      body: row.body || "",
+      owner: row.owner_token || row.owner || ""
+    };
+  }
+  /* 예시 글(GB_SEED) + 저장된 글을 시간 역순으로 합친다 */
+  function gbMerge(extra) {
+    var list = GB_SEED.slice();
+    (extra || []).forEach(function (p) {
+      if (!p || typeof p !== "object" || typeof p.body !== "string") return;
+      var cat = GB_CATS.indexOf(p.category) >= 0 ? p.category : GB_CATS[0];
+      list.push({
+        id: String(p.id || gbNewId()),
+        createdAt: Number(p.createdAt) || 0,
+        nickname: String(p.nickname || "익명").trim().slice(0, GB_NICK_MAX) || "익명",
+        category: cat,
+        body: String(p.body).slice(0, GB_MAX),
+        owner: String(p.owner || ""),
+        mine: !!p.owner && p.owner === gbState.owner
+      });
+    });
+    list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    return list;
+  }
+
+  /* --- Supabase REST 뼈대: GUESTBOOK_API 를 채웠을 때만 호출된다 --- */
+  function gbRemoteHeaders(extra) {
+    var h = { "apikey": GUESTBOOK_API.key, "Authorization": "Bearer " + GUESTBOOK_API.key, "Content-Type": "application/json" };
+    if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) h[k] = extra[k]; } }
+    return h;
+  }
+  function gbRemoteUrl(q) {
+    return GUESTBOOK_API.url.replace(/\/+$/, "") + "/rest/v1/" + encodeURIComponent(GUESTBOOK_API.table) + (q || "");
+  }
+  function gbRemoteList() {
+    return fetch(gbRemoteUrl("?select=id,created_at,nickname,category,body,owner_token&order=created_at.desc"), { headers: gbRemoteHeaders() })
+      .then(function (r) { if (!r.ok) throw new Error("list " + r.status); return r.json(); });
+  }
+  function gbRemoteInsert(post) {
+    return fetch(gbRemoteUrl(""), {
+      method: "POST",
+      headers: gbRemoteHeaders({ "Prefer": "return=representation" }),
+      body: JSON.stringify({ nickname: post.nickname, category: post.category, body: post.body, owner_token: post.owner })
+    }).then(function (r) { if (!r.ok) throw new Error("insert " + r.status); return r.json(); });
+  }
+  function gbRemoteDelete(id) {
+    return fetch(gbRemoteUrl("?id=eq." + encodeURIComponent(id)), {
+      method: "DELETE",
+      headers: gbRemoteHeaders({ "x-owner-token": gbState.owner })
+    }).then(function (r) { if (!r.ok) throw new Error("delete " + r.status); return true; });
+  }
+
+  function gbMsg(text, ok) {
+    var m = $("gb-msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "msg" + (ok ? " ok" : "");
+  }
+  function gbSyncCount() {
+    var ta = $("gb-text"), c = $("gb-count");
+    if (!ta || !c) return;
+    var n = ta.value.length;
+    c.textContent = String(n);
+    if (c.parentNode) c.parentNode.classList.toggle("near", n >= GB_MAX - 20);
+  }
+  function gbResetForm() {
+    var ta = $("gb-text");
+    if (ta) ta.value = "";
+    gbSyncCount();
+  }
+
+  function gbRefresh() {
+    var local = gbLoadLocal(); /* 이 브라우저 토큰 확보 + 저장 구조 점검 */
+    if (!gbRemoteOn()) {
+      gbState.posts = gbMerge(local.posts);
+      gbRender();
+      return;
+    }
+    gbRemoteList().then(function (rows) {
+      gbState.posts = gbMerge(rows.map(gbFromRow));
+      gbRender();
+    }).catch(function () {
+      gbMsg("방명록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.", false);
+      gbState.posts = gbMerge(local.posts);
+      gbRender();
+    });
+  }
+
+  function gbAddPost(nick, cat, body) {
+    var post = { id: gbNewId(), createdAt: Date.now(), nickname: nick, category: cat, body: body, owner: gbState.owner };
+    if (gbRemoteOn()) {
+      gbRemoteInsert(post).then(function () {
+        gbMsg("방명록에 남겼습니다.", true);
+        gbResetForm();
+        gbState.filter = "전체";
+        gbRefresh();
+      }).catch(function () { gbMsg("저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", false); });
+      return;
+    }
+    var data = gbLoadLocal();
+    data.posts.push(post);
+    if (!gbSaveLocal(data)) { gbMsg("이 브라우저에 저장하지 못했습니다. 저장 공간을 확인해 주세요.", false); return; }
+    gbState.posts = gbMerge(data.posts);
+    gbState.filter = "전체";
+    gbState.confirmDel = null;
+    gbResetForm();
+    gbRender();
+    gbMsg("방명록에 남겼습니다.", true);
+  }
+
+  function gbRemovePost(id) {
+    var post = null;
+    gbState.posts.forEach(function (p) { if (String(p.id) === String(id)) post = p; });
+    if (!post || !post.mine) { gbState.confirmDel = null; gbRender(); return; }
+    if (gbRemoteOn()) {
+      gbRemoteDelete(id).then(function () {
+        gbState.confirmDel = null;
+        gbMsg("글을 지웠습니다.", true);
+        gbRefresh();
+      }).catch(function () {
+        gbState.confirmDel = null;
+        gbRender();
+        gbMsg("삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", false);
+      });
+      return;
+    }
+    var data = gbLoadLocal();
+    data.posts = data.posts.filter(function (p) { return !(String(p.id) === String(id) && p.owner === gbState.owner); });
+    gbSaveLocal(data);
+    gbState.confirmDel = null;
+    gbState.posts = gbMerge(data.posts);
+    gbRender();
+    gbMsg("글을 지웠습니다.", true);
+  }
+
+  /* 내 글만 '삭제' 버튼이 붙는다 */
+  function gbCard(p) {
+    var card = gbEl("article", "gb-item" + (p.admin ? " admin" : ""));
+    var top = gbEl("div", "gb-item-top");
+    var who = gbEl("div", "gb-who");
+    who.appendChild(gbEl("b", "gb-nick", p.nickname));
+    if (p.admin) who.appendChild(gbEl("span", "gb-role", "관리자"));
+    top.appendChild(who);
+    var time = gbEl("time", "gb-time", gbFmtTime(p.createdAt));
+    var d = new Date(p.createdAt);
+    if (!isNaN(d.getTime())) time.setAttribute("datetime", d.toISOString());
+    top.appendChild(time);
+    card.appendChild(top);
+
+    var meta = gbEl("div", "gb-meta");
+    meta.appendChild(gbEl("span", "gb-badge " + gbCatCls(p.category), p.category));
+    if (p.mine) {
+      if (gbState.confirmDel === String(p.id)) {
+        var box = gbEl("span", "gb-delbox");
+        box.appendChild(gbEl("span", "gb-delask", "정말 지울까요?"));
+        var yes = gbEl("button", "gb-del yes", "삭제");
+        yes.type = "button";
+        yes.setAttribute("data-gbdel-ok", String(p.id));
+        var no = gbEl("button", "gb-del", "취소");
+        no.type = "button";
+        no.setAttribute("data-gbdel-cancel", "1");
+        box.appendChild(yes);
+        box.appendChild(no);
+        meta.appendChild(box);
+      } else {
+        var del = gbEl("button", "gb-del", "삭제");
+        del.type = "button";
+        del.setAttribute("data-gbdel", String(p.id));
+        meta.appendChild(del);
+      }
+    }
+    card.appendChild(meta);
+    card.appendChild(gbEl("p", "gb-body", p.body));
+    return card;
+  }
+
+  function gbRender() {
+    var list = $("gb-list");
+    if (!list) return;
+    var all = gbState.posts;
+    var shown = gbState.filter === "전체" ? all : all.filter(function (p) { return p.category === gbState.filter; });
+    var fbtns = document.querySelectorAll("#gb-filters [data-gbfilter]");
+    for (var i = 0; i < fbtns.length; i++) {
+      var f = fbtns[i].getAttribute("data-gbfilter");
+      var on = f === gbState.filter;
+      fbtns[i].classList.toggle("on", on);
+      fbtns[i].setAttribute("aria-selected", on ? "true" : "false");
+      var cnt = f === "전체" ? all.length : all.filter(function (p) { return p.category === f; }).length;
+      var fc = fbtns[i].querySelector(".gb-fc");
+      if (fc) fc.textContent = " " + cnt;
+    }
+    var tot = $("gb-total");
+    if (tot) tot.textContent = "글 " + all.length + "개";
+    list.textContent = "";
+    if (!shown.length) {
+      list.appendChild(gbEl("p", "gb-empty", "이 분류에는 아직 글이 없습니다. 첫 글을 남겨 주세요."));
+      return;
+    }
+    shown.forEach(function (p) { list.appendChild(gbCard(p)); });
+  }
+
+  function openBoard() {
+    closeNavMenu();
+    showScreen("board");
+    gbRefresh();
+  }
+
   /* ----- 상단 고정 내비게이션 ----- */
   function navTarget() {
     if (state.screen === "zodiac-home" || state.screen === "zodiac-detail") return "zodiac";
+    if (state.screen === "board") return "board";
     if (state.screen === "app" || state.screen === "paid-detail") return TAB_NAME[state.tab] ? state.tab : "saju";
     return "home";
   }
@@ -7882,6 +8823,7 @@ function renderPaidDetail(c, key) {
     closeNavMenu();
     if (key === "home") { navHome(); return; }
     if (key === "zodiac") { openZodiacHome(); pushRoute(); syncNav(); return; }
+    if (key === "board") { openBoard(); pushRoute(); syncNav(); return; }
     if (key === "today") { openMyToday(); syncNav(); return; }
     if (key === "saju" || key === "compat") { openApp(key); pushRoute(); syncNav(); return; }
   }
@@ -7943,6 +8885,10 @@ function renderPaidDetail(c, key) {
   /* 첫 화면 '내 오늘의 운세' 카드 */
   if ($("my-today") && $("my-today").addEventListener) {
     $("my-today").addEventListener("click", function () { openMyToday(); });
+  }
+  /* v58: 첫 화면 오픈 이벤트 한 줄 배너 — 누르면 둘째 카드와 같은 '2027 정미년 신년운세' 화면으로 */
+  if ($("open-event-banner") && $("open-event-banner").addEventListener) {
+    $("open-event-banner").addEventListener("click", function () { openMyToday(); syncNav(); });
   }
   /* 결과가 이미 나와 있으면 관계 단계를 바꾸자마자 다시 풀어 준다 */
   ["p-marital", "p-years"].forEach(function (id) {
@@ -8012,6 +8958,67 @@ function renderPaidDetail(c, key) {
     pushRoute();
   });
 
+  /* ----- 방명록 이벤트 ----- */
+  var gbCats = $("gb-cats");
+  if (gbCats) {
+    gbCats.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-gbcat]") : null;
+      if (!btn) return;
+      gbState.cat = btn.getAttribute("data-gbcat");
+      var chips = gbCats.querySelectorAll("[data-gbcat]");
+      for (var i = 0; i < chips.length; i++) {
+        var on = chips[i] === btn;
+        chips[i].classList.toggle("on", on);
+        chips[i].setAttribute("aria-checked", on ? "true" : "false");
+      }
+    });
+  }
+  var gbFilters = $("gb-filters");
+  if (gbFilters) {
+    gbFilters.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-gbfilter]") : null;
+      if (!btn) return;
+      gbState.filter = btn.getAttribute("data-gbfilter");
+      gbState.confirmDel = null;
+      gbRender();
+    });
+  }
+  if ($("gb-text")) $("gb-text").addEventListener("input", gbSyncCount);
+  if ($("gb-form")) {
+    $("gb-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nickEl = $("gb-nick"), textEl = $("gb-text");
+      var nick = nickEl ? String(nickEl.value || "").replace(/\s+/g, " ").trim().slice(0, GB_NICK_MAX) : "";
+      var body = textEl ? String(textEl.value || "").replace(/\r\n/g, "\n").trim() : "";
+      if (!body) { gbMsg("내용을 입력해 주세요.", false); if (textEl) textEl.focus(); return; }
+      if (body.length > GB_MAX) { gbMsg("내용은 " + GB_MAX + "자까지 남길 수 있습니다.", false); return; }
+      gbAddPost(nick || "익명", gbState.cat, body);
+    });
+  }
+  if ($("gb-list")) {
+    $("gb-list").addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var ok = t.closest("[data-gbdel-ok]");
+      if (ok) { gbRemovePost(ok.getAttribute("data-gbdel-ok")); return; }
+      var cancel = t.closest("[data-gbdel-cancel]");
+      if (cancel) { gbState.confirmDel = null; gbRender(); return; }
+      var del = t.closest("[data-gbdel]");
+      if (del) { gbState.confirmDel = String(del.getAttribute("data-gbdel")); gbRender(); return; }
+    });
+  }
+  var bbacks = document.querySelectorAll("[data-bback]");
+  for (var bb = 0; bb < bbacks.length; bb++) {
+    bbacks[bb].addEventListener("click", function () {
+      if (navI > 0 && rstack[navI - 1] && rstack[navI - 1].s === "home" && backRoute()) return;
+      state.view = "input";
+      state.paidKey = null;
+      renderMyToday();
+      showScreen("home");
+      pushRoute();
+    });
+  }
+
   var navLinks = document.querySelectorAll(".tnav-link[data-nav]");
   for (var nl = 0; nl < navLinks.length; nl++) {
     navLinks[nl].addEventListener("click", function () { navGo(this.getAttribute("data-nav")); });
@@ -8077,6 +9084,28 @@ function renderPaidDetail(c, key) {
   $("copy-link-today").addEventListener("click", function () { doCopy(shareUrl("today"), "copybox-today", "share-msg-today"); });
   $("copy-compat").addEventListener("click", function () { doCopy(compatText(), "copybox-compat", "share-msg-compat"); });
   $("copy-link-compat").addEventListener("click", function () { doCopy(shareUrl("compat"), "copybox-compat", "share-msg-compat"); });
+
+  /* v58: 원국표 · 사랑궁합 이미지 저장 카드 (canvas → PNG 내려받기) */
+  if ($("save-wonguk-card")) {
+    $("save-wonguk-card").addEventListener("click", function () {
+      if (!state.chart || !state.birth) { $("wonguk-card-msg").textContent = "먼저 사주팔자 풀이를 계산해 주세요."; return; }
+      var msg = $("wonguk-card-msg");
+      ensureCardFonts(function () {
+        saveCanvasPng(drawWongukCard(state.chart, state.birth), "cheonbok-wonguk.png", msg,
+          "원국표 카드 이미지를 저장했어요. 카톡·인스타에 붙여넣으면 됩니다.");
+      });
+    });
+  }
+  if ($("save-compat-card")) {
+    $("save-compat-card").addEventListener("click", function () {
+      if (!state.compat || !state.birth || !state.partnerBirth) { return; }
+      var msg = $("share-msg-compat");
+      ensureCardFonts(function () {
+        saveCanvasPng(drawCompatCard(state.compat, state.birth, state.partnerBirth), "cheonbok-compat.png", msg,
+          "궁합 카드 이미지를 저장했어요. 카톡·인스타에 붙여넣으면 됩니다.");
+      });
+    });
+  }
 
   /* 유료 리포트: 메뉴 → 전용 페이지, 잠금 해제·복귀 (이벤트 위임) */
   function openPaidDetail(key) {
